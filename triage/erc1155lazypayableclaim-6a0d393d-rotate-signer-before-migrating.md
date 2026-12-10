@@ -66,7 +66,8 @@ related: []
 
 ## What happens
 
-This lazy-mint claim contract pays and mints a claim instance's tokens only against a signature that recovers to the instance's stored signing address. A signing address whose account takes real code is no longer recovered by ecrecover, so that instance's signature mints stop until its admin updates the claim with another signing address; merkle mints keep working.
+
+Signature mints on this lazy-claim contract recover to the claim instance's stored signing address. A signing address whose account takes real code is no longer recovered, so that instance's signature mints stop until its admin updates the claim with another; merkle mints keep working.
 
 ## Evidence
 

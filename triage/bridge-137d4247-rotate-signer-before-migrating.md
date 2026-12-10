@@ -73,7 +73,8 @@ related: []
 
 ## What happens
 
-This cross-chain bridge verifies every bridge-in and governance message against a quorum of its stored authorities: two thirds must sign, each signature recovering to the authority at its index. An authority whose account takes real code is no longer recovered, so their slot stops counting; with few enough live authorities left, messages stop verifying and bridged funds wait until the set is changed through a quorum-signed changeAuthorities.
+
+This cross-chain bridge verifies every message against a quorum of its stored authorities: two thirds must sign, each recovering to the authority at its index. An authority whose account takes real code is no longer recovered; below the quorum, messages stop verifying until the set is changed.
 
 ## Evidence
 

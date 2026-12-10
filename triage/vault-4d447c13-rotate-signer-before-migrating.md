@@ -73,7 +73,8 @@ related: []
 
 ## What happens
 
-This single-owner vault holds ETH and tokens and spends only on two of its three stored signers' signatures. A signer whose account takes real code is no longer recovered, so their slot stops counting; the other two can still spend, but a second migrated signer locks the funds until a RotateSigner operation — which itself needs two live signers — replaces one.
+
+This vault holds ETH and tokens and spends only on two of its three stored signers' signatures. A signer whose account takes real code is no longer recovered, so their slot stops counting; the other two can still spend, but a second migrated signer locks the funds until a rotation replaces one.
 
 ## Evidence
 

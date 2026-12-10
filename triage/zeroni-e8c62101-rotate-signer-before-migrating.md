@@ -72,7 +72,8 @@ related: []
 
 ## What happens
 
-This drop mints whitelisted buyers against a voucher signed by its stored voucher signer, and the public phase without any signature. A voucher signer whose account takes real code is no longer recovered, so whitelist mints stop for those buyers until the signer rotates; the public mint, open at the block, keeps working.
+
+This drop mints whitelisted buyers against a voucher signed by its stored voucher signer, and the public phase without any signature. A voucher signer whose account takes real code is no longer recovered, so whitelist mints stop for those buyers; the public mint keeps working.
 
 ## Evidence
 

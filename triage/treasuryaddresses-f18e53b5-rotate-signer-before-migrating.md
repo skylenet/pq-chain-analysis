@@ -66,7 +66,8 @@ related: []
 
 ## What happens
 
-This treasury contract takes a buyer's payment for a sale order only against a signature from its stored order signer, recovered with ecrecover over the order. An order signer whose account takes real code is no longer recovered, so orders stop paying until the manager queues and executes another signer through the timelock.
+
+This treasury contract takes a buyer's payment for a sale order only against a signature from its stored order signer. An order signer whose account takes real code is no longer recovered, so orders stop paying until the manager queues and executes another through the timelock.
 
 ## Evidence
 

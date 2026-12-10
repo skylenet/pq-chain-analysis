@@ -73,7 +73,8 @@ related: []
 
 ## What happens
 
-This deposit vault pays a user's withdrawal only against a quorum of signatures from its governance snapshot's administrators, each recovered with ecrecover and checked against the member keys. An administrator whose account takes real code is no longer recovered, so their approvals stop; below the quorum, withdrawals and settlements wait until the committee changes its membership through its own quorum-signed schedule-and-execute.
+
+This deposit vault pays a withdrawal only against a quorum of signatures from its governance snapshot's administrators. An administrator whose account takes real code is no longer recovered, so their approvals stop; below the quorum, withdrawals wait until the committee changes its membership.
 
 ## Evidence
 
