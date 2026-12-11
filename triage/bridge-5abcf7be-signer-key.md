@@ -1,11 +1,11 @@
 ---
 id: bridge-5abcf7be-signer-key
 format: 2
-title:
+title: CON bridge pays claims on its trusted signer's ECDSA signature
 status: candidate
-severity:
-justification:
-category:
+severity: MEDIUM
+justification: Forging the trusted signer drains the CON deposits; the fix is the key signing them to a new bridge.
+category: quantum-exposure
 pattern: PQ-4
 study:
 as_of: 2026-12-10
@@ -24,14 +24,71 @@ contract:
   admin: "0x53da4af6c30487ddb30d3259aebf522af08d464c"
 value:
   usd: 0
-  whose:
+  whose: users
   basis: held
 activity:
   txs_90d:
   last:
-impact:
-action:
-evidence_level:
+impact: funds-loss
+action: Move users to a new bridge that checks post-quantum signatures.
+evidence_level: source
+checks:
+- id: recover
+  source: '0x5abcf7be3b0ac44d12000ef677048e09f3dceb7e'
+  file: Bridge.sol
+  line: 652
+  has: address signedBy = _msgForSign.recover(_signature);
+  says: claimTokens recovers a signer with ECDSA
+  for:
+  - what
+  - evidence-1
+  - justification
+- id: match
+  source: '0x5abcf7be3b0ac44d12000ef677048e09f3dceb7e'
+  file: Bridge.sol
+  line: 653
+  has: require(trustedSigner[signedBy] == true, "Signature check failed");
+  says: the recovered address must be an address on the signer list it keeps
+  for:
+  - what
+  - evidence-1
+- id: setter
+  source: '0x5abcf7be3b0ac44d12000ef677048e09f3dceb7e'
+  file: Bridge.sol
+  line: 680
+  has: function setTrustedSigner
+  says: setTrustedSigner changes who may sign
+  for:
+  - justification
+  - notes
+- id: pay-token
+  call: '0x5abcf7be3b0ac44d12000ef677048e09f3dceb7e'
+  fn: CON_IERC20()(address)
+  is: '0x4dd672e77c795844fe3a464ef8ef0faae617c8fb'
+  says: The bridge pays out the CON token at 0x4dd672e77c795844fe3a464ef8ef0faae617c8fb
+  for:
+  - what
+  - evidence-2
+- id: no-inventory
+  call: '0x4dd672e77c795844fe3a464ef8ef0faae617c8fb'
+  fn: balanceOf(address)(uint256)
+  args:
+  - '0x5abcf7be3b0ac44d12000ef677048e09f3dceb7e'
+  is: 0
+  says: The bridge holds none of CON at the block, so any _amount > 0 fails the balance gate
+  for:
+  - notes
+- id: deposit-open
+  source: '0x5abcf7be3b0ac44d12000ef677048e09f3dceb7e'
+  file: Bridge.sol
+  lines:
+  - 589
+  - 609
+  has: token.safeTransferFrom(msg.sender, address(this), _amount);
+  says: depositTokens has no owner gate and pulls CON from any caller who approved it into the bridge
+  for:
+  - whose
+  - what
 sources:
 - who: "skylenet:T-01a26228-ff04-7076-97d4-f9ce8db585de"
   date: 2026-12-10
@@ -43,17 +100,19 @@ related: []
 
 ## What happens
 
-TODO: what this contract does, where it trusts the signature, what goes wrong.
+The bridge holds CON deposits and pays claims on its stored trusted signer's ECDSA signature. It holds none now; anyone can deposit CON to refill it. Forging the trusted signer drains whatever is deposited.
 
 ## Evidence
 
-TODO: one fact that shows the problem, with a link.
+- [claimTokens](https://etherscan.io/address/0x5abcf7be3b0ac44d12000ef677048e09f3dceb7e#code) recovers the signature with ECDSA and requires a stored trusted signer.
+- A valid claim [pays](https://etherscan.io/address/0x5abcf7be3b0ac44d12000ef677048e09f3dceb7e#code) the CON out to the claimant.
+- [depositTokens](https://etherscan.io/address/0x5abcf7be3b0ac44d12000ef677048e09f3dceb7e#code) is open to anyone refilling the pool.
 
 ## Reviewer notes
 
 ### Mechanism
 
-TODO: the path through the code, for this contract.
+depositTokens (Bridge.sol 589-) is open to anyone and pulls CON into the bridge (608). claimTokens (641-) recovers the claim signature with ECDSA (652) and requires a stored trusted signer (653), then pays the CON out (669). setTrustedSigner (680) replaces the key. At block 26,600,000 the bridge holds no CON, so every claim reverts at the balance check. The code is immutable: no proxy, no upgrade selector. The pool's only exit is signer-approved claims, so the fix is a new deployment the trusted signer signs the funds to. Rated MEDIUM (exposure rubric, step 3): a new deployment, the trusted signer's holder acting.
 
 ### Checks
 
@@ -63,6 +122,9 @@ TODO: the path through the code, for this contract.
 - owner() at block 26,600,000: 0x53da4af6c30487ddb30d3259aebf522af08d464c
 - Sourcify/Blockscout for 0x5abcf7be3b0ac44d12000ef677048e09f3dceb7e: verified, name Bridge
 - value at block 26,600,000: 0.00 ETH + 0 priced tokens = $0
+- The bridge holds no CON at block 26,600,000; tokens deposited later are exposed the same way.
+- setTrustedSigner installs another ECDSA key; it does not end the exposure.
+- Project left empty: no check names the team.
 
 ### History
 

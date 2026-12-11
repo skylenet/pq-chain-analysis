@@ -1,11 +1,11 @@
 ---
 id: bridge-b66bbf23-mpc-key
 format: 2
-title:
+title: zkFair bridge executes transfers on its fixed MPC key's ECDSA signature
 status: candidate
-severity:
-justification:
-category:
+severity: MEDIUM
+justification: Forging the MPC key executes the handlers' deposits; the key cannot be replaced, so the fix is a new bridge.
+category: quantum-exposure
 pattern: PQ-4
 study:
 as_of: 2026-12-10
@@ -24,14 +24,62 @@ contract:
   admin:
 value:
   usd: 0
-  whose:
+  whose: users
   basis: held
 activity:
   txs_90d:
   last:
-impact:
-action:
-evidence_level:
+impact: funds-loss
+action: Move users to a new bridge that checks post-quantum signatures.
+evidence_level: source
+checks:
+- id: rec
+  source: '0xb66bbf236ce102a1de692f2a034b9db245986671'
+  file: project:/contracts/Bridge.sol
+  has: return signer == _MPCAddress;
+  says: the recovered signer must equal the MPC address
+  lines:
+  - 424
+  - 428
+  for:
+  - what
+  - evidence-1
+  - justification
+- id: fixed
+  source: '0xb66bbf236ce102a1de692f2a034b9db245986671'
+  file: project:/contracts/Bridge.sol
+  has: if (_MPCAddress != address(0)) revert MPCAddressIsNotUpdatable();
+  says: a set MPC key cannot be replaced
+  lines:
+  - 364
+  - 367
+  for:
+  - justification
+  - notes
+  - evidence-3
+- id: mpc
+  call: '0xb66bbf236ce102a1de692f2a034b9db245986671'
+  fn: _MPCAddress()(address)
+  is: '0xb2a240c6ceac75176d99287961f05ccb8db39a0e'
+  says: the MPC key's address
+  for:
+  - what
+  - notes
+- id: mpccode
+  code: '0xb2a240c6ceac75176d99287961f05ccb8db39a0e'
+  is: empty
+  says: the MPC address has no code
+  for:
+  - notes
+- id: exec
+  source: '0xb66bbf236ce102a1de692f2a034b9db245986671'
+  file: Bridge.sol
+  line: 336
+  has: try depositHandler.executeProposal(proposals[i].resourceID, proposals[i].data) returns (bytes memory handlerResponse) {
+  says: a signed batch executes each proposal on its handler, which holds the deposits
+  for:
+  - what
+  - evidence-2
 sources:
 - who: "skylenet:T-01a26228-ff04-7076-97d4-f9ce8db585de"
   date: 2026-12-10
@@ -43,17 +91,19 @@ related: []
 
 ## What happens
 
-TODO: what this contract does, where it trusts the signature, what goes wrong.
+The bridge executes incoming transfers through its handlers once its MPC key signs the proposal batch with ECDSA; the handlers hold the deposits. The MPC key is set once and cannot be replaced. Forging it executes whatever the handlers hold.
 
 ## Evidence
 
-TODO: one fact that shows the problem, with a link.
+- [verify](https://etherscan.io/address/0xb66bbf236ce102a1de692f2a034b9db245986671#code) recovers the EIP-712 batch signature with ECDSA and requires the fixed MPC address.
+- [executeProposals](https://etherscan.io/address/0xb66bbf236ce102a1de692f2a034b9db245986671#code) then runs each proposal on its handler.
+- [endKeygen](https://etherscan.io/address/0xb66bbf236ce102a1de692f2a034b9db245986671#code) sets the MPC address only while it is zero, so the key cannot rotate.
 
 ## Reviewer notes
 
 ### Mechanism
 
-TODO: the path through the code, for this contract.
+executeProposals (Bridge.sol 320-344) requires verify (410-429), which recovers the EIP-712 signature over the batch with ECDSA and requires _MPCAddress, then runs each proposal on its handler (336), which releases the deposited tokens. endKeygen (364-370) sets _MPCAddress only while it is zero and reverts once set; refreshKey only emits an event, so the key cannot rotate. At block 26,600,000 the bridge itself holds about $0; the deposits its handlers hold are the exposure. The code is immutable: no proxy, no upgrade selector, and no way to replace the key. The fix is a new deployment the MPC key signs the funds out to. Rated MEDIUM (exposure rubric, step 3): a new deployment, the MPC key's holder acting.
 
 ### Checks
 
@@ -63,6 +113,9 @@ TODO: the path through the code, for this contract.
 - owner() and admin() at block 26,600,000: no answer
 - Sourcify/Blockscout for 0xb66bbf236ce102a1de692f2a034b9db245986671: verified, name Bridge
 - value at block 26,600,000: 0.00 ETH + 0 priced tokens = $0
+- The bridge holds about $0 at block 26,600,000; the deposits its handlers hold are the exposure.
+- The MPC key cannot rotate; refreshKey only emits an event.
+- Project left empty: no check names the team.
 
 ### History
 
