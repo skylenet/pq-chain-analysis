@@ -1,0 +1,104 @@
+[
+ {
+  "id": "impl-code",
+  "says": "this address runs 13,607 bytes of contract code, not a proxy delegation and not an empty account",
+  "status": "ok",
+  "found": "contract, 13,607 bytes"
+ },
+ {
+  "id": "impl-init-flag",
+  "says": "the Initializable version and in-progress flag at this address are zero, so its initializer has never run here",
+  "status": "ok",
+  "found": "0x0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "id": "impl-manager",
+  "says": "no contract manager is set at this address",
+  "status": "ok",
+  "found": "0x0000000000000000000000000000000000000000"
+ },
+ {
+  "id": "impl-validators",
+  "says": "no validator is registered at this address",
+  "status": "ok",
+  "found": "0"
+ },
+ {
+  "id": "proxy-impl",
+  "says": "the EIP-1967 implementation slot of the proxy names this address as the code it runs",
+  "status": "ok",
+  "found": "0x0000000000000000000000007eaf3c936c0109364e63a325652eb3568fa6c29d"
+ },
+ {
+  "id": "proxy-state",
+  "says": "the proxy, not this address, carries the contract's state: 69 validators",
+  "status": "ok",
+  "found": "69"
+ },
+ {
+  "id": "proxy-manager",
+  "says": "the proxy is wired to the SKALE contract manager, the contract whose getContract names the service",
+  "status": "ok",
+  "found": "0xc04a10fd5e6513242558f47331568abd6185a310"
+ },
+ {
+  "id": "manager-names-proxy",
+  "says": "the SKALE contract manager names the proxy, not this address, as its ValidatorService",
+  "status": "ok",
+  "found": "0x840c8122433a5aa7ad60c1bcdc36ab9dccf761a5"
+ },
+ {
+  "id": "impl-balance",
+  "says": "this address holds no ETH",
+  "status": "ok",
+  "found": "0"
+ },
+ {
+  "id": "init-refused",
+  "says": "the initializer reverts at this address, so it can never be set up here",
+  "status": "ok",
+  "found": "reverted (eth_call: {'code': 3, 'message': 'execution reverted: Initializable: contract is already initialized', 'data': '0x08c379a000000000000000000000000000000000000000)"
+ },
+ {
+  "id": "link-reverts",
+  "says": "the signature-checking function reverts ValidatorAddressDoesNotExist(msg.sender) at the missing validator record, before any recovery",
+  "status": "ok",
+  "found": "reverted (eth_call: {'message': 'execution reverted', 'data': '0x752fa2000000000000000000000000002222222222222222222222222222222222222222', 'code': 3})"
+ },
+ {
+  "id": "register-refused",
+  "says": "the only function that creates a validator record reverts at this address, so none can ever be created here",
+  "status": "ok",
+  "found": "reverted (eth_call: {'code': 3, 'message': 'execution reverted', 'data': '0x'})"
+ },
+ {
+  "id": "grant-role-refused",
+  "says": "no account holds the admin role at this address, so no owner-only or role-only function can be called",
+  "status": "ok",
+  "found": "reverted (eth_call: {'code': 3, 'message': 'execution reverted: AccessControl: sender must be an admin to grant', 'data': '0x08c379a00000000000000000000000000000000000000)"
+ },
+ {
+  "id": "init-nested-call",
+  "says": "the initializer this address exposes calls the base initializer, the nested initializer call a deployed contract refuses",
+  "status": "ok",
+  "found": "contracts/delegation/ValidatorService.sol lines 115-118: function initialize( address contractManagerAddress ) public override initializer { Permissions.initialize(contractManag"
+ },
+ {
+  "id": "init-modifier",
+  "says": "a nested initializer only passes where address(this) has no code, which a deployed contract never is again",
+  "status": "ok",
+  "found": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol lines 84-89: modifier initializer() { bool isTopLevelCall = !_initializing; require( (isTopLevelCall && _initialized < 1) || (!Addres"
+ },
+ {
+  "id": "manager-setter-private",
+  "says": "the only writer of the contract-manager slot is a private function of this contract, so nothing outside can set it",
+  "status": "ok",
+  "found": "contracts/Permissions.sol lines 146-149: function _setContractManager(address contractManagerAddress) private { require(contractManagerAddress != address(0), \"Co"
+ },
+ {
+  "id": "manager-setter-call",
+  "says": "that private setter is called from Permissions.initialize, the function this address cannot run",
+  "status": "ok",
+  "found": "contracts/Permissions.sol lines 124-127: function initialize(address contractManagerAddress) public virtual override initializer { AccessControlUpgradeableLegacy"
+ }
+]

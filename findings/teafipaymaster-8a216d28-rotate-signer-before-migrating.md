@@ -182,6 +182,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: ecrec and rolecheck bytecode show ECDSA recovery gated on OPERATOR_ROLE; both operators hold it; live admin can grantRole/revokeRole; tx1 logs a successful UserOperationEvent with this paymaster"
   claims: "13a685aa4b7318eab42ff032f1ddd4caa8f49ec28b448ade2da3154b487a6ea6"
+- who: "skylenet:T-01a2620f-4d64-73ce-a407-8278e81861d8, Z.ai GLM"
+  date: 2026-12-10
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: validation recovers the signer and refuses it without the operator role (ecrec, rolecheck), two live operators hold it (op1, op2), and the default admin grants and revokes it (roleadmin, admin, grant)"
+  claims: "13a685aa4b7318eab42ff032f1ddd4caa8f49ec28b448ade2da3154b487a6ea6"
 related: []
 ---
 

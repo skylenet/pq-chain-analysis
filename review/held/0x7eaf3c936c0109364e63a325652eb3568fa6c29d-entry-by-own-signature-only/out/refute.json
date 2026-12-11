@@ -1,0 +1,182 @@
+{
+ "parts": [
+  {
+   "part": "disproof",
+   "holds": true,
+   "why": "Re-read at block 26,438,999: this address runs 13,607 bytes of contract code, its Initializable slot 0 is zero, contractManager() is zero and numberOfValidators() is 0, so no validator record and no manager exist here. initialize(address) reverts 'Initializable: contract is already initialized': the outer initializer passes at version 0, but the nested Permissions.initialize it calls can only pass where address(this) has no code, which a deployed contract never is again. linkNodeAddress reverts ValidatorAddressDoesNotExist(msg.sender) at getValidatorId before the recover, for every caller. The EIP-1967 slot of 0x840c8122433a5aa7ad60c1bcdc36ab9dccf761a5 names this address, the SKALE contract manager returns that proxy for 'ValidatorService', and the proxy holds 69 validators and has its own review row (entry-by-own-signature-only|0x840c8122433a5aa7ad60c1bcdc36ab9dccf761a5). This address holds no ETH and the tool read no tokens. It is an implementation never used on its own, so the issue is not affected at this address.",
+   "checks": ["impl-code", "impl-init-flag", "impl-manager", "impl-validators", "init-refused", "link-reverts", "proxy-impl", "proxy-state", "manager-names-proxy", "impl-balance"]
+  }
+ ],
+ "attempts": {
+  "recoveries-seen": {
+   "result": "tried-holds",
+   "note": "The dossier's scan.window and scan.recovered are empty and use.calls_in_90_days is 0; more strongly, a recovery can only complete in linkNodeAddress, which needs a validator record, and numberOfValidators is 0 while its only writer is ++numberOfValidators in registerValidator, which itself reverts here, so no signature was ever recovered at this address.",
+   "checks": ["impl-validators", "link-reverts", "register-refused"]
+  },
+  "unnamed-call": {
+   "result": "does-not-apply",
+   "note": "The dossier's scan.codes entry for this code reports exactly one ecrecover with target_unknown 0, ec_like_unknown 0, delegatecalls 0 and a complete sweep, so the shape this attempt looks for, a recovery call whose target the scanner could not name or a delegate-call hiding one, is absent."
+  },
+  "other-contract": {
+   "result": "tried-holds",
+   "note": "SKALE's other contracts find the service by name in the contract manager, which returns the proxy 0x840c8122433a5aa7ad60c1bcdc36ab9dccf761a5 and not this address; the dossier lists no dependents and 0 calls to this address in 90 days, so no contract asks this address to check a signature.",
+   "checks": ["manager-names-proxy", "proxy-manager"]
+  },
+  "proxies": {
+   "result": "tried-holds",
+   "note": "The one proxy does run this code with its own state (its EIP-1967 slot names this address and it carries 69 validators), but that use is a row of its own (entry-by-own-signature-only|0x840c8122433a5aa7ad60c1bcdc36ab9dccf761a5, still todo in review), and this address is never used on its own, so the proxy does not make this row affected.",
+   "checks": ["proxy-impl", "proxy-state"]
+  },
+  "disproof-read": {
+   "result": "tried-holds",
+   "note": "Every read the disproof rests on was re-run at block 26,438,999 and gives what the author says: slot 0 zero, contractManager 0, numberOfValidators 0, initialize reverts 'Initializable: contract is already initialized', linkNodeAddress reverts 0x752fa200 (ValidatorAddressDoesNotExist(msg.sender)), the proxy's implementation slot names this address, the proxy has 69 validators, the manager names the proxy, and the ETH balance is 0.",
+   "checks": ["impl-init-flag", "impl-manager", "impl-validators", "init-refused", "link-reverts", "proxy-impl", "proxy-state", "manager-names-proxy", "impl-balance"]
+  },
+  "reopened": {
+   "result": "tried-holds",
+   "note": "Nothing can set this address up again: initialize reverts, the contract-manager slot has one private writer that is called only from Permissions.initialize, grantRole refuses every caller ('sender must be an admin to grant'), and registerValidator, the only function that increments numberOfValidators, reverts, so the signed path cannot be opened later.",
+   "checks": ["init-refused", "manager-setter-private", "manager-setter-call", "grant-role-refused", "register-refused", "init-nested-call", "init-modifier"]
+  },
+  "unused-implementation": {
+   "result": "tried-holds",
+   "note": "The address is the implementation the single proxy delegates to, never initialized (slot 0 zero, manager 0, 0 validators), and its initializer can never run at a deployed address because the nested initializer it calls needs address(this) to have no code, so it is not used on its own.",
+   "checks": ["impl-init-flag", "impl-manager", "impl-validators", "init-refused", "init-modifier"]
+  }
+ },
+ "verdict": "agree",
+ "objections": [],
+ "checks": [
+  {
+   "id": "impl-code",
+   "code": "0x7eaf3c936c0109364e63a325652eb3568fa6c29d",
+   "is": "contract",
+   "bytes": 13607,
+   "says": "this address runs 13,607 bytes of contract code, not a proxy delegation and not an empty account"
+  },
+  {
+   "id": "impl-init-flag",
+   "storage": "0x7eaf3c936c0109364e63a325652eb3568fa6c29d",
+   "slot": 0,
+   "is": "0x0",
+   "says": "the Initializable version and in-progress flag at this address are zero, so its initializer has never run here"
+  },
+  {
+   "id": "impl-manager",
+   "call": "0x7eaf3c936c0109364e63a325652eb3568fa6c29d",
+   "fn": "contractManager()(address)",
+   "is": "0x0000000000000000000000000000000000000000",
+   "says": "no contract manager is set at this address"
+  },
+  {
+   "id": "impl-validators",
+   "call": "0x7eaf3c936c0109364e63a325652eb3568fa6c29d",
+   "fn": "numberOfValidators()(uint256)",
+   "is": "0",
+   "says": "no validator is registered at this address"
+  },
+  {
+   "id": "proxy-impl",
+   "storage": "0x840c8122433a5aa7ad60c1bcdc36ab9dccf761a5",
+   "slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+   "is": "0x7eaf3c936c0109364e63a325652eb3568fa6c29d",
+   "says": "the EIP-1967 implementation slot of the proxy names this address as the code it runs"
+  },
+  {
+   "id": "proxy-state",
+   "call": "0x840c8122433a5aa7ad60c1bcdc36ab9dccf761a5",
+   "fn": "numberOfValidators()(uint256)",
+   "is": "69",
+   "says": "the proxy, not this address, carries the contract's state: 69 validators"
+  },
+  {
+   "id": "proxy-manager",
+   "call": "0x840c8122433a5aa7ad60c1bcdc36ab9dccf761a5",
+   "fn": "contractManager()(address)",
+   "is": "0xC04A10Fd5e6513242558f47331568aBD6185a310",
+   "says": "the proxy is wired to the SKALE contract manager, the contract whose getContract names the service"
+  },
+  {
+   "id": "manager-names-proxy",
+   "call": "0xC04A10Fd5e6513242558f47331568aBD6185a310",
+   "fn": "getContract(string)(address)",
+   "args": ["ValidatorService"],
+   "is": "0x840c8122433a5aa7ad60c1bcdc36ab9dccf761a5",
+   "says": "the SKALE contract manager names the proxy, not this address, as its ValidatorService"
+  },
+  {
+   "id": "impl-balance",
+   "call": "0xcA11bde05977b3631167028862bE2a173976CA11",
+   "fn": "getEthBalance(address)(uint256)",
+   "args": ["0x7eaf3c936c0109364e63a325652eb3568fa6c29d"],
+   "is": "0",
+   "says": "this address holds no ETH"
+  },
+  {
+   "id": "init-refused",
+   "call": "0x7eaf3c936c0109364e63a325652eb3568fa6c29d",
+   "fn": "initialize(address)",
+   "args": ["0x0000000000000000000000000000000000000001"],
+   "reverts_with": "Initializable: contract is already initialized",
+   "says": "the initializer reverts at this address, so it can never be set up here"
+  },
+  {
+   "id": "link-reverts",
+   "call": "0x7eaf3c936c0109364e63a325652eb3568fa6c29d",
+   "fn": "linkNodeAddress(address,bytes)",
+   "args": ["0x1111111111111111111111111111111111111111", "0x"],
+   "from": "0x2222222222222222222222222222222222222222",
+   "reverts_with": "0x752fa2000000000000000000000000002222222222222222222222222222222222222222",
+   "says": "the signature-checking function reverts ValidatorAddressDoesNotExist(msg.sender) at the missing validator record, before any recovery"
+  },
+  {
+   "id": "register-refused",
+   "call": "0x7eaf3c936c0109364e63a325652eb3568fa6c29d",
+   "fn": "registerValidator(string,string,uint256,uint256)",
+   "args": ["x", "y", 0, 0],
+   "from": "0x2222222222222222222222222222222222222222",
+   "reverts": true,
+   "says": "the only function that creates a validator record reverts at this address, so none can ever be created here"
+  },
+  {
+   "id": "grant-role-refused",
+   "call": "0x7eaf3c936c0109364e63a325652eb3568fa6c29d",
+   "fn": "grantRole(bytes32,address)",
+   "args": ["0x0000000000000000000000000000000000000000000000000000000000000000", "0x2222222222222222222222222222222222222222"],
+   "from": "0x2222222222222222222222222222222222222222",
+   "reverts_with": "AccessControl: sender must be an admin to grant",
+   "says": "no account holds the admin role at this address, so no owner-only or role-only function can be called"
+  },
+  {
+   "id": "init-nested-call",
+   "source": "0x7eaf3c936c0109364e63a325652eb3568fa6c29d",
+   "file": "contracts/delegation/ValidatorService.sol",
+   "lines": [115, 118],
+   "has": "Permissions.initialize(contractManagerAddress);",
+   "says": "the initializer this address exposes calls the base initializer, the nested initializer call a deployed contract refuses"
+  },
+  {
+   "id": "init-modifier",
+   "source": "0x7eaf3c936c0109364e63a325652eb3568fa6c29d",
+   "file": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol",
+   "lines": [84, 89],
+   "has": "(isTopLevelCall && _initialized < 1) || (!AddressUpgradeable.isContract(address(this)) && _initialized == 1)",
+   "says": "a nested initializer only passes where address(this) has no code, which a deployed contract never is again"
+  },
+  {
+   "id": "manager-setter-private",
+   "source": "0x7eaf3c936c0109364e63a325652eb3568fa6c29d",
+   "file": "contracts/Permissions.sol",
+   "lines": [146, 149],
+   "has": "function _setContractManager(address contractManagerAddress) private {",
+   "says": "the only writer of the contract-manager slot is a private function of this contract, so nothing outside can set it"
+  },
+  {
+   "id": "manager-setter-call",
+   "source": "0x7eaf3c936c0109364e63a325652eb3568fa6c29d",
+   "file": "contracts/Permissions.sol",
+   "lines": [124, 127],
+   "has": "_setContractManager(contractManagerAddress);",
+   "says": "that private setter is called from Permissions.initialize, the function this address cannot run"
+  }
+ ]
+}

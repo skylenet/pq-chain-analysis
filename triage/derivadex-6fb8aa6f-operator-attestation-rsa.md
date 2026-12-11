@@ -56,6 +56,16 @@ checks:
   has: "60056107d05a03fa"
   says: 'The register facet calls the modexp precompile (staticcall to address 5 with gas minus 2,000), the RSA step of a PKCS#1 check.'
   for: [what, justification, evidence-1, notes]
+- id: facet-custodian-1
+  bytecode: "0x60b2e9277eb7890b8b143671f4c8bd3201e25e73"
+  has: "526567697374726174696f6e3a20637573746f6469616e206d75737420626520"
+  says: 'The register facet carries the first half of its custodian revert reason ("custodian must be").'
+  for: [what, notes]
+- id: facet-custodian-2
+  bytecode: "0x60b2e9277eb7890b8b143671f4c8bd3201e25e73"
+  has: "617070726f76656420746f2072656769737465722061207369676e65722e"
+  says: 'The second half ("approved to register a signer"), so registration needs an approved custodian.'
+  for: [what, notes]
 - id: reg-tx
   tx: "0x386629b150ec38191a23a235d2c5f2fca1b6afb3ae44b1bd2bc5be718b2c9a00"
   to: "0x6fb8aa6fc6f27e591423009194529ae126660027"
@@ -99,7 +109,7 @@ related: []
 
 ## What happens
 
-DerivaDEX admits exchange operators: an operator registers its signer with an Intel Trust Authority attestation token signed with RSA-3072, checked by an unverified facet. Whoever can forge that RSA signature can register a signer of its own.
+DerivaDEX admits exchange operators: an operator registers its signer with an Intel Trust Authority attestation token signed with RSA-3072, checked by an unverified facet. Forging that RSA signature lets an approved custodian register a signer of its own choosing.
 
 ## Evidence
 
@@ -111,7 +121,7 @@ DerivaDEX admits exchange operators: an operator registers its signer with an In
 
 ### Mechanism
 
-The diamond (DerivaDEX, verified) routes register(bytes32,bytes,bytes) (selector 0xebc1b8ff) to facet 0x60b2e927 (unverified). The call carries a role (bytes32 "exchange-operator"), an Intel Trust Authority JWT (RS256, kid 9612356c..., attester_type SGX) and its 384-byte RSA signature. The facet parses the token's claims (sgx_mrenclave, sgx_isvsvn, sgx_report_data, attester_runtime_data), checks the signature with modexp (bytes 60056107d05a03fa), and records the signer bound in the report data. RSA-3072 falls to a quantum computer, so a forged token would admit a signer of the forger's choosing. What a registered signer can release is not established (see Questions). The admin is the diamond itself (getAdmin), so a fix is a governance vote and a diamond cut.
+The diamond (DerivaDEX, verified) routes register(bytes32,bytes,bytes) (selector 0xebc1b8ff) to facet 0x60b2e927 (unverified). The call carries a role (bytes32 "exchange-operator"), an Intel Trust Authority JWT (RS256, kid 9612356c..., attester_type SGX) and its 384-byte RSA signature. The facet parses the token's claims (sgx_mrenclave, sgx_isvsvn, sgx_report_data, attester_runtime_data), checks the signature with modexp (bytes 60056107d05a03fa), and records the signer bound in the report data. The facet also refuses a sender that is not an approved custodian (its revert reasons). RSA-3072 falls to a quantum computer, so a forged token would admit a signer of the forger's choosing. What a registered signer can release is not established (see Questions). The admin is the diamond itself (getAdmin), so a fix is a governance vote and a diamond cut.
 
 ### Checks
 
@@ -127,7 +137,8 @@ The diamond (DerivaDEX, verified) routes register(bytes32,bytes,bytes) (selector
 
 ### Questions
 
-- Where is Intel's RSA key held (facet code or diamond storage), and who can change it?
+- Intel's RSA modulus is not a constant in the facet's code (no 384-byte constant), so it is read from storage, likely under keccak256("diamond.standard.diamond.storage.DerivaDEX.Registration"): which unverified facet sets it, and is that setter governance-only?
+- Who approves custodians? A forger also needs an approved custodian as sender.
 - Whether a registered signer's checkpoints can release the diamond's funds, how many signers a checkpoint needs, and what bond they post, is not established; the impact and rating depend on it.
 - Category: the modulus is RSA-3072, above the 2048-bit line that the classical-exposure rule names. The card shows the pattern's category (classical-exposure); whether that is the right category is the same owners' question as #1160, left open.
 
@@ -135,3 +146,4 @@ The diamond (DerivaDEX, verified) routes register(bytes32,bytes,bytes) (selector
 
 - 2026-12-10: scaffolded by tools/new_finding.py at block 26598000.
 - 2026-12-10: for #1341 the signature is 384 bytes (RSA-3072) and the register transaction used 10,471,947 gas; the RSA-3072 category and the checkpoint threshold stay open, so the entry stays a candidate.
+- 2026-12-10: second reading for #1448; stays a candidate. Registration also needs an approved custodian (facet revert reasons); the key's location narrowed to storage.

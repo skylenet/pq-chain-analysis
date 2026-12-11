@@ -1,0 +1,92 @@
+[
+ {
+  "id": "proxy-impl",
+  "says": "the proxy's EIP-1967 implementation slot holds this address, so the proxy runs this code",
+  "status": "ok",
+  "found": "0x0000000000000000000000008cae0fc9dbb752c246b22fd5e5dacdb827bb9d11"
+ },
+ {
+  "id": "proxy-supply-1",
+  "says": "the proxy has minted 1,001 tokens of id 1: the code is in use behind the proxy",
+  "status": "ok",
+  "found": "1001"
+ },
+ {
+  "id": "proxy-supply-6",
+  "says": "the proxy has minted 2,119 tokens of id 6",
+  "status": "ok",
+  "found": "2119"
+ },
+ {
+  "id": "init-slot",
+  "says": "this address's initializer flag is zero: initialize has never run here",
+  "status": "ok",
+  "found": "0x0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "id": "owner-zero",
+  "says": "this address has no owner",
+  "status": "ok",
+  "found": "0x0000000000000000000000000000000000000000"
+ },
+ {
+  "id": "moderator-zero",
+  "says": "this address has no moderator",
+  "status": "ok",
+  "found": "0x0000000000000000000000000000000000000000"
+ },
+ {
+  "id": "signer-zero",
+  "says": "this address has no minting signer set",
+  "status": "ok",
+  "found": "0x0000000000000000000000000000000000000000"
+ },
+ {
+  "id": "name-empty",
+  "says": "this address has no name: the initializer that sets it never ran",
+  "status": "ok",
+  "found": ""
+ },
+ {
+  "id": "setter",
+  "says": "setMintingSigner is the function that writes the signer, and it is gated by onlyGov",
+  "status": "ok",
+  "found": "contracts/collections/GenesisCorporations.sol lines 145-147: function setMintingSigner(address newMintingSigner) external onlyGov { mintingSigner = newMintingSigner; }"
+ },
+ {
+  "id": "onlygov",
+  "says": "only the owner or the moderator may call it, and both are address(0) here",
+  "status": "ok",
+  "found": "contracts/collections/GenesisCorporations.sol lines 33-36: modifier onlyGov() { require(msg.sender == owner() || msg.sender == moderator, \"NFT: NOT_GOVERNANCE\"); _; }"
+ },
+ {
+  "id": "no-match",
+  "says": "a valid signature by a key of our own is refused: no signature matches the unset signer",
+  "status": "ok",
+  "found": "reverted (eth_call: {'code': 3, 'message': 'execution reverted: NFT: INVALID_SIGNATURE', 'data': '0x08c379a000000000000000000000000000000000000000000000000000000000000000)"
+ },
+ {
+  "id": "proxy-signer",
+  "says": "the signer the earlier row names is set in the proxy's storage, not at this address",
+  "status": "ok",
+  "found": "0x24183be0440409ebcd1c70260d98ab1268e36ac4"
+ },
+ {
+  "id": "init-open",
+  "says": "initialize still runs for any caller here, so this address can be set up fresh by anyone; that writes only this address's own storage, never the proxy's",
+  "status": "ok",
+  "found": ""
+ },
+ {
+  "id": "initopen",
+  "says": "the public initializer still runs for any caller, so this address could be set up again in its own storage",
+  "status": "ok",
+  "found": ""
+ },
+ {
+  "id": "initsrc",
+  "says": "initialize is public and guarded only by the initializer modifier",
+  "status": "ok",
+  "found": "contracts/collections/GenesisCorporations.sol lines 38-38: function initialize(string memory name_, string memory symbol_) public initializer {"
+ }
+]

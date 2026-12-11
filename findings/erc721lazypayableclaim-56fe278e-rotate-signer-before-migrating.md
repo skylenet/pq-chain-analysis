@@ -180,6 +180,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: mintSignature recovers via ECDSA and requires claim.signingAddress (LazyPayableClaim.sol:221-222); updateClaim (line 130, admin-gated) replaces it; tx 0xb43e\u2026 is a successful mintSignature"
   claims: "90e84ba326d77037e27332ce4b1f7e2392e8ffa3d124cfa3e6f9385d384a5298"
+- who: "skylenet:T-01a2620f-4d64-73ce-a407-8278e81861d8, Z.ai GLM"
+  date: 2026-12-10
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: verified source shows mintSignature recovers to the claim's stored signing address (recover, compare) with the open mint shut while it is set (mustsig), and admins replace the key by updateClaim (guard, update)"
+  claims: "90e84ba326d77037e27332ce4b1f7e2392e8ffa3d124cfa3e6f9385d384a5298"
 related: []
 ---
 

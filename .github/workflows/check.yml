@@ -23,6 +23,7 @@ jobs:
       - uses: astral-sh/setup-uv@v6
       - run: uv run tools/build.py --selftest
       - run: uv run tools/gate.py --selftest
+      - run: uv run tools/verify.py --selftest
       - run: uv run tools/verify_card.py --selftest
       - run: uv run tools/lead.py --selftest
       - run: uv run tools/golden.py --selftest

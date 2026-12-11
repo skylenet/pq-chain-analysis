@@ -253,3 +253,6 @@ at	key	who	step	outcome	detail
 2026-12-10T21:58:17Z	rotate-signer-before-migrating|0xf7e1c2830ec55f052738dd7e7c6761de5c69762c	reader-42	file	re-rated	findings/buylifc-f7e1c283-rotate-signer-before-migrating.md
 2026-12-10T21:58:17Z	signed-shortcut-lost|0x9d9535dae62f5f12ab83f1183dca1ead244b0db3	reader-42	file	re-rated	findings/ethybr-9d9535da-signed-shortcut-lost.md
 2026-12-10T21:58:17Z	signer-upgrade-only|0x9a00dabcb2cc9086fc5a663ce15bed080b43df22	reader-42	file	moved	findings/contract-9a00dabc-rotate-signer-before-migrating.md
+2026-12-10T22:15:52Z	7702-own-key-only|0x010fad2e907d03a0bcec613614ab6b740621f83f	reader-42	file	re-rated	findings/contract-010fad2e-7702-own-key-only.md
+2026-12-10T22:15:52Z	rotate-signer-before-migrating|0x52dd1724bf965b9c9c73b573e32b6b43e40a5dbc	reader-42	file	re-rated	findings/reunitpresale-52dd1724-rotate-signer-before-migrating.md
+2026-12-10T22:15:52Z	signed-shortcut-lost|0xd6c7bb8531295e88d364ea67d5d1acc7d3f87454	reader-42	file	re-rated	findings/fautor-d6c7bb85-signed-shortcut-lost.md

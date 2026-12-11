@@ -17,7 +17,7 @@ which has no refuter; and every card (not a removal) waits until `tools/verify_c
 verdict for its text (`review/work/out/<DIR>/verify.json`). Questions are never filed.
 
 Then the row's old card goes, when it was filed under another name before (never a file that holds another
-contract's card). Then every `related` entry that names a deleted finding is pointed at the cards filed from its
+contract's card, nor one this run wrote). Then every `related` entry that names a deleted finding is pointed at the cards filed from its
 rows (dropped when none was), and this reader's queue files are written (review.rows save). Writes only findings/,
 code/ and the reader's own queue files: an entry of triage/ or a file of code/ that nothing links any more is never
 deleted here (it may be another participant's work in progress).
@@ -271,7 +271,7 @@ def main():
             v = json.loads((WORK / "out" / key_dir(key) / "verify.json").read_text())
             text = verify_card.stamped(text, args.who, v, v["model"])
         filed.append((key, outcome, target, text, head, r))
-    gone = set()
+    gone = {f"findings/{f[2].name}" for f in filed if f[2]}  # a card this run writes is never deleted as another row's old card (#1461)
     filing = {f[0] for f in filed}
     for key, outcome, target, text, head, r in filed:
         old = r.get("old_path")

@@ -1,0 +1,152 @@
+[
+ {
+  "id": "proxy-impl",
+  "says": "the proxy's EIP-1967 implementation slot holds this address",
+  "status": "ok",
+  "found": "0x0000000000000000000000008cae0fc9dbb752c246b22fd5e5dacdb827bb9d11"
+ },
+ {
+  "id": "proxy-1967",
+  "says": "the proxy's code reads the EIP-1967 implementation slot",
+  "status": "ok",
+  "found": "present in 2,141 bytes"
+ },
+ {
+  "id": "proxy-code",
+  "says": "the proxy has contract code",
+  "status": "ok",
+  "found": "contract, 2,141 bytes"
+ },
+ {
+  "id": "proxy-supply-1",
+  "says": "the proxy has minted 1,001 tokens of id 1",
+  "status": "ok",
+  "found": "1001"
+ },
+ {
+  "id": "proxy-supply-6",
+  "says": "the proxy has minted 2,119 tokens of id 6",
+  "status": "ok",
+  "found": "2119"
+ },
+ {
+  "id": "proxy-name",
+  "says": "the live collection is at the proxy",
+  "status": "ok",
+  "found": "Planet IX - Genesis Corporations"
+ },
+ {
+  "id": "proxy-slot0",
+  "says": "the proxy's own Initializable slot is set: its storage is its own and initialized",
+  "status": "ok",
+  "found": "0x0000000000000000000000000000000000000000000000000000000000000001"
+ },
+ {
+  "id": "proxy-signer",
+  "says": "the signer is set in the proxy's storage",
+  "status": "ok",
+  "found": "0x24183be0440409ebcd1c70260d98ab1268e36ac4"
+ },
+ {
+  "id": "impl-code",
+  "says": "this address holds the GenesisCorporations code",
+  "status": "ok",
+  "found": "contract, 13,959 bytes"
+ },
+ {
+  "id": "impl-slot0",
+  "says": "this address's initializer flag is zero: never initialized here",
+  "status": "ok",
+  "found": "0x0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "id": "impl-owner",
+  "says": "this address has no owner",
+  "status": "ok",
+  "found": "0x0000000000000000000000000000000000000000"
+ },
+ {
+  "id": "impl-moderator",
+  "says": "this address has no moderator",
+  "status": "ok",
+  "found": "0x0000000000000000000000000000000000000000"
+ },
+ {
+  "id": "impl-signer",
+  "says": "this address has no minting signer",
+  "status": "ok",
+  "found": "0x0000000000000000000000000000000000000000"
+ },
+ {
+  "id": "impl-name",
+  "says": "this address has no name: the initializer that sets it never ran",
+  "status": "ok",
+  "found": ""
+ },
+ {
+  "id": "impl-supply-1",
+  "says": "no token of id 1 exists at this address",
+  "status": "ok",
+  "found": "0"
+ },
+ {
+  "id": "impl-supply-6",
+  "says": "no token of id 6 exists at this address",
+  "status": "ok",
+  "found": "0"
+ },
+ {
+  "id": "init-open",
+  "says": "initialize still runs for any caller here",
+  "status": "ok",
+  "found": ""
+ },
+ {
+  "id": "init-open-2",
+  "says": "a second caller can also initialize: the initializer flag is zero",
+  "status": "ok",
+  "found": ""
+ },
+ {
+  "id": "no-match",
+  "says": "a valid signature by key 0x7E5F... is refused: no signer matches",
+  "status": "ok",
+  "found": "reverted (eth_call: {'data': '0x08c379a0000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000164e)"
+ },
+ {
+  "id": "src-verify",
+  "says": "the recovered signer is compared with the stored mintingSigner",
+  "status": "ok",
+  "found": "contracts/collections/GenesisCorporations.sol lines 140-143: function _verifySignature(bytes memory message, bytes memory signature) private view returns (bool) { address signer = k"
+ },
+ {
+  "id": "src-init",
+  "says": "initialize is public and guarded only by the initializer modifier",
+  "status": "ok",
+  "found": "contracts/collections/GenesisCorporations.sol lines 38-38: function initialize(string memory name_, string memory symbol_) public initializer {"
+ },
+ {
+  "id": "src-init-owner",
+  "says": "initialize sets the moderator to the caller",
+  "status": "ok",
+  "found": "contracts/collections/GenesisCorporations.sol lines 38-46: function initialize(string memory name_, string memory symbol_) public initializer { __ERC1155_init(\"\"); __Ownable_init("
+ },
+ {
+  "id": "src-init-ownable",
+  "says": "initialize sets the owner to the caller",
+  "status": "ok",
+  "found": "contracts/collections/GenesisCorporations.sol lines 38-46: function initialize(string memory name_, string memory symbol_) public initializer { __ERC1155_init(\"\"); __Ownable_init("
+ },
+ {
+  "id": "src-onlygov",
+  "says": "onlyGov checks the owner or moderator",
+  "status": "ok",
+  "found": "contracts/collections/GenesisCorporations.sol lines 33-36: modifier onlyGov() { require(msg.sender == owner() || msg.sender == moderator, \"NFT: NOT_GOVERNANCE\"); _; }"
+ },
+ {
+  "id": "src-setter",
+  "says": "setMintingSigner writes the signer and is onlyGov",
+  "status": "ok",
+  "found": "contracts/collections/GenesisCorporations.sol lines 145-147: function setMintingSigner(address newMintingSigner) external onlyGov { mintingSigner = newMintingSigner; }"
+ }
+]

@@ -17,6 +17,14 @@ Two things are re-run for each file:
            check whose `for` names that fact (`for: [admin]`). Not re-read: copies, activity, project, label (the
            study's data); `whose` is a judgment a check may back.
   checks   every entry of `checks:` (CHECK_KINDS in tools/build.py). Each must give the result it states.
+  amounts  every token amount a `call` check's `says` states, and the parts of the card its `for` names, against the
+           raw `is` scaled by the token's decimals() read at the block: ETH is 18; a vault's or wrapper's amount in the
+           token behind it (asset(), token(), underlying()) takes that token's. An amount is compared only when its
+           unit is ETH or such a token's symbol, so raw units, gas and block distances are not, and only when it is
+           written to three significant digits or more (a round amount is often a part, a difference or a cap). A
+           `says` that states one such amount in its check's unit must match it, to its last digit ("about": within
+           a tenth; "over": up to ten times); elsewhere an amount fails when its digits are a check's value at another
+           power of ten.
 
 A check proves a fact, not what the card concludes from it: that is the reviewer's part. A `replay` check is checked
 against the study's published record of its fork engine, `studies/eip-8151-impact/results/replays.tsv` by default (one
@@ -30,6 +38,7 @@ import json
 import re
 import sys
 import urllib.request
+from fractions import Fraction
 from pathlib import Path
 
 from eth_abi import decode, encode
@@ -257,6 +266,159 @@ def run_check(c: dict, block: int, ctx: dict) -> tuple[str, str]:
     return FAIL, "unknown kind"
 
 
+# A token amount as the card writes it: 105,620.33 anyUSDC, 105.6 million anyUSDC, 1.056e8 anyUSDC, then its unit. Not
+# part of a hex string, an address, a dollar amount or a longer number.
+AMOUNT = re.compile(r"(?<![\w.,$#/-])(\d{1,3}(?:,\d{3})+|\d+)(?:\.(\d+))?(?:e([+-]?\d+))?(?:\s+(thousand|million|billion|trillion))?\s+(\S+)", re.I)
+QUALIFIER = re.compile(r"(about|around|roughly|nearly|almost|approximately|some|~|over|more than|above|at least|under|less than|below|up to)\s*$", re.I)
+RAW_AFTER = re.compile(r"\s+(raw\b|base units?\b|units?\b|satoshis?\b|sats\b|wei\b|gwei\b)", re.I)
+SCALE = {"thousand": 3, "million": 6, "billion": 9, "trillion": 12}
+
+
+def stated_amounts(text: str) -> list[tuple[Fraction, Fraction, str, str, str]]:
+    """(amount, one unit of its last digit, qualifier, unit in lower case, as written) for every amount in TEXT."""
+    out = []
+    for m in AMOUNT.finditer(text):
+        whole, frac, exp, word, unit = m.groups()
+        shift = int(exp or 0) + SCALE.get((word or "").lower(), 0) - len(frac or "")
+        q = QUALIFIER.search(text[max(0, m.start() - 15):m.start()])
+        unit = re.sub(r"(['’]s)?[.,;:)\]'\"’]*$", "", unit)
+        if unit.lower() not in ("eth", "ether") and unit.lower() == unit:  # a word, not a symbol: units, gas, blocks
+            continue
+        if RAW_AFTER.match(text, m.end()):  # 30,000 WBTC satoshis: raw units on purpose
+            continue
+        if text[max(0, m.start() - 1):m.start()] == "+" or re.match(r"\s+(more|less)\b", text[m.end():], re.I):
+            continue  # +0.0002 ETH, 0.0101 ETH more: a change, not what the check reads
+        unit = unit.lower()
+        out.append((Fraction(int(whole.replace(",", "") + (frac or ""))) * Fraction(10) ** shift, Fraction(10) ** shift,
+                    q.group(1).lower() if q else "", unit, m.group(0)))
+    return out
+
+
+def amount_fits(value: Fraction, stated: Fraction, ulp: Fraction, qualifier: str) -> bool:
+    """Whether a value read on chain is the amount written: to its last digit, rounded or cut; within a tenth when it
+    says "about"; at or above, but under ten times, when it says "over"; at or below when it says "under"."""
+    if qualifier in ("over", "more than", "above", "at least"):
+        return stated - ulp <= value <= 10 * stated + ulp
+    if qualifier in ("under", "less than", "below", "up to"):
+        return value <= stated + ulp
+    return abs(value - stated) <= (max(ulp, stated / 10) if qualifier else ulp)
+
+
+def token_of(address: str, block: int, ctx: dict) -> tuple[str, int] | None:
+    """(symbol in lower case, decimals) of the token at ADDRESS at BLOCK, or None when it answers no decimals()."""
+    key = (address.lower(), block)
+    cache = ctx.setdefault("tokens", {})
+    if key not in cache:
+        def ask(sig):
+            try:
+                return bytes.fromhex(nf.rpc("eth_call", [{"to": address, "data": "0x" + nf.sel(sig)}, hex(block)])[2:])
+            except RuntimeError:
+                return b""
+        dec, sym = ask("decimals()"), ask("symbol()")
+        try:
+            name = decode(["string"], sym)[0]
+        except Exception:
+            name = sym[:32].rstrip(b"\0").decode("utf-8", "replace")  # an old token answers bytes32 (MKR)
+        cache[key] = (name.strip().lower(), int.from_bytes(dec[:32], "big")) if len(dec) == 32 and int.from_bytes(dec, "big") <= 77 else None
+    return cache[key]
+
+
+def decimals_for(address: str, fn: str, block: int, unit: str, ctx: dict) -> int | None:
+    """The decimals of UNIT for a value FN reads from ADDRESS: 18 for ETH; else the token's, when ADDRESS has UNIT for
+    its symbol or, but for a token's own totalSupply, balanceOf and allowance, the token behind it does (asset(),
+    token(), underlying(): a vault, a wrapper). None when neither has."""
+    t = token_of(address, block, ctx)
+    if unit in ("eth", "ether"):
+        return None if t else 18  # what a token answers is in its own units
+    if t and t[0] == unit:
+        return t[1]
+    if t and fn in ("totalSupply", "balanceOf", "allowance"):
+        return None
+    behind = ctx.setdefault("behind", {})
+    if (address.lower(), block) not in behind:
+        found = []
+        for sig in ("asset()", "token()", "underlying()"):
+            try:
+                raw = bytes.fromhex(nf.rpc("eth_call", [{"to": address, "data": "0x" + nf.sel(sig)}, hex(block)])[2:])
+            except RuntimeError:
+                continue
+            if len(raw) == 32 and int.from_bytes(raw[:12], "big") == 0 and int.from_bytes(raw, "big"):
+                found.append("0x" + raw[12:].hex())
+        behind[(address.lower(), block)] = found
+    for at in behind[(address.lower(), block)]:
+        t = token_of(at, block, ctx)
+        if t and t[0] == unit:
+            return t[1]
+    return None
+
+
+def amount_rows(head: dict, body: str, ctx: dict) -> list[tuple[str, str, str]]:
+    """Every token amount the card states, in a check's `says` and in the parts of the card its `for` names, against
+    the raw `is` of its `call` checks scaled by the token's decimals (read at the block). An amount whose unit is not
+    ETH or the symbol of a token a check reads (units, gas, blocks, shares) is not compared."""
+    _, secs = build.section_texts(body)
+    secs = dict(secs)
+    parts = {"what": secs.get("What happens", "")}
+    for i, b in enumerate(re.findall(r"^- (.+)$", secs.get("Evidence", ""), re.M), 1):
+        parts[f"evidence-{i}"] = b
+    amounts = []  # (check, value, unit)
+    named = set()
+    for c in head.get("checks") or []:
+        if "call" not in c or "fn" not in c or c.get("is") is None or truth(c.get("reverts")) or c.get("reverts_with") is not None:
+            continue
+        fn, _, outs = split_fn(str(c["fn"]))
+        if fn == "decimals" or not outs or not re.fullmatch(r"\(uint\d*\)", outs.replace(" ", "")):
+            continue
+        wanted = {u for *_, u, _ in stated_amounts(str(c.get("says") or ""))}
+        for part in c.get("for") or []:
+            if part in parts:
+                named.add(part)
+                wanted |= {u for *_, u, _ in stated_amounts(parts[part])}
+        for unit in sorted(wanted):
+            dec = decimals_for(hexaddr(c["call"]), fn, c.get("at") or head["block"], unit, ctx)
+            if dec is not None:
+                amounts.append((c, Fraction(to_int(c["is"]), 10 ** dec), unit, dec))
+    out = []
+
+    def precise(written: str) -> bool:
+        """Written to three significant digits or more (105,620.33, 1.0562e8; not 1,000 or 0.5): a round amount is
+        often a part, a difference or a cap, and matches some power of ten of nearly anything."""
+        whole, frac = AMOUNT.match(written).group(1, 2)
+        digits = (whole.replace(",", "") + (frac or "")).lstrip("0") if frac else whole.replace(",", "").strip("0")
+        return len(digits) >= 3
+
+    def slip(v: Fraction, stated: Fraction, ulp: Fraction, q: str) -> bool:
+        """The amount's digits are the value's at another power of ten: the decimals got wrong."""
+        if not v or q in ("over", "more than", "above", "at least", "under", "less than", "below", "up to"):
+            return False
+        return any(amount_fits(v * Fraction(10) ** k, stated, ulp, q) for k in range(-30, 31) if k)
+
+    def judge(where: str, text: str, mine: list, own: bool) -> None:
+        found = stated_amounts(text)
+        for stated, ulp, q, unit, written in found:
+            vals = [(v, c, d) for c, v, u, d in mine if u == unit]
+            if not vals:
+                continue
+            if any(amount_fits(v, stated, ulp, q) for v, _, _ in vals):
+                fits = True
+            elif not precise(written):
+                continue
+            elif own and sum(u == unit for *_, u, _ in found) == 1:
+                fits = False  # a check's `says` that states one amount in its unit states the value it reads
+            elif any(slip(v, stated, ulp, q) for v, _, _ in vals):
+                fits = False
+            else:
+                continue  # another amount: a price, a cap, a deposit no check reads
+            shown = "; ".join(f"check {c.get('id')} reads {float(v):,.{2 if v >= 1 else 8}f} ({c['is']} at {d} decimals)" for v, c, d in vals)
+            out.append((f"amount in {where}", OK if fits else FAIL, f"{(q + ' ') if q else ''}{written.strip().rstrip('.,;:)')}: {shown}"[:240]))
+
+    for c in head.get("checks") or []:
+        judge(f"check {c.get('id')} says", str(c.get("says") or ""), [a for a in amounts if a[0] is c], True)
+    for part in sorted(named):
+        judge(part, parts[part], amounts, False)
+    return out
+
+
 def check_facts(head: dict, ctx: dict) -> list[tuple[str, str, str]]:
     c, block = head.get("contract") or {}, head.get("block")
     valuer = None
@@ -304,7 +466,7 @@ def check_facts(head: dict, ctx: dict) -> list[tuple[str, str, str]]:
 
 
 def verify_file(path: Path, ctx: dict) -> list[tuple[str, str, str]]:
-    head, _ = build.split(path, build.Problems())
+    head, body = build.split(path, build.Problems())
     if head is None or head.get("format") != 2:
         return [("format", FAIL, "not a format 2 finding")]
     if not isinstance(head.get("block"), int) or not isinstance((head.get("contract") or {}).get("address"), str):
@@ -321,10 +483,67 @@ def verify_file(path: Path, ctx: dict) -> list[tuple[str, str, str]]:
             wrong = isinstance(e, (KeyError, TypeError, IndexError, AttributeError, ValueError)) and not isinstance(e, json.JSONDecodeError)
             status, found = FAIL, f"{'the check is malformed' if wrong else 'could not run'}: {type(e).__name__}: {str(e)[:100]}"
         out.append((f"check {c.get('id')} ({c.get('says')})", status, found))
+    if not ctx.get("no_node"):
+        try:
+            out += amount_rows(head, body, ctx)
+        except Exception as e:  # a read that failed has checked nothing
+            out.append(("stated amounts", FAIL, f"could not run: {type(e).__name__}: {str(e)[:100]}"))
     return out
 
 
+def selftest() -> int:
+    """The stated-amount check on made-up cards, with the node's answers stubbed: a right card passes, a wrong one fails."""
+    tok, vault, multicall, usdc = "0x" + "11" * 20, "0x" + "22" * 20, "0x" + "33" * 20, "0x" + "44" * 20
+    word = lambda n: "0x" + "%064x" % n
+    text = lambda s: "0x" + encode(["string"], [s]).hex()
+    answers = {(tok, "decimals()"): word(6), (tok, "symbol()"): text("anyUSDC"), (usdc, "decimals()"): word(6),
+               (usdc, "symbol()"): text("USDC"), (vault, "decimals()"): word(18), (vault, "symbol()"): text("vUSDC"),
+               (vault, "asset()"): word(int(usdc, 16))}
+    sigs = {nf.sel(s): s for s in ("decimals()", "symbol()", "asset()", "token()", "underlying()")}
+
+    def rpc(method, params):
+        hit = answers.get((params[0]["to"].lower(), sigs.get(params[0]["data"][2:10])))
+        if hit is None:
+            raise RuntimeError("execution reverted")
+        return hit
+
+    def rows(says: str, what: str, call=tok, fn="totalSupply()(uint256)", raw="105620327090143"):
+        head = {"block": 1, "checks": [{"id": "x", "call": call, "fn": fn, "is": raw, "says": says, "for": ["what"]}]}
+        return [(w, s) for w, s, _ in amount_rows(head, f"## What happens\n\n{what}\n\n## Evidence\n\n- a\n", {})]
+
+    old, nf.rpc = nf.rpc, rpc
+    wrong = []
+    try:
+        cases = [  # (says, what, other check fields, the statuses expected)
+            ("105,620,327.09 anyUSDC are outstanding", "105,620,327 anyUSDC are outstanding.", {}, [OK, OK]),
+            ("105,620.33 anyUSDC are outstanding", "105,620.33 anyUSDC are outstanding.", {}, [FAIL, FAIL]),  # #1432
+            ("105.62 million anyUSDC", "about 105.6 million anyUSDC and 1.0562e8 anyUSDC", {}, [OK, OK, OK]),
+            ("105,620,328.09 anyUSDC", "", {}, [FAIL]),  # one digit off
+            ("105620327090143 units of anyUSDC", "a wait of 100,000 blocks and 21,000 gas", {}, []),
+            ("105620327090143 anyUSDC base units", "", {}, []),
+            ("the vault counts 3.76 USDC", "It counts 3.76 USDC.", {"call": vault, "fn": "totalAssets()(uint256)", "raw": "3760000"}, [OK, OK]),
+            ("the vault counts 3,760,000 USDC", "", {"call": vault, "fn": "totalAssets()(uint256)", "raw": "3760000"}, [FAIL]),
+            ("the lotto holds 0.28655 ETH", "A ticket costs 0.02 ETH; the lotto holds 0.28655 ETH.",
+             {"call": multicall, "fn": "getEthBalance(address)(uint256)", "raw": "286550000000000000"}, [OK, OK]),
+            ("", "It holds 286.55 ETH.", {"call": multicall, "fn": "getEthBalance(address)(uint256)", "raw": "286550000000000000"}, [FAIL]),
+            ("over 100 million anyUSDC are outstanding", "", {}, [OK]),
+            ("over 105,000 anyUSDC are outstanding", "", {}, [FAIL]),  # a thousand times more is not "over"
+            ("the last mint added 5,000 anyUSDC", "A cap of 100,000 anyUSDC.", {}, []),  # round: a part, a cap
+            ("after it: +1,234.56 anyUSDC, and 2,345.67 anyUSDC more", "", {}, []),  # changes
+        ]
+        for says, what, more, want in cases:
+            got = [s for _, s in rows(says, what, **more)]
+            if got != want:
+                wrong.append(f"{says!r} / {what!r}: {got}, expected {want}")
+    finally:
+        nf.rpc = old
+    print("\n".join(wrong) if wrong else "verify selftest passed")
+    return 1 if wrong else 0
+
+
 def main() -> int:
+    if sys.argv[1:] == ["--selftest"]:
+        return selftest()
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("files", nargs="+", type=Path)
     ap.add_argument("--value", action="store_true", help="also recompute what the address holds (about 150 reads)")

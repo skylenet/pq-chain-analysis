@@ -88,6 +88,22 @@ checks:
   - evidence-1
   - justification
   - action
+- id: router-const
+  bytecode: '0x2e13de8763a53a6af340930fadcad966ee79c845'
+  has: 7a250d5630b4cf539739df2c5dacb4c659f2488d
+  says: the unguarded swap arm reaches only the router fixed in the code
+  for:
+  - notes
+- id: router-allow
+  call: '0xdac17f958d2ee523a2206206994597c13d831ec7'
+  fn: allowance(address,address)(uint256)
+  args:
+  - '0x20f2d465f12694e9bfd4d58c12fbb12240171df2'
+  - '0x7a250d5630b4cf539739df2c5dacb4c659f2488d'
+  is: '0'
+  says: the account has approved nothing to that router at the block, so the unguarded swap arm moves no tokens today
+  for:
+  - notes
 - id: signer-code
   code: '0x135e7a48d77953da1f973602e0af24108de56bfb'
   is: empty
@@ -124,7 +140,7 @@ related: []
 
 ## What happens
 
-This account runs unverified code through an EIP-7702 delegation. A call from anyone but the account itself needs a signature from one key fixed in that code. If that key's account takes real code, its signatures stop counting and those calls fail; the account can still act by calling itself.
+This account runs unverified code via EIP-7702. A call from anyone but the account itself needs a signature from one key fixed in that code. The gated path is live: the fixed signer's account holds no code. If that key takes real code, those calls fail; the account can still act by calling itself.
 
 ## Evidence
 
@@ -136,19 +152,22 @@ This account runs unverified code through an EIP-7702 delegation. A call from an
 
 ### Mechanism
 
-The address is an EOA whose code is the EIP-7702 indicator to 0x2e13de8763a53a6af340930fadcad966ee79c845 (unverified, 19,276 bytes, 13 unresolved functions, RECEIVER constant 0x63e2...1f51). Its guard (0x1d21) compares CALLER with ADDRESS; when they differ it checks a deadline, recovers a signature with all remaining gas (0x269e) and requires a non-zero signer equal to the constant 0x135e7a48d77953da1f973602e0af24108de56bfb (0x1de6), else it reverts. The constant has no setter: replacing it needs a new delegate.
+The address is an EOA whose code is the EIP-7702 indicator to 0x2e13de8763a53a6af340930fadcad966ee79c845 (unverified, 19,276 bytes, RECEIVER constant 0x63e2...1f51). Its guard (0x1d21) compares CALLER with ADDRESS; when they differ it checks a deadline, recovers a signature with all remaining gas (0x269e) and requires a non-zero signer equal to the constant 0x135e7a48d77953da1f973602e0af24108de56bfb (0x1de6), else it reverts. The constant has no setter: replacing it needs a new delegate. Of the fourteen dispatcher arms, ten jump to the one guard (nine selectors plus the fallback) and two are read-only. The two unguarded arms cannot take the account's funds at the block: the payable arm (0x96b4b82f) forwards only the value its caller attaches (about 0.00045 of the 0.31 ETH a replay sent; with no value it reverts), and the swap arm (0x6d865f9f) swaps through the router fixed in its code with zero wei, which the account has approved nothing to. The gated arms carry the ERC-721 and ERC-1155 transfers, the token transfer and the ETH-carrying calls, so a fixed-signer signature gates every arm that can move the account's funds.
 
 ### Checks
 
-- Header facts at block 26,590,000. The post-snapshot scan (#524) counted 1,148 new accounts delegating to 0x2e13de8763a53a6af340930fadcad966ee79c845; type-4 authorizations since 2026-10-20 show 3,499 accounts delegating to it at the block, and this one holds the most.
+- Header facts at block 26,590,000. The post-snapshot scan (#524) counted 1,148 new accounts delegating to the delegate code; type-4 authorizations since 2026-10-20 show 3,499 at the block, this one holding the most.
 - Ruled out: an own-key reading (PQ-20): the account's own key is never recovered; a self-call skips the check.
+- All 14 dispatcher arms were read: the ten guard-gated ones carry the transfers and ETH-carrying calls; 0x40e3529d and 0xad7430cc make no calls; 0x6d865f9f contains the UniswapV2 getAmountsOut selector and a CALL forwarding zero wei; 0x96b4b82f is payable and forwards only attached value.
+- Replayed the account's own historical 0x96b4b82f calldata from 0x0000...dead at the block with the same value: the arm forwards a fee and a payment to the fixed receiver and keeps the rest; with no value it reverts before any call.
 
 ### History
 
 - 2026-12-09: scaffolded by tools/new_finding.py at block 26590000.
 - 2026-12-09: judged from the bytecode (task #557, row 92 of the post-snapshot proxy rows of #524).
-- 2026-12-10: read the delegate's dispatcher (parithosh:01a25b36-9d47): 13 selectors plus a fallback, and ten call sites jump to the one guard at 0x1d21, so the fixed signer's signature with a not-passed deadline gates every non-self call through it.
+- 2026-12-10: read all 14 dispatcher arms (13 selectors plus a fallback, ten call sites on the one guard at 0x1d21) and probed the two unguarded ones on chain: the transfers sit behind the guard, the payable arm moves only its caller's own value, and the swap arm reaches only the fixed router the account has not approved.
+- 2026-12-10: path state for the revised verify rules: the gated path is live at the block - the fixed signer's account holds no code, no global deadline or cap stands on it.
 
 ### Questions
 
-- What each of the 13 selectors does after the guard, in particular whether any moves the account's funds, was not read (unverified code).
+- The swap arm 0x6d865f9f is not gated and reaches the router fixed in its code; the account holds nothing approved to that router at the block, but the account grants its own approvals, so whether that arm can move tokens later depends on what the account approves.

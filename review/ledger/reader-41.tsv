@@ -64,3 +64,36 @@ at	key	who	step	outcome	detail
 2026-12-10T21:22:24Z	signed-shortcut-lost|0x1be3026fb5d9574bd839dc2c933c81002f957e99	reader-41	file	removed	findings/convexfraxbpstaker-1be3026f-signed-shortcut-lost.md
 2026-12-10T21:22:24Z	signed-shortcut-lost|0x7e10020e69caf1b80ecf6f057868d74f357c8f29	reader-41	file	kept	findings/bioacceleration-7e10020e-signed-shortcut-lost.md
 2026-12-10T21:22:24Z	signed-shortcut-lost|0x9d1cdfe4224bf0b3b8e72f3da605e2a351b84fea	reader-41	file	kept	findings/escrow-9d1cdfe4-signed-shortcut-lost.md
+2026-12-10T22:20:11Z	rotate-signer-before-migrating|0x1478b3300b4e284f4ca51075d37262360516a201	reader-41	take		
+2026-12-10T22:20:11Z	rotate-signer-before-migrating|0x17e1709cdc1f253013a1b8b75b75fa00efa7cce2	reader-41	take		
+2026-12-10T22:20:11Z	rotate-signer-before-migrating|0x2a8d150edf523b995e5a9cb592df2495eca0e8cc	reader-41	take		
+2026-12-10T22:20:11Z	rotate-signer-before-migrating|0x5ca281f8d13faf66d3b6744fd4bd02bd27c177fe	reader-41	take		
+2026-12-10T22:20:11Z	rotate-signer-before-migrating|0xa6e8f8da348f41d061d2a1b20c9cd22850050ccf	reader-41	take		
+2026-12-10T22:20:11Z	rotate-signer-before-migrating|0xb52aa1a8588c0938a4ae20aafa13207007ad29f5	reader-41	take		
+2026-12-10T22:20:11Z	rotate-signer-before-migrating|0xb887bc171e85bbc94ad08eef6eacd927c1ff7d49	reader-41	take		
+2026-12-10T22:20:11Z	rotate-signer-before-migrating|0xd4d8c2ec916e0d8f955d42ea7f91248d52e91b7d	reader-41	take		
+2026-12-10T22:20:11Z	rotate-signer-before-migrating|0xe8d846113ad52e58e9c3321ffb3b3381b53a3875	reader-41	take		
+2026-12-10T22:20:11Z	signed-shortcut-lost|0x024aeddcd61f0e7079f8759c402c1939ac1a3611	reader-41	take		
+2026-12-10T22:20:11Z	signed-shortcut-lost|0x2e3b7d5f7bbf2829a88cecd749eaca51551c0562	reader-41	take		
+2026-12-10T22:20:11Z	signed-shortcut-lost|0x3853e0f3d3908ddf428082a0730368e9b19e5e64	reader-41	take		
+2026-12-10T22:20:11Z	signed-shortcut-lost|0x630d0c9c5c7b556a5dd0ddae22fd0f0821e18396	reader-41	take		
+2026-12-10T22:20:11Z	signed-shortcut-lost|0x99c0d4137ab18da14759b836692dea3f94089a4d	reader-41	take		
+2026-12-10T22:20:11Z	signer-upgrade-only|0x70bde127c9b8c34d6479b9b247f503ceb1bad262	reader-41	take		
+2026-12-10T22:32:27Z	rotate-signer-before-migrating|0x6e4cde170e9082fb309884ac8d158de715bd78fa	r-6e4cde17-3	refuter	agree	
+2026-12-10T22:44:48Z	rotate-signer-before-migrating|0x032c562b3fc67b94c67955ac89e19dd238d6c724	r-032c562b-3	refuter	agree	
+2026-12-10T22:54:46Z	signed-shortcut-lost|0x024aeddcd61f0e7079f8759c402c1939ac1a3611	a-024aeddc	author	finding	confirmed INFORMATIONAL PQ-19 as otocogovernor-024aeddc-signed-shortcut-lost
+2026-12-10T23:31:08Z	signed-shortcut-lost|0x024aeddcd61f0e7079f8759c402c1939ac1a3611	r-024aeddc	refuter	agree	
+2026-12-10T23:32:47Z	signed-shortcut-lost|0x024aeddcd61f0e7079f8759c402c1939ac1a3611	reader-41	reader	kept	Kept, re-rated LOW to INFORMATIONAL under the migration-notice rubric. The OtoCo governor clone 0x024a…3611 (45-byte minimal proxy to verified 0x0600…6683, initialized for the KBLRCOIN company, token 0x4E12…70D0 read at the block) takes votes by direct castVote (counts _msgSender) or by ECDSA-signed castVoteBySig; under EIP-8151 the recovery returns address(0) for an account with real code and recover() reverts, so the voter loses only the signed vote — the act stays open by direct call (PQ-19). The card states the signed path is live at the block from the initialization read (name and token read), per verify_card step 6. My check of the card accepted (stamped, recorded in its reviews); my refuter agreed after 13 re-runnable checks — ERC-1271 selector absent, one ecrecover site, this is the clone in use — with no objections.
+2026-12-10T23:34:00Z	rotate-signer-before-migrating|0x0f32bef3bb4bf4baa39ad5d66583a52410619b34	r-0f32bef3-2	refuter	agree	
+2026-12-10T23:36:16Z	rotate-signer-before-migrating|0x0f32bef3bb4bf4baa39ad5d66583a52410619b34	reader-41	reader	removed	Not affected as filed: the address is one of 7 addresses running the same vault-family code, and at block 26438999 its signed path is closed for good — the validator threshold (slot 2) is 0 and every input to the two recovery paths (selectors 0x2ae2baff and 0xc30f2e87, answered by both refuters) reverts with the threshold require (0x37e8456b) before ecrecover is reached, behind a nonce/allowance gate and an empty owner-only whitelist; the owner is 0, the constructor disabled initializers, there is no proxy and no ERC-1271 or DELEGATECALL route, and no live key can set a threshold, so no signature can ever pass here again. My first refuter agreed after 18 checks (identifying the two selectors and their guards); the answer was set aside under refute1 and a fresh second refuter agreed after 21 re-runnable checks (threshold reverts before any recovery, constructor set nothing, no bypassing jump), answering the author's two open questions. Per the copies rule the other 6 family copies need their own rows from their own state, listed on the task for the lead.
+2026-12-10T23:42:20Z	signed-shortcut-lost|0x3853e0f3d3908ddf428082a0730368e9b19e5e64	a-3853e0f3	author	finding	confirmed INFORMATIONAL PQ-19 as usdt-3853e0f3-signed-shortcut-lost
+2026-12-10T23:49:25Z	rotate-signer-before-migrating|0xa6e8f8da348f41d061d2a1b20c9cd22850050ccf	a-a6e8f8da	author	finding	confirmed INFORMATIONAL PQ-17 as contract-a6e8f8da-rotate-signer-before-migrating
+2026-12-11T00:10:17Z	rotate-signer-before-migrating|0xb887bc171e85bbc94ad08eef6eacd927c1ff7d49	a-b887bc17	author	finding	candidate INFORMATIONAL PQ-17 as vandals-b887bc17-fixed-signer
+2026-12-11T01:01:50Z	rotate-signer-before-migrating|0x1478b3300b4e284f4ca51075d37262360516a201	a-1478b330	author	finding	candidate INFORMATIONAL PQ-17 as contract-1478b330-rotate-signer-before-migrating
+2026-12-11T01:17:30Z	7702-own-key-only|0x1614629e72db308e6243171e17dfe5a25992faef	reader-41	file	kept	findings/contract-1614629e-7702-own-key-only.md
+2026-12-11T01:17:30Z	rotate-signer-before-migrating|0x00346845fb86aec9d627109ff70cf4a27a6525fe	reader-41	file	kept	findings/staker-00346845-rotate-signer-before-migrating.md
+2026-12-11T01:17:30Z	rotate-signer-before-migrating|0x032c562b3fc67b94c67955ac89e19dd238d6c724	reader-41	file	removed	findings/032c562b-rotate-signer-before-migrating.md
+2026-12-11T01:17:30Z	rotate-signer-before-migrating|0x0f32bef3bb4bf4baa39ad5d66583a52410619b34	reader-41	file	removed	findings/0f32bef3-rotate-signer-before-migrating.md
+2026-12-11T01:17:30Z	rotate-signer-before-migrating|0x6e4cde170e9082fb309884ac8d158de715bd78fa	reader-41	file	removed	findings/mpwrmigration-6e4cde17-rotate-signer-before-migrating.md
+2026-12-11T01:17:30Z	signed-shortcut-lost|0x024aeddcd61f0e7079f8759c402c1939ac1a3611	reader-41	file	kept	findings/otocogovernor-024aeddc-signed-shortcut-lost.md
+2026-12-11T01:17:30Z	signed-shortcut-lost|0x621ef98282ac42d2bf4c20fc73912a16599e12fb	reader-41	file	kept	findings/liquiditygaugev6-621ef982-signed-shortcut-lost.md

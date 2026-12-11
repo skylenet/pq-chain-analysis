@@ -1,0 +1,178 @@
+{
+ "verdict": "not-affected",
+ "pattern": "PQ-17",
+ "issue": "rotate-signer-before-migrating",
+ "impact": "liveness",
+ "evidence_level": "source",
+ "disproof": {
+  "text": "This address is the implementation the proxy at 0xba6666b118f8303f990f3519df07e160227cce87 runs: the proxy's EIP-1967 implementation slot holds it, and the collection is live behind that proxy (1,001 tokens of id 1 and 2,119 of id 6 at the block). This address itself was never initialized: its initializer slot is zero and owner(), moderator() and mintingSigner() all return address(0), as does its name. So no signing key exists here, and the function that writes one is restricted to the owner or moderator, both unset. The public initialize(string,string) still runs for any caller because its initializer flag is zero, but it only sets up this address's own empty storage and never touches the proxy's. A valid signature from a key of our own is refused: mintWithSignature reverts with NFT: INVALID_SIGNATURE. The signer the earlier row names is the proxy's own: mintingSigner() at the proxy returns 0x24183be0440409EbcD1c70260D98ab1268E36AC4. The address in use is the proxy; a card about that signer belongs to it.",
+  "checks": [
+   "proxy-impl",
+   "proxy-supply-1",
+   "proxy-supply-6",
+   "init-slot",
+   "owner-zero",
+   "moderator-zero",
+   "signer-zero",
+   "name-empty",
+   "setter",
+   "onlygov",
+   "no-match",
+   "proxy-signer",
+   "initopen",
+   "initsrc"
+  ]
+ },
+ "mechanism": "GenesisCorporations keeps one mintingSigner in storage (line 25). mintWithSignature (lines 165-194) rebuilds the message from the caller, the ids, the amounts and a nonce, and _verifySignature (lines 140-143) recovers it with ECDSA and compares the recovered address with mintingSigner. setMintingSigner (lines 145-147) is the only writer and carries onlyGov (lines 33-36), which admits only the owner or the moderator. At this address the initializer (lines 38-46) has never run: the initializer slot is zero, so owner, moderator and mintingSigner are all address(0). The proxy at 0xba6666b118f8303f990f3519df07e160227cce87 holds its own copy of that state and is the address in use.",
+ "ruled_out": [
+  "the address in use on its own: it was never initialized (initializer slot zero) and every configured value (owner, moderator, signer, name, symbol) is unset, so no sale, signer or token was ever set up at it.",
+  "an owner or moderator who could set the key: both return address(0) and onlyGov admits only those two, so setMintingSigner cannot be called by anyone.",
+  "a way around the unset key: a valid signature from a key of our own is refused by mintWithSignature, and the other mint paths are onlyGov (authorizedMint, lines 149-152) or need a sale this address never configured.",
+  "anyone may still call the public initialize() here, since its initializer slot is zero; that would only write this address's own empty storage and cannot reach the proxy's state, so it does not make the signed path live for any user.",
+  "the proxy's signer is the proxy's own state, not this address's: the proxy's mintingSigner() is set and its tokens are minted, so the address in use is the proxy and it needs a row of its own."
+ ],
+ "questions": [],
+ "checks": [
+  {
+   "id": "proxy-impl",
+   "storage": "0xba6666b118f8303f990f3519df07e160227cce87",
+   "slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+   "is": "0x0000000000000000000000008cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "says": "the proxy's EIP-1967 implementation slot holds this address, so the proxy runs this code"
+  },
+  {
+   "id": "proxy-supply-1",
+   "call": "0xba6666b118f8303f990f3519df07e160227cce87",
+   "fn": "totalSupply(uint256)(uint256)",
+   "args": [
+    1
+   ],
+   "is": 1001,
+   "says": "the proxy has minted 1,001 tokens of id 1: the code is in use behind the proxy"
+  },
+  {
+   "id": "proxy-supply-6",
+   "call": "0xba6666b118f8303f990f3519df07e160227cce87",
+   "fn": "totalSupply(uint256)(uint256)",
+   "args": [
+    6
+   ],
+   "is": 2119,
+   "says": "the proxy has minted 2,119 tokens of id 6"
+  },
+  {
+   "id": "init-slot",
+   "storage": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "slot": 0,
+   "is": 0,
+   "says": "this address's initializer flag is zero: initialize has never run here"
+  },
+  {
+   "id": "owner-zero",
+   "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "fn": "owner()(address)",
+   "is": "0x0000000000000000000000000000000000000000",
+   "says": "this address has no owner"
+  },
+  {
+   "id": "moderator-zero",
+   "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "fn": "moderator()(address)",
+   "is": "0x0000000000000000000000000000000000000000",
+   "says": "this address has no moderator"
+  },
+  {
+   "id": "signer-zero",
+   "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "fn": "mintingSigner()(address)",
+   "is": "0x0000000000000000000000000000000000000000",
+   "says": "this address has no minting signer set"
+  },
+  {
+   "id": "name-empty",
+   "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "fn": "name()(string)",
+   "is": "",
+   "says": "this address has no name: the initializer that sets it never ran"
+  },
+  {
+   "id": "setter",
+   "source": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "file": "contracts/collections/GenesisCorporations.sol",
+   "lines": [
+    145,
+    147
+   ],
+   "has": "function setMintingSigner(address newMintingSigner) external onlyGov {",
+   "says": "setMintingSigner is the function that writes the signer, and it is gated by onlyGov"
+  },
+  {
+   "id": "onlygov",
+   "source": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "file": "contracts/collections/GenesisCorporations.sol",
+   "lines": [
+    33,
+    36
+   ],
+   "has": "require(msg.sender == owner() || msg.sender == moderator, \"NFT: NOT_GOVERNANCE\");",
+   "says": "only the owner or the moderator may call it, and both are address(0) here"
+  },
+  {
+   "id": "no-match",
+   "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "fn": "mintWithSignature(uint256[],uint256[],uint256,bytes)",
+   "args": [
+    [
+     1
+    ],
+    [
+     1
+    ],
+    12345,
+    "0x6eaa5611b5d84972015ed2545b2b97f6e799c51ee804e9b7f9c98a23d1af779e4260f0a38aa3920cfabc991569e6a54f9f3ee095fb5b802c5cdaa1622504c3511c"
+   ],
+   "from": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+   "reverts_with": "NFT: INVALID_SIGNATURE",
+   "says": "a valid signature by a key of our own is refused: no signature matches the unset signer"
+  },
+  {
+   "id": "proxy-signer",
+   "call": "0xba6666b118f8303f990f3519df07e160227cce87",
+   "fn": "mintingSigner()(address)",
+   "is": "0x24183be0440409ebcd1c70260d98ab1268e36ac4",
+   "says": "the signer the earlier row names is set in the proxy's storage, not at this address"
+  },
+  {
+   "id": "init-open",
+   "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "fn": "initialize(string,string)()",
+   "args": [
+    "X",
+    "Y"
+   ],
+   "from": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+   "is": "0x",
+   "says": "initialize still runs for any caller here, so this address can be set up fresh by anyone; that writes only this address's own storage, never the proxy's"
+  },
+  {
+   "id": "initopen",
+   "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "fn": "initialize(string,string)()",
+   "args": [
+    "A",
+    "B"
+   ],
+   "from": "0x0000000000000000000000000000000000000001",
+   "is": "0x",
+   "says": "the public initializer still runs for any caller, so this address could be set up again in its own storage"
+  },
+  {
+   "id": "initsrc",
+   "source": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "file": "contracts/collections/GenesisCorporations.sol",
+   "line": 38,
+   "has": "function initialize(string memory name_, string memory symbol_) public initializer {",
+   "says": "initialize is public and guarded only by the initializer modifier"
+  }
+ ]
+}

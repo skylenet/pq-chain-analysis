@@ -30,7 +30,7 @@ activity:
   txs_90d:
   last:
 impact: liveness
-action: Replace saleSigner, by a setter or an upgrade, before the current key's account takes real code.
+action: Rotate saleSigner with the owner-gated setSaleSigner setter before the current key's account takes real code.
 evidence_level: bytecode
 checks:
 - id: impl-slot
@@ -83,6 +83,23 @@ checks:
   for:
   - what
   - evidence-1
+- id: setter-tx
+  tx: '0xc5a98c98deade6f403853ee32c087990d8c9ab390d2e90d9dbf5aaf7a9dfbef3'
+  to: '0xba14e91804ae0407f8010ac9a58e3138340e2d7b'
+  ok: true
+  says: the owner set the current saleSigner through setSaleSigner on 2026-12-06
+  for:
+  - action
+- id: setter-gated
+  call: '0xba14e91804ae0407f8010ac9a58e3138340e2d7b'
+  fn: setSaleSigner(address)()
+  args:
+  - '0x90d451015ee4f4e5759618a5c97d1ecabcff7b0f'
+  from: '0x000000000000000000000000000000000000dead'
+  reverts: true
+  says: a non-owner's setSaleSigner reverts, so only the owner can rotate the signer
+  for:
+  - action
 - id: upgrade-owner
   call: '0xba14e91804ae0407f8010ac9a58e3138340e2d7b'
   fn: upgradeToAndCall(address,bytes)()
@@ -112,7 +129,7 @@ related: []
 
 ## What happens
 
-This LayerZero sale contract trusts one stored saleSigner key, recovered with ECDSA. If that key's account takes real code, the calls it signs stop until the owner replaces it. An EIP-7702 delegation keeps working.
+This LayerZero sale contract has an ECDSA check against a stored saleSigner key, with no ERC-1271 path. The check is dormant at the block: no tested call reaches it; the owner's setter runs. If that key's account takes real code, the calls it signs stop until the owner replaces it.
 
 ## Evidence
 
@@ -123,27 +140,26 @@ This LayerZero sale contract trusts one stored saleSigner key, recovered with EC
 
 ### Mechanism
 
-The address is an EIP-1967 proxy for unverified logic 0xe5849b17. The bytecode sweep of #524 found an ecrecover result compared with a stored address; the stored key is saleSigner (0x90d4...7b0f). saleSigner() returns that key as a constant, and the same key sits in the namespaced slot 0x8f5347fb...8f6814, which the logic embeds as a constant next to its ecrecover comparison (helper cluster at 0x4349-0x44c0, with a real ecrecover at 0x444f: PUSH32 slot, SLOAD, AND, EQ against the recovered address). The logic has no isValidSignature call. No dispatcher arm reaches the recovery cluster statically (stack-based jumps) and no live transaction in the 90 days before the block used the signature path: the 17 logs in the 90-day window came through selectors 0x467d5fc9, 0xf0dcc8e3, 0x4febf872, 0x4f1ef286 and pause/unpause, none of which reach ecrecover. The logic has no error strings and no ERC-1271 bytes; its two external dependencies (0x2853d8ddabf1d172104447942448c6a23762bb43 and 0x11780b940f7c02c8d1fc72af7e414b853b515c58) are unverified on Sourcify. Under EIP-8151 a key whose account has real code is not recovered.
+The address is an EIP-1967 proxy for unverified logic 0xe5849b17. The #524 sweep found an ecrecover result compared with a stored address; the stored key is saleSigner (0x90d4...7b0f). saleSigner() returns that key, and the same key sits in the namespaced slot 0x8f5347fb...8f6814, which the logic embeds as a constant next to its ecrecover comparison (helper cluster at 0x4349-0x44c0, with a real ecrecover at 0x444f: PUSH32 slot, SLOAD, AND, EQ against the recovered address). Just before its 65-byte signature-length check the helper loads an address from a computed slot and tests its EXTCODESIZE. The setter setSaleSigner(address) (0x5931babf) is Ownable-gated; the owner 0x346a...17bf ran it on 2026-12-06 to set the current key, and a non-owner's call reverts. The logic has no isValidSignature call and its two dependencies are unverified. Under EIP-8151 a key whose account has real code is not recovered.
 
 ### Checks
 
-- eth_getCode at block 26,590,000: 82 bytes
-- EIP-1967 implementation slot at block 26,590,000: 0xe5849b17242850cec05b57665bfeb1c5a9f8d35c
-- EIP-1967 admin slot empty; the implementation has an upgrade function; owner() at block 26,590,000: 0x346a259d7232249861d2372c55a13aec438017bf
-- Sourcify/Blockscout for 0xba14e91804ae0407f8010ac9a58e3138340e2d7b: not verified
-- Sourcify/Blockscout for 0xe5849b17242850cec05b57665bfeb1c5a9f8d35c: not verified
-- value at block 26,590,000: 0.00 ETH + 0 priced tokens = $0
-- Block 26,590,000: holds nothing priced; saleSigner 0x90d4...7b0f has no code.
+- EIP-1967 implementation slot at block 26,590,000: 0xe5849b17242850cec05b57665bfeb1c5a9f8d35c; admin slot empty
+- owner() at block 26,590,000: 0x346a259d7232249861d2372c55a13aec438017bf
 - eth_getStorageAt(namespaced slot) at block 26,590,000: 0x90d451015ee4f4e5759618a5c97d1ecabcff7b0f.
-- Disassembly of the runtime bytecode: the constant 0x8f5347fb...8f6814 appears once, inside the recovery cluster; the cluster's compare loads that slot, masks 20 bytes and EQs against the recovered address.
-- eth_getLogs over the 90 days to the block, paged in 30,000-block ranges (17 logs): every emitter is the proxy; the traced selectors do not reach the recovery cluster.
+- Disassembly: the constant 0x8f5347fb...8f6814 appears once, inside the recovery helper; the compare loads that slot, masks 20 bytes and EQs against the recovered address.
+- Dynamic sweep at the block of all 54 selectors the dispatcher compares, seven calldata shapes each, plus unlock(bytes) 0x48c89491 (whose arm reads the signer slot and is operator-gated through the sibling slot ...6813) with eight payload shapes: only the setter and unlock's arm touch the slot; no ecrecover.
+- Replay of all 14 historical transactions at their own blocks: none reaches the recovery helper.
+- setSaleSigner with the current key from the owner at the block succeeds; from 0x0000...dead it reverts 0x82b42900.
 
 ### History
 
 - 2026-12-09: scaffolded by tools/new_finding.py at block 26590000.
 - 2026-12-09: judged from bytecode (task #558, row 106).
 - 2026-12-10: read the recovery cluster from bytecode (real ecrecover at 0x444f comparing the namespaced signer slot), traced the 90-day logs; the carrying entry stays unidentified, so the card stays a candidate with the question narrowed.
+- 2026-12-10: swept all 54 dispatcher selectors and unlock(bytes), replayed all 14 historical transactions at their own blocks and probed the setter: none reaches the ecrecover; setSaleSigner is live and owner-only.
+- 2026-12-10: path state for the revised verify rules: the recovery path is dormant at the block - no tested call executes the ecrecover - while the owner's setter and the upgrade path stay live.
 
 ### Questions
 
-- Which entry carries the ecrecover comparison of the namespaced signer slot 0x8f5347fb...8f6814? The dispatcher reaches the cluster only through stack-based jumps, and no live call in the 90 days before the block used it.
+- Which entry calls the recovery helper? None of the 54 compared selectors, none of the eight unlock payload shapes and none of the 14 historical transactions executes it; the carrying entry, if any, stays unidentified.

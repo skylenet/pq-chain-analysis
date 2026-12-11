@@ -220,7 +220,10 @@ def checked(text: str) -> str | None:
 
 def stamped(text: str, who: str, verdict: dict, model: str, node: bool = True) -> str:
     """TEXT with an accepted check recorded as a `reviews` entry: who ran it, with which model, and the claims it is
-    good for."""
+    good for. A check WHO already recorded for these claims is not recorded twice."""
+    if any(isinstance(r, dict) and r.get("who") == who and r.get("claims") == claims(text, node)
+           for r in split(text)[0].get("reviews") or []):
+        return text
     end = text.find("\n---\n", 4)
     head, rest = text[:end + 1], text[end + 1:]
     entry = (f"- who: {json.dumps(who)}\n  date: {dt.date.today().isoformat()}\n  by: ai-assisted\n  verdict: confirmed\n"
@@ -672,6 +675,9 @@ def selftest() -> int:
         done = stamped(text, "someone:session, a model", ok, "test")
         assert checked(done) == "node" and split(done)[0]["reviews"][-1]["who"] == "someone:session, a model", "a recorded check is found"
         assert len(split(done)[0]["reviews"]) == len(split(text)[0].get("reviews") or []) + 1, "the entries already there stay"
+        assert stamped(done, "someone:session, a model", ok, "test") == done, "the same check stamped again adds nothing (#1564)"
+        assert len(split(stamped(done, "someone:other, a model", ok, "test"))[0]["reviews"]) == len(split(done)[0]["reviews"]) + 1, \
+            "another reader's check of the same claims is recorded"
         assert checked(done.replace("severity: HIGH", "severity: MEDIUM")) is None, "a claim changed after the check"
         assert checked(stamped(text, "someone", ok, "test", node=False)) == "files", "a check without a node is told apart"
     for bad in ({"verdict": "maybe", "reason": "x"}, {"verdict": "reject", "class": "", "reason": "x"},

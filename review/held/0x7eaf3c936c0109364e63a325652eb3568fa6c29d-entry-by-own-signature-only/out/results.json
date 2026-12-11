@@ -1,0 +1,92 @@
+[
+ {
+  "id": "proxy-impl",
+  "says": "the proxy's EIP-1967 implementation slot names this address as the code it runs",
+  "status": "ok",
+  "found": "0x0000000000000000000000007eaf3c936c0109364e63a325652eb3568fa6c29d"
+ },
+ {
+  "id": "impl-init-flag",
+  "says": "the initialized flag at this address is zero, so its initializer has never run here",
+  "status": "ok",
+  "found": "0x0000000000000000000000000000000000000000000000000000000000000000"
+ },
+ {
+  "id": "impl-manager",
+  "says": "the contract-manager slot at this address is unset, as it is before the initializer runs",
+  "status": "ok",
+  "found": "0x0000000000000000000000000000000000000000"
+ },
+ {
+  "id": "impl-validators",
+  "says": "no validator has ever been registered at this address",
+  "status": "ok",
+  "found": "0"
+ },
+ {
+  "id": "manager-names",
+  "says": "SKALE's contract manager names the proxy, not this address, as its ValidatorService",
+  "status": "ok",
+  "found": "0x840c8122433a5aa7ad60c1bcdc36ab9dccf761a5"
+ },
+ {
+  "id": "proxy-validators",
+  "says": "the proxy carries the contract's state: 69 validators registered",
+  "status": "ok",
+  "found": "69"
+ },
+ {
+  "id": "link-reverts",
+  "says": "a call to the signature-checking function here reverts at the caller's missing validator record, before any recovery",
+  "status": "ok",
+  "found": "reverted (eth_call: {'code': 3, 'message': 'execution reverted', 'data': '0x752fa2000000000000000000000000002222222222222222222222222222222222222222'})"
+ },
+ {
+  "id": "recover-compare",
+  "says": "the address recovered from the signature must equal the node address being linked",
+  "status": "ok",
+  "found": "contracts/delegation/ValidatorService.sol lines 298-298: .recover(sig) != nodeAddress"
+ },
+ {
+  "id": "validator-lookup",
+  "says": "the signature-checking function first looks up the caller's validator record",
+  "status": "ok",
+  "found": "contracts/delegation/ValidatorService.sol lines 294-294: uint256 validatorId = getValidatorId(msg.sender);"
+ },
+ {
+  "id": "no-record-reverts",
+  "says": "a caller without a validator record reverts there, so the lookup fails for every caller at an address with no validators",
+  "status": "ok",
+  "found": "contracts/delegation/ValidatorService.sol lines 561-566: function checkIfValidatorAddressExists( address validatorAddress ) public view override { if (!validatorAddressExists(va"
+ },
+ {
+  "id": "init-writes-manager",
+  "says": "the only code that writes the contract-manager slot is the initializer's private setter, and it refuses a zero manager",
+  "status": "ok",
+  "found": "contracts/Permissions.sol lines 146-149: function _setContractManager(address contractManagerAddress) private { require(contractManagerAddress != address(0), \"Co"
+ },
+ {
+  "id": "init-flag-set",
+  "says": "the initializer modifier sets the initialized flag, so a zero flag means it never ran",
+  "status": "ok",
+  "found": "@openzeppelin/contracts-upgradeable/proxy/utils/Initializable.sol lines 84-90: modifier initializer() { bool isTopLevelCall = !_initializing; require( (isTopLevelCall && _initialized < 1) || (!Addres"
+ },
+ {
+  "id": "init-open",
+  "says": "the initializer is a public function with no caller restriction, so anyone can still call it here",
+  "status": "ok",
+  "found": "contracts/delegation/ValidatorService.sol lines 117-117: ) public override initializer {"
+ },
+ {
+  "id": "balance",
+  "says": "this address holds no ETH",
+  "status": "ok",
+  "found": "0"
+ },
+ {
+  "id": "init-refused",
+  "says": "the implementation's initializer reverts as already initialized, so it can never be set up at its own address",
+  "status": "ok",
+  "found": "reverted (eth_call: {'data': '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000002e49)"
+ }
+]

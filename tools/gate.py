@@ -70,6 +70,7 @@ TRIES, PAUSE = 3, 300  # a node or a site that does not answer: 3 tries, 5 minut
 NODE = "127.0.0.1:8545"  # the archive node, through gate.yml's SSH forward
 MAINTAINERS = [m for m in os.environ.get("MAINTAINERS", "").split(",") if m]
 MARK = "<!-- pq-gate -->"
+REQUEUES, REQUEUED = 3, "main moved: the gate runs again"  # new gate runs one head gets when main moves under its merge
 KINDS = [  # a refusal's line -> its kind, the first that matches (kind): what tools/lead.py counts
     ("draft", r"^it is a draft"), ("no-merge", r"labeled `no-merge`"), ("not-listed", r"is not in `\.github/swarm-workers`"),
     ("too-big", r"more than the gate reads|at most \d+ in one pull request|requests to the node"),
@@ -512,6 +513,23 @@ def refuse(repo: str, n: int, head: str, why: list[str], force: bool = False) ->
     status(repo, head, "failure", why[0])
 
 
+def requeue(repo: str, n: int, head: str, statuses: list[dict], why: str, force: bool = False) -> bool:
+    """When main moved under a merge whose checks hold: one new gate run for the same head (gate.yml's
+    workflow_dispatch), said on the pull request, unless REQUEUES were already queued for this head (counted from its
+    statuses, as GitHub lists them). False when it queued none: the caller refuses (issue #1489)."""
+    done = sum(1 for s in statuses if s.get("context") == "gate" and (s.get("description") or "").startswith(REQUEUED))
+    if done >= REQUEUES:
+        return False
+    try:
+        gh("workflow", "run", "gate.yml", "-R", repo, "--ref", "main", "-f", f"pr={n}")
+    except GhError:
+        return False
+    status(repo, head, "pending", f"{REQUEUED} ({done + 1} of {REQUEUES})")
+    comment(repo, n, f"**Gate:** not merged yet: {why}. Every check held; the gate runs again on this commit by itself "
+                     f"({done + 1} of {REQUEUES}), and nobody needs to comment `/verify`.", force=force)
+    return True
+
+
 def node_checks(new: dict[str, str], tries: int = TRIES) -> list[str]:
     """What the archive node contradicts in these cards and triage entries, or why it could not be asked."""
     if log_windows(new) > MAX_LOG_WINDOWS:
@@ -578,12 +596,14 @@ def run(n: int, dry: bool) -> int:
 def merge(n: int, head: str) -> int:
     """The merge of a pull request whose checks hold at HEAD (gate.yml's `merge` job, which runs one at a time): main's
     rules on a local merge into main as it is now, then the merge, unless main moved meanwhile (an owner's merge):
-    then once more. A merge job that waited its turn while a newer gate run took up the same pull request, or while
-    the pull request moved, ends at once: the newer run answers (issue #312)."""
+    then once more. When main moved three times, or GitHub refuses the merge because main moved, the gate runs again
+    on the same head (requeue), up to REQUEUES times. A merge job that waited its turn while a newer gate run took up
+    the same pull request, or while the pull request moved, ends at once: the newer run answers (issue #312)."""
     repo = os.environ.get("GITHUB_REPOSITORY") or gh("repo", "view", "--json", "nameWithOwner", "-q", ".nameWithOwner").strip()
     allowed = workers((ROOT / ".github" / "swarm-workers").read_text(encoding="utf-8"))
     verify = os.environ.get("COMMENT", "").split()[:1] == ["/verify"]  # always answer an explicit `/verify` (#237)
-    if superseded(gh_list(f"repos/{repo}/commits/{head}/statuses", "{context, target_url, created_at}", "per_page=100"), run_url()):
+    statuses = gh_list(f"repos/{repo}/commits/{head}/statuses", "{context, target_url, created_at, description}", "per_page=100")
+    if superseded(statuses, run_url()):
         print("a newer gate run took up this pull request: it answers, and merges it if its checks hold; this run ends")
         return 0
     for _ in range(3):
@@ -600,12 +620,15 @@ def merge(n: int, head: str) -> int:
         if gh("api", f"repos/{repo}/branches/main", "--jq", ".commit.sha").strip() == main:
             break
     else:
-        refuse(repo, n, head, ["main moved three times while this was judged against it: comment `/verify` to try again"], force=verify)
+        if not requeue(repo, n, head, statuses, "main moved three times while this was judged against it", verify):
+            refuse(repo, n, head, ["main moved three times while this was judged against it: comment `/verify` to try again"], force=verify)
         return 0
     gh("pr", "review", str(n), "-R", repo, "--approve", "--body", "The gate's checks hold: see its comment.")
     try:
         gh("pr", "merge", str(n), "-R", repo, "--merge", "--match-head-commit", head)
     except GhError as e:
+        if "Base branch was modified" in str(e) and requeue(repo, n, head, statuses, "main moved while GitHub merged it", verify):
+            return 0
         refuse(repo, n, head, [f"every check holds, but GitHub refused the merge: {str(e)[:300]}"], force=verify)
         return 1
     for wf in ("pages.yml", "check.yml"):  # a merge by the workflow's token starts no workflow
@@ -914,6 +937,45 @@ def selftest() -> int:
         globals()["gh"] = real_gh2
         for k, v in env_before.items():
             os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
+    # when main moves under a merge whose checks hold, the gate queues itself again for the same head, a few times
+    # (issue #1489); GitHub's other refusals still refuse
+    real = {k: globals()[k] for k in ("gh", "gh_list", "merged", "workers")}
+    env_before = {k: os.environ.get(k) for k in ("GITHUB_RUN_ID", "GITHUB_REPOSITORY", "COMMENT")}
+    for k in env_before:
+        os.environ.pop(k, None)
+    os.environ["GITHUB_REPOSITORY"] = "o/r"
+    queued = lambda k: {"context": "gate", "target_url": f"r{k}", "created_at": f"2026-12-09T00:0{k}:00Z",
+                        "description": f"main moved: the gate runs again ({k} of 3)"}
+    for case, before, moves, refusal, want_run, want_exit in [
+        ("main moved three times", [], True, None, True, 0),
+        ("main moved three times on its third new run", [queued(1), queued(2), queued(3)], True, None, False, 0),
+        ("GitHub: Base branch was modified", [queued(1)], False, "GraphQL: Base branch was modified. Review and try the merge again.", True, 0),
+        ("GitHub refused for another reason", [], False, "GraphQL: Pull request is not mergeable", False, 1),
+    ]:
+        calls = []
+        def fake_gh(*a, body=None, moves=moves, refusal=refusal):
+            calls.append((a, body))
+            if a[:2] == ("api", "repos/o/r/pulls/7"):
+                return json.dumps({"head": {"sha": "c" * 40}, "state": "open", "user": {"login": "alice"}, "draft": False, "labels": []})
+            if a[:2] == ("api", "repos/o/r/branches/main"):
+                return ("e" if moves else "d") * 40
+            if a[:2] == ("pr", "merge") and refusal:
+                raise GhError(f"gh pr merge 7: {refusal}")
+            return ""
+        globals().update(gh=fake_gh, gh_list=lambda path, *x, before=before: before if path.endswith("/statuses") else [],
+                         merged=lambda repo, n, head: (None, [], "d" * 40), workers=lambda text: {"alice"})
+        try:
+            code = merge(7, "c" * 40)
+            ran = [a for a, _ in calls if a[:3] == ("workflow", "run", "gate.yml")]
+            failed = [b["description"] for _, b in calls if b and b.get("state") == "failure"]
+            if bool(ran) != want_run or (ran and "pr=7" not in ran[0]) or bool(failed) == want_run or code != want_exit:
+                wrong.append(f"merge() on {case}: new gate run {ran}, refused {failed}, exit {code}")
+        except Exception as e:
+            wrong.append(f"merge() on {case}: {type(e).__name__}: {e}")
+        finally:
+            globals().update(real)
+    for k, v in env_before.items():
+        os.environ.pop(k, None) if v is None else os.environ.__setitem__(k, v)
     print("\n".join(wrong) if wrong else "selftest passed")
     return 1 if wrong else 0
 

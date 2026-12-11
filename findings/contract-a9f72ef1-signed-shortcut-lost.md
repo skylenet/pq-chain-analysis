@@ -144,6 +144,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Signed 0xb0d42510 recovers vs owner slot 0 with no caller check; owner-only 0x293230b8 does the same open and succeeds at the block, pair unset, owner delegated"
   claims: "b30256be954f8a2581627cd746947c0c2446df2d773bfcb407bb134b9fb3ca01"
+- who: "skylenet:T-01a2620f-4d64-73ce-a407-8278e81861d8, Z.ai GLM"
+  date: 2026-12-10
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: the signed open reverts unless the signer recovers to the owner (recover, badsig), the direct open succeeds from the owner and refuses others (direct-ok, direct-no), and the owner still signs by delegation (ownercode)"
+  claims: "b30256be954f8a2581627cd746947c0c2446df2d773bfcb407bb134b9fb3ca01"
 related: []
 ---
 

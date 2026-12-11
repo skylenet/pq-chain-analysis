@@ -1,0 +1,69 @@
+{
+ "parts": [
+  {
+   "part": "disproof",
+   "holds": true,
+   "why": "The proxy 0xba6666b118f8303f990f3519df07e160227cce87's EIP-1967 slot holds this address and the proxy is the live collection (its own name, owner and signer; totalSupply 1,001 and 2,119), while this address's slot 0, owner, moderator, mintingSigner and name are empty and a valid signature from key 0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf is refused with NFT: INVALID_SIGNATURE, so no signer exists here; initialize is open, as the removal now says, and writes only this address's own storage (the proxy's slot 0 is 1), never the proxy's.",
+   "checks": ["proxy-impl", "proxy-1967", "proxy-code", "proxy-supply-1", "proxy-supply-6", "proxy-name", "proxy-slot0", "proxy-signer", "impl-code", "impl-slot0", "impl-owner", "impl-moderator", "impl-signer", "impl-name", "impl-supply-1", "impl-supply-6", "init-open", "no-match", "src-verify", "src-init", "src-init-owner", "src-init-ownable", "src-onlygov", "src-setter"]
+  }
+ ],
+ "attempts": {
+  "recoveries-seen": {
+   "result": "tried-holds",
+   "note": "The dossier's scan is empty (no window, recovered or replays) and the only recovery in the code compares with mintingSigner, which reads zero here, so no signature can have been accepted at this address; there is no real recovery to show the card applies.",
+   "checks": ["impl-signer", "src-verify"]
+  },
+  "unnamed-call": {
+   "result": "does-not-apply",
+   "note": "The only signature recovery is ECDSAUpgradeable.recover in _verifySignature, which calls the ecrecover precompile; the code makes no external call of the recovery's shape and the dossier records no DELEGATECALL, so there is no unnamed target or delegate-call here."
+  },
+  "other-contract": {
+   "result": "does-not-apply",
+   "note": "No other contract checks a signature on this one's behalf: the signature check is inside this code, and the proxy runs this code by delegatecall with its own storage (the proxy has a row of its own)."
+  },
+  "proxies": {
+   "result": "tried-holds",
+   "note": "A proxy does run this code with its own state, but that is the removal's own premise: this row's address is the implementation never used alone, and the reader added a row for the proxy (rotate-signer-before-migrating|0xba6666b118f8303f990f3519df07e160227cce87, in review/added/reader-70.jsonl), so the attempt does not undercut the removal.",
+   "checks": ["proxy-impl", "proxy-1967", "proxy-supply-1", "proxy-name"]
+  },
+  "disproof-read": {
+   "result": "tried-holds",
+   "note": "Every read was re-run at block 26,438,999: the proxy's EIP-1967 slot holds this address; the proxy's totalSupply is 1,001 and 2,119; this address's slot 0, owner, moderator, mintingSigner and name are empty; the proxy's mintingSigner is 0x24183be0440409EbcD1c70260D98ab1268E36AC4; a valid signature by key 0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf is refused with NFT: INVALID_SIGNATURE; and initialize still runs for two different callers.",
+   "checks": ["proxy-impl", "proxy-supply-1", "proxy-supply-6", "impl-slot0", "impl-owner", "impl-moderator", "impl-signer", "impl-name", "proxy-signer", "no-match", "init-open", "init-open-2"]
+  },
+  "reopened": {
+   "result": "tried-holds",
+   "note": "initialize is open, as the removal now says: anyone can become owner and moderator and set a minting signer, but that writes only this address's own storage (the proxy's slot 0 is 1 and its name, owner and signer are its own), so it starts a fresh empty collection at this address, not the live one; no signer exists here at the block.",
+   "checks": ["init-open", "src-init", "src-init-owner", "src-init-ownable", "src-onlygov", "src-setter"]
+  }
+ },
+ "verdict": "agree",
+ "objections": [],
+ "checks": [
+  {"id": "proxy-impl", "storage": "0xba6666b118f8303f990f3519df07e160227cce87", "slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc", "is": "0x0000000000000000000000008cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "says": "the proxy's EIP-1967 implementation slot holds this address"},
+  {"id": "proxy-1967", "bytecode": "0xba6666b118f8303f990f3519df07e160227cce87", "has": "360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc", "says": "the proxy's code reads the EIP-1967 implementation slot"},
+  {"id": "proxy-code", "code": "0xba6666b118f8303f990f3519df07e160227cce87", "is": "contract", "bytes": 2141, "says": "the proxy has contract code"},
+  {"id": "proxy-supply-1", "call": "0xba6666b118f8303f990f3519df07e160227cce87", "fn": "totalSupply(uint256)(uint256)", "args": [1], "is": 1001, "says": "the proxy has minted 1,001 tokens of id 1"},
+  {"id": "proxy-supply-6", "call": "0xba6666b118f8303f990f3519df07e160227cce87", "fn": "totalSupply(uint256)(uint256)", "args": [6], "is": 2119, "says": "the proxy has minted 2,119 tokens of id 6"},
+  {"id": "proxy-name", "call": "0xba6666b118f8303f990f3519df07e160227cce87", "fn": "name()(string)", "is": "Planet IX - Genesis Corporations", "says": "the live collection is at the proxy"},
+  {"id": "proxy-slot0", "storage": "0xba6666b118f8303f990f3519df07e160227cce87", "slot": 0, "is": 1, "says": "the proxy's own Initializable slot is set: its storage is its own and initialized"},
+  {"id": "proxy-signer", "call": "0xba6666b118f8303f990f3519df07e160227cce87", "fn": "mintingSigner()(address)", "is": "0x24183be0440409ebcd1c70260d98ab1268e36ac4", "says": "the signer is set in the proxy's storage"},
+  {"id": "impl-code", "code": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "is": "contract", "bytes": 13959, "says": "this address holds the GenesisCorporations code"},
+  {"id": "impl-slot0", "storage": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "slot": 0, "is": 0, "says": "this address's initializer flag is zero: never initialized here"},
+  {"id": "impl-owner", "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "fn": "owner()(address)", "is": "0x0000000000000000000000000000000000000000", "says": "this address has no owner"},
+  {"id": "impl-moderator", "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "fn": "moderator()(address)", "is": "0x0000000000000000000000000000000000000000", "says": "this address has no moderator"},
+  {"id": "impl-signer", "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "fn": "mintingSigner()(address)", "is": "0x0000000000000000000000000000000000000000", "says": "this address has no minting signer"},
+  {"id": "impl-name", "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "fn": "name()(string)", "is": "", "says": "this address has no name: the initializer that sets it never ran"},
+  {"id": "impl-supply-1", "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "fn": "totalSupply(uint256)(uint256)", "args": [1], "is": 0, "says": "no token of id 1 exists at this address"},
+  {"id": "impl-supply-6", "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "fn": "totalSupply(uint256)(uint256)", "args": [6], "is": 0, "says": "no token of id 6 exists at this address"},
+  {"id": "init-open", "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "fn": "initialize(string,string)()", "args": ["X", "Y"], "from": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf", "is": "0x", "says": "initialize still runs for any caller here"},
+  {"id": "init-open-2", "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "fn": "initialize(string,string)()", "args": ["A", "B"], "from": "0x0000000000000000000000000000000000000001", "is": "0x", "says": "a second caller can also initialize: the initializer flag is zero"},
+  {"id": "no-match", "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "fn": "mintWithSignature(uint256[],uint256[],uint256,bytes)", "args": [[1], [1], 12345, "0x6eaa5611b5d84972015ed2545b2b97f6e799c51ee804e9b7f9c98a23d1af779e4260f0a38aa3920cfabc991569e6a54f9f3ee095fb5b802c5cdaa1622504c3511c"], "from": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf", "reverts_with": "NFT: INVALID_SIGNATURE", "says": "a valid signature by key 0x7E5F... is refused: no signer matches"},
+  {"id": "src-verify", "source": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "file": "contracts/collections/GenesisCorporations.sol", "lines": [140, 143], "has": "return(signer == mintingSigner);", "says": "the recovered signer is compared with the stored mintingSigner"},
+  {"id": "src-init", "source": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "file": "contracts/collections/GenesisCorporations.sol", "line": 38, "has": "function initialize(string memory name_, string memory symbol_) public initializer {", "says": "initialize is public and guarded only by the initializer modifier"},
+  {"id": "src-init-owner", "source": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "file": "contracts/collections/GenesisCorporations.sol", "lines": [38, 46], "has": "moderator = msg.sender;", "says": "initialize sets the moderator to the caller"},
+  {"id": "src-init-ownable", "source": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "file": "contracts/collections/GenesisCorporations.sol", "lines": [38, 46], "has": "__Ownable_init();", "says": "initialize sets the owner to the caller"},
+  {"id": "src-onlygov", "source": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "file": "contracts/collections/GenesisCorporations.sol", "lines": [33, 36], "has": "require(msg.sender == owner() || msg.sender == moderator, \"NFT: NOT_GOVERNANCE\");", "says": "onlyGov checks the owner or moderator"},
+  {"id": "src-setter", "source": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11", "file": "contracts/collections/GenesisCorporations.sol", "lines": [145, 147], "has": "function setMintingSigner(address newMintingSigner) external onlyGov {", "says": "setMintingSigner writes the signer and is onlyGov"}
+ ]
+}

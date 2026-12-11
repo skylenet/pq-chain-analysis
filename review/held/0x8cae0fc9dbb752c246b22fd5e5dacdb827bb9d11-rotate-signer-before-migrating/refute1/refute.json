@@ -1,0 +1,198 @@
+{
+ "parts": [
+  {
+   "part": "disproof",
+   "holds": false,
+   "why": "The removal's conclusion stands on every read I re-ran at block 26,438,999: this address is the implementation the proxy 0xba6666... runs, its Initializable flag, owner, moderator and mintingSigner are zero, its name is empty, a valid signature is refused, and the proxy's own signer is 0x2418.... But the sentence 'the function that writes one is restricted to the owner or moderator, both unset, so nobody can install one' is false: initialize(string,string) is public and its flag is zero, so any caller can initialize this address, become its owner and moderator, and then call setMintingSigner; the author's own init-open check shows that call succeeding.",
+   "checks": ["impl-slot0", "impl-owner", "impl-moderator", "impl-signer", "impl-name", "no-match", "init-open", "init-source", "init-ownable", "setter", "onlygov"]
+  }
+ ],
+ "attempts": {
+  "recoveries-seen": {
+   "result": "does-not-apply",
+   "note": "the dossier's scan is empty (no window, no recovered list) and studies/eip-8151-impact/results/replays.tsv has no run for this address or for the proxy that runs its code, so there is no trace or replay of a recovery to read."
+  },
+  "unnamed-call": {
+   "result": "does-not-apply",
+   "note": "the dossier's scan has no codes block; the contract's one recovery is the ecrecover precompile called directly in ECDSAUpgradeable line 173, and its only external call is owner().call{value: ...} in withdraw (GenesisCorporations line 57); this contract makes no delegatecall, the proxy delegates into it.",
+   "checks": ["recover-precompile"]
+  },
+  "other-contract": {
+   "result": "does-not-apply",
+   "note": "the dossier lists no dependents; the only contract that runs this code is the proxy 0xba6666..., which delegates into it rather than checking a signature on its behalf, so the direction is the reverse of this attempt."
+  },
+  "proxies": {
+   "result": "tried-holds",
+   "note": "a proxy does run this code: 0xba6666...'s EIP-1967 slot holds this address at block 26,438,999 and the collection is live there (1,001 tokens of id 1, 2,119 of id 6, signer 0x2418..., an EOA with no code). The removal says exactly this and puts the signer at the proxy, which has its own row (rotate-signer-before-migrating|0xba6666..., added by reader-70, still todo), so removing this implementation's row loses nothing.",
+   "checks": ["proxy-impl", "proxy-supply-1", "proxy-supply-6", "proxy-signer", "proxy-signer-eoa"]
+  },
+  "disproof-read": {
+   "result": "tried-holds",
+   "note": "every read the disproof rests on reproduces at block 26,438,999: slot 0 zero, owner, moderator and mintingSigner zero, name empty, a valid signature refused with NFT: INVALID_SIGNATURE, and the proxy's signer 0x2418.... Only the step from 'owner and moderator unset' to 'nobody can install one' does not follow (see the disproof part and the reopened attempt).",
+   "checks": ["impl-slot0", "impl-owner", "impl-signer", "impl-name", "no-match", "proxy-signer"]
+  },
+  "reopened": {
+   "result": "tried-holds",
+   "note": "the signer can be set again by someone: initialize is open (slot 0 zero; an eth_call from an ordinary address returns success) and its source makes the caller the owner and moderator, so setMintingSigner can follow. But that only starts a new, empty collection in this address's own storage (owner, name, supply and ETH zero at the block) with the caller's own signer; it never writes the proxy's storage, and the address holds nothing, so the finding does not apply to the address in use and the removal stands. Its text must say this instead of 'nobody can install one'.",
+   "checks": ["init-open", "init-source", "init-ownable", "setter", "impl-supply-1", "impl-eth"]
+  }
+ },
+ "verdict": "disagree",
+ "objections": [
+  "disproof: 'nobody can install one' is false — initialize(string,string) is public and its flag is zero, so any caller can become owner and moderator and call setMintingSigner; the removal should say that no signer exists here and that anyone could initialize this address, which would only start a new, empty collection in this address's own storage and never touch the proxy's."
+ ],
+ "checks": [
+  {
+   "id": "proxy-impl",
+   "storage": "0xba6666b118f8303f990f3519df07e160227cce87",
+   "slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+   "is": "0x0000000000000000000000008cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "says": "the proxy's EIP-1967 implementation slot holds this address at block 26,438,999, so the proxy runs this code"
+  },
+  {
+   "id": "proxy-supply-1",
+   "call": "0xba6666b118f8303f990f3519df07e160227cce87",
+   "fn": "totalSupply(uint256)(uint256)",
+   "args": [1],
+   "is": 1001,
+   "says": "the proxy has minted 1,001 tokens of id 1: the collection is live there"
+  },
+  {
+   "id": "proxy-supply-6",
+   "call": "0xba6666b118f8303f990f3519df07e160227cce87",
+   "fn": "totalSupply(uint256)(uint256)",
+   "args": [6],
+   "is": 2119,
+   "says": "the proxy has minted 2,119 tokens of id 6"
+  },
+  {
+   "id": "proxy-signer",
+   "call": "0xba6666b118f8303f990f3519df07e160227cce87",
+   "fn": "mintingSigner()(address)",
+   "is": "0x24183be0440409ebcd1c70260d98ab1268e36ac4",
+   "says": "the signer the earlier row names is set in the proxy's storage, not at this address"
+  },
+  {
+   "id": "proxy-signer-eoa",
+   "code": "0x24183be0440409ebcd1c70260d98ab1268e36ac4",
+   "is": "empty",
+   "says": "the proxy's minting signer has no code at the block, so the proxy's signed path is a live ECDSA path"
+  },
+  {
+   "id": "impl-code",
+   "code": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "is": "contract",
+   "bytes": 13959,
+   "says": "this address is a 13,959-byte contract, the GenesisCorporations runtime"
+  },
+  {
+   "id": "impl-slot0",
+   "storage": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "slot": 0,
+   "is": 0,
+   "says": "the Initializable flag at slot 0 is zero: initialize has never run here and can still run"
+  },
+  {
+   "id": "impl-owner",
+   "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "fn": "owner()(address)",
+   "is": "0x0000000000000000000000000000000000000000",
+   "says": "this address has no owner"
+  },
+  {
+   "id": "impl-moderator",
+   "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "fn": "moderator()(address)",
+   "is": "0x0000000000000000000000000000000000000000",
+   "says": "this address has no moderator"
+  },
+  {
+   "id": "impl-signer",
+   "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "fn": "mintingSigner()(address)",
+   "is": "0x0000000000000000000000000000000000000000",
+   "says": "this address has no minting signer set"
+  },
+  {
+   "id": "impl-name",
+   "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "fn": "name()(string)",
+   "is": "",
+   "says": "this address has no name: the initializer that writes it never ran"
+  },
+  {
+   "id": "impl-supply-1",
+   "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "fn": "totalSupply(uint256)(uint256)",
+   "args": [1],
+   "is": 0,
+   "says": "no token of id 1 was ever minted at this address"
+  },
+  {
+   "id": "impl-eth",
+   "call": "0xcA11bde05977b3631167028862bE2a173976CA11",
+   "fn": "getEthBalance(address)(uint256)",
+   "args": ["0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11"],
+   "is": 0,
+   "says": "this address holds no ETH"
+  },
+  {
+   "id": "init-open",
+   "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "fn": "initialize(string,string)()",
+   "args": ["X", "Y"],
+   "from": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+   "is": "0x",
+   "says": "initialize still runs for any caller here, so this address can be set up fresh by anyone"
+  },
+  {
+   "id": "init-source",
+   "source": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "file": "contracts/collections/GenesisCorporations.sol",
+   "lines": [38, 46],
+   "has": "moderator = msg.sender;",
+   "says": "the initializer makes its caller the moderator of this address"
+  },
+  {
+   "id": "init-ownable",
+   "source": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "file": "@openzeppelin/contracts-upgradeable/access/OwnableUpgradeable.sol",
+   "lines": [34, 35],
+   "has": "_transferOwnership(_msgSender());",
+   "says": "the initializer makes its caller the owner of this address"
+  },
+  {
+   "id": "setter",
+   "source": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "file": "contracts/collections/GenesisCorporations.sol",
+   "lines": [145, 147],
+   "has": "function setMintingSigner(address newMintingSigner) external onlyGov {",
+   "says": "setMintingSigner is the function that writes the signer, and it is gated by onlyGov"
+  },
+  {
+   "id": "onlygov",
+   "source": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "file": "contracts/collections/GenesisCorporations.sol",
+   "lines": [33, 36],
+   "has": "require(msg.sender == owner() || msg.sender == moderator, \"NFT: NOT_GOVERNANCE\");",
+   "says": "only the owner or the moderator may call it, and both are address(0) at this address at the block"
+  },
+  {
+   "id": "no-match",
+   "call": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "fn": "mintWithSignature(uint256[],uint256[],uint256,bytes)",
+   "args": [[1], [1], 12345, "0x6eaa5611b5d84972015ed2545b2b97f6e799c51ee804e9b7f9c98a23d1af779e4260f0a38aa3920cfabc991569e6a54f9f3ee095fb5b802c5cdaa1622504c3511c"],
+   "from": "0x7E5F4552091A69125d5DfCb7b8C2659029395Bdf",
+   "reverts_with": "NFT: INVALID_SIGNATURE",
+   "says": "a valid signature by a key of our own is refused: no signature matches the unset signer"
+  },
+  {
+   "id": "recover-precompile",
+   "source": "0x8cae0fc9dbb752c246b22fd5e5dacdb827bb9d11",
+   "file": "@openzeppelin/contracts-upgradeable/utils/cryptography/ECDSAUpgradeable.sol",
+   "lines": [173, 176],
+   "has": "address signer = ecrecover(hash, v, r, s);",
+   "says": "the recovery is the ecrecover precompile, called directly in this code, not an unnamed external call"
+  }
+ ]
+}
