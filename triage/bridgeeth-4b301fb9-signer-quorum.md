@@ -138,6 +138,14 @@ checks:
   for:
   - what
   - evidence-2
+- id: totallocked
+  call: '0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8'
+  fn: totalLocked()(uint256)
+  is: 0
+  says: no deposits are outstanding at the block
+  for:
+  - what
+  - notes
 sources:
 - who: "skylenet:T-01a261e8-8d20-7160-bd8c-beb54c5406ad"
   date: 2026-12-10

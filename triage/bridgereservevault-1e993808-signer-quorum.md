@@ -4,7 +4,7 @@ format: 2
 title: Reserve vault pays vouchers on two stored signers' ECDSA signatures
 status: candidate
 severity: MEDIUM
-justification: Forged signer keys pay the pool out to any address; immutable, so the fix is a new vault users move to.
+justification: Forged signer keys pay the pool out to any address; the fix is a new vault the owner moves users to.
 category: quantum-exposure
 pattern: PQ-5
 study:
