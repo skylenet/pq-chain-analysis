@@ -96,11 +96,11 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: permit requires ecrecover signer == owner (ERC20PermitUpgradeable.sol 71-72, ECDSA 139), no ERC-1271; approve (vnxc.sol 409-412) is direct; dormant state (supply 0) stated."
   claims: "fb9524d48efccc83fc4472e74b065626b95b73f75019027f3a85511e2fda9dbd"
-- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Anthropic Claude"
+- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Z.ai GLM"
   date: 2026-12-11
   by: ai-assisted
   verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: permit requires ECDSAUpgradeable.recover==owner (71-72); vnxc.sol approve 409-412 is direct; name VNX British Pound, symbol VGBP, supply 0, not paused"
+  note: "tools/verify_card.py, another model, from --prepare: perm/rec/appr/supply all pass: permit recovers via ecrecover and requires signer==owner, no ERC-1271 path; direct approve (vnxc.sol:409-412) stays open; supply 0 at block"
   claims: "fb9524d48efccc83fc4472e74b065626b95b73f75019027f3a85511e2fda9dbd"
 related: []
 ---

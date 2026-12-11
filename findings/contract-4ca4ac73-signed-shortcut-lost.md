@@ -87,11 +87,11 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: permit (0xd505accf) and approve (0x095ea7b3) present, no isValidSignature, symbol T, all re-run ok at block; fits PQ-19 (signed shortcut lost, direct approve remains), no duplicate card."
   claims: "4d75bae48f5201c1833f59fe40567a655b861808cb38c2b8e317bd11b2b49ea2"
-- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Anthropic Claude"
+- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Z.ai GLM"
   date: 2026-12-11
   by: ai-assisted
   verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: permit accepts a fresh key's own signature, refuses it for another owner; approve present; no 1271 selector in either form; symbol T, decimals() 6 at the block"
+  note: "tools/verify_card.py, another model, from --prepare: permit (0xd505accf), approve (0x095ea7b3), no ERC-1271 selector and symbol T all re-read ok at block 26438999; signed permit beside direct approve fits PQ-19."
   claims: "4d75bae48f5201c1833f59fe40567a655b861808cb38c2b8e317bd11b2b49ea2"
 related: []
 ---

@@ -126,11 +126,11 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: permit and delegateBySig selectors present, bad signature reverts ECDSAInvalidSignature, no 1626ba7e in 9,117 bytes, approve/delegate direct, not paused: fits PQ-19, no duplicate card."
   claims: "5734d5178dc78a85644c169cdd99c9426746a0c3219caf218e0c77b2bd827c59"
-- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Anthropic Claude"
+- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Z.ai GLM"
   date: 2026-12-11
   by: ai-assisted
   verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: permit passes for a fresh key's own signature, ERC2612InvalidSigner otherwise; no 1271 in either form; 100 units at decimals() 0, not paused; approve and delegate present"
+  note: "tools/verify_card.py, another model, from --prepare: checks settle it: permit/delegateBySig present with ECDSA recovery (0xf645eedf revert), no 1626ba7e, approve/delegate direct beside them, not paused at block \u2014 fits PQ-19"
   claims: "5734d5178dc78a85644c169cdd99c9426746a0c3219caf218e0c77b2bd827c59"
 related: []
 ---

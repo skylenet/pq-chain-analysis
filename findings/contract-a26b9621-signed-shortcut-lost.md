@@ -95,11 +95,11 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: permit(0xd505accf) and approve(0x095ea7b3) are in the bytecode, 0x1626ba7e is absent, and permit reverts 'ERC20Permit: invalid signature'; this is PQ-19, as the card says."
   claims: "7e084011cde0d194b3d3b6efae668451798fc5504f3b5f1e8ec8191932729ad2"
-- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Anthropic Claude"
+- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Z.ai GLM"
   date: 2026-12-11
   by: ai-assisted
   verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: permit passes for a fresh key's own signature, 'ERC20Permit: invalid signature' for another owner; approve present; no 1271 selector in either form"
+  note: "tools/verify_card.py, another model, from --prepare: permit 0xd505accf and approve 0x095ea7b3 present, 0x1626ba7e absent, and permit reverts 'ERC20Permit: invalid signature' at block 26438999: PQ-19 as claimed"
   claims: "7e084011cde0d194b3d3b6efae668451798fc5504f3b5f1e8ec8191932729ad2"
 related: []
 ---

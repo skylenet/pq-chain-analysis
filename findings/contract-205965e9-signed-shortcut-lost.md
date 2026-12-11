@@ -129,11 +129,11 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Permit with a wrong owner reverts INVALID_SIGNATURE and approve (0x095ea7b3) is present at the block: a PQ-19 signed shortcut beside a direct call; the card makes no holdings claim beyond dust reserves."
   claims: "6161d154352516bd335a8d48d7650ce17a150d47f3544f8e64d03efcd3eec8c9"
-- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Anthropic Claude"
+- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Z.ai GLM"
   date: 2026-12-11
   by: ai-assisted
   verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: permit accepts a fresh key's own signature and reverts INVALID_SIGNATURE for another owner by eth_call; approve present; WETH/USDT balances equal the dust reserves"
+  note: "tools/verify_card.py, another model, from --prepare: checks ok at block 26438999: permit-bad reverts INVALID_SIGNATURE for a wrong owner (ECDSA-only permit) while approve 0x095ea7b3 stays open \u2014 PQ-19 signed shortcut beside a direct call"
   claims: "6161d154352516bd335a8d48d7650ce17a150d47f3544f8e64d03efcd3eec8c9"
 related: []
 ---

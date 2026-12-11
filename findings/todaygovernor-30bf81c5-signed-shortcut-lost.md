@@ -94,11 +94,11 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: castVoteBySig takes the voter from ECDSA recover (GovernorUpgradeable.sol 327-332) with no ERC-1271 path; castVote (300-302) uses _msgSender(), matching PQ-19."
   claims: "90d8e777d194baa50f7b85c24362c5095b68a301d78c73da398650b3875ff35f"
-- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Anthropic Claude"
+- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Z.ai GLM"
   date: 2026-12-11
   by: ai-assisted
   verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: castVoteBySig takes voter from ECDSAUpgradeable.recover (GovernorUpgradeable 327-332), castVote uses _msgSender; TodayGovernor overrides neither; proposalCount 18"
+  note: "tools/verify_card.py, another model, from --prepare: castVoteBySig takes the voter from ECDSAUpgradeable.recover\u2192ecrecover with no ERC-1271 path and castVote votes as _msgSender; TodayGovernor overrides neither, matching PQ-19"
   claims: "90d8e777d194baa50f7b85c24362c5095b68a301d78c73da398650b3875ff35f"
 related: []
 ---

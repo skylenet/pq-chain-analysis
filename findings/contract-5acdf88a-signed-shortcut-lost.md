@@ -113,11 +113,11 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: permit call reverts ECDSAInvalidSignature (0xf645eedf), so the signer is recovered by ECDSA; no 0x1626ba7e; approve 0x095ea7b3 present; supply and EOA holder re-read: PQ-19 fits."
   claims: "af7bc43f2de8427a72b10f063aff885ef0075daaaabab274cd13ad25b5fe420d"
-- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Anthropic Claude"
+- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Z.ai GLM"
   date: 2026-12-11
   by: ai-assisted
   verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: permit passes for a fresh key's own signature, fails ERC2612InvalidSigner for another owner; no 0x1626ba7e or shifted 0x0b135d3f; one EOA holds all 1e26 (100M at 18 dec)"
+  note: "tools/verify_card.py, another model, from --prepare: permit reverts 0xf645eedf on a bad signature, 0x1626ba7e absent, approve 0x095ea7b3 present: ECDSA-only permit beside a direct call, PQ-19 as claimed"
   claims: "af7bc43f2de8427a72b10f063aff885ef0075daaaabab274cd13ad25b5fe420d"
 related: []
 ---

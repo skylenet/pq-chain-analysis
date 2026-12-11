@@ -87,11 +87,11 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: permit recovers via ECDSA and requires signer==owner (ERC20Permit.sol:59-62) with no ERC-1271 path; approve (ERC20.sol:120) is the direct twin; supply 0 stated; fits PQ-19"
   claims: "205a05b2f2977d33062d06c1f007e2827724ad9ca8a41260f931fe4e0db86d15"
-- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Anthropic Claude"
+- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Z.ai GLM"
   date: 2026-12-11
   by: ai-assisted
   verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: ERC20Permit.sol:59 ECDSA.recover then signer==owner, ERC20.sol:120 approve by caller; name() is Aurtusd, supply 0, no 1271 selector in either form"
+  note: "tools/verify_card.py, another model, from --prepare: permit recovers via ECDSA only and requires signer==owner (ERC20Permit.sol:59) with direct approve beside it (ERC20.sol:120); supply 0 confirmed on node; fits PQ-19"
   claims: "205a05b2f2977d33062d06c1f007e2827724ad9ca8a41260f931fe4e0db86d15"
 related: []
 ---

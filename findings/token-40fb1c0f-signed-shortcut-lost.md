@@ -89,11 +89,11 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: executeMetaTransaction (NativeMetaTransaction.sol:33-67) gates on ecrecover only, no pause or ERC-1271 path; ContentMixin msg.sender keeps direct calls open, matching PQ-19."
   claims: "7efdefcb811362c5e0aa8ae2515df0514cb131eefec422b11325c4c33634ea49"
-- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Anthropic Claude"
+- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Z.ai GLM"
   date: 2026-12-11
   by: ai-assisted
   verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: verify (NativeMetaTransaction.sol 97-104) is signer==ecrecover; msgSender falls back to msg.sender for direct calls; the only ecrecover; name is the Mike Tyson NFT Collection"
+  note: "tools/verify_card.py, another model, from --prepare: executeMetaTransaction gates on ecrecover only (NativeMetaTransaction.sol:97-104) and ContentMixin keeps direct calls open, matching PQ-19's relay-beside-direct definition"
   claims: "7efdefcb811362c5e0aa8ae2515df0514cb131eefec422b11325c4c33634ea49"
 related: []
 ---

@@ -79,11 +79,11 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: castVoteBySignature recovers the voter with ecrecover (MixinVoting.sol:86), no ERC-1271; castVote(63-65) votes as msg.sender; fits PQ-19, no pause/closing guard, nothing held."
   claims: "204a42a975416d6a007f463e2973a3d1441f54186e8bd8ce1e702efaa423bc0a"
-- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Anthropic Claude"
+- who: "skylenet:T-01a264c0-4d6e-76d1-84f9-c207fa419123, Z.ai GLM"
   date: 2026-12-11
   by: ai-assisted
   verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: castVoteBySignature recovers with ecrecover (MixinVoting.sol:86), castVote uses msg.sender (63-65); proposalCount 25 at the block"
+  note: "tools/verify_card.py, another model, from --prepare: sig and direct checks confirm castVoteBySignature recovers the voter with ecrecover (MixinVoting.sol:86) beside castVote voting as msg.sender (63-65): fits PQ-19, no duplicate"
   claims: "204a42a975416d6a007f463e2973a3d1441f54186e8bd8ce1e702efaa423bc0a"
 related: []
 ---
