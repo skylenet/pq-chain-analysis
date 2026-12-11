@@ -89,11 +89,7 @@ checks:
   - whose
   - what
 - id: held
-<<<<<<< Updated upstream
-  call: '0xa1d6df714f91debF4E0802A542E13067f31b8262'
-=======
   call: '0xa1d6df714f91debf4e0802a542e13067f31b8262'
->>>>>>> Stashed changes
   fn: balanceOf(address)(uint256)
   args:
   - '0xf60ab4a139fca6bb30b20c5ac5bbbff64bf1b080'
@@ -129,11 +125,7 @@ The bridge holds 3,539,272 RFOX, all of it users' locked deposits. claim, open t
 
 - [claim](https://etherscan.io/address/0xf60ab4a139fca6bb30b20c5ac5bbbff64bf1b080#code) recovers each signature with ECDSA and needs three addresses on the stored oracle list, once each.
 - [release](https://etherscan.io/address/0xf60ab4a139fca6bb30b20c5ac5bbbff64bf1b080#code) transfers the RFOX out to the recipient the signed data names.
-<<<<<<< Updated upstream
-- The bridge holds 3,539,272 [RFOX](https://etherscan.io/token/0xa1d6df714f91debF4E0802A542E13067f31b8262) at the block, all counted as locked deposits.
-=======
 - The bridge holds 3,539,272 [RFOX](https://etherscan.io/token/0xa1d6df714f91debf4e0802a542e13067f31b8262) at the block, all counted as locked deposits.
->>>>>>> Stashed changes
 
 ## Reviewer notes
 
