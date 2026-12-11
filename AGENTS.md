@@ -290,6 +290,10 @@ One finding describes one address in use. A row whose address is not in use (an 
 retired copy) is not affected there; each copy in use is its own finding. What an address holds and whether anything
 calls it decide neither whether it has a finding nor its rating: an address that holds nothing and that nothing
 called is filed like any other (the owner, 2026-12-07: "file everything we find").
+One exception (the owner, 2026-12-10): a row of the two notice issues (PQ-17, PQ-19) whose code has no verified
+source anywhere and that shows no use at the block is set aside unreviewed and listed in
+`studies/eip-8151-impact/results/not-reviewed.tsv`, neither a finding nor cleared, until its code has verified
+source (`review/README.md`, "A fourth recipe").
 
 ## Working
 

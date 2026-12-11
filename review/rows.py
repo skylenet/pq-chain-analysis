@@ -265,12 +265,12 @@ def save(who: str) -> str:
     for d in list(HELD.iterdir()) if HELD.exists() else []:
         if d.name in mine:
             shutil.rmtree(d)
-    # a question is never filed, and a question held for a private lead must never reach this public repository: only
-    # rows that will be filed keep their work in held/
+    # a question is never filed, and a question held for a private lead must never reach this public repository; a row
+    # set aside unreviewed is never filed either: only rows that will be filed keep their work in held/
     waiting = [k for k, w in c.execute("""
         WITH last AS (SELECT key, step, row_number() OVER (PARTITION BY key ORDER BY at DESC, rowid DESC) AS n FROM ledger)
         SELECT r.key, r.who FROM rows r JOIN last l ON l.key = r.key AND l.n = 1
-        WHERE r.state = 'settled' AND l.step != 'file' AND COALESCE(r.outcome, '') != 'question'""") if own(w)]
+        WHERE r.state = 'settled' AND l.step != 'file' AND COALESCE(r.outcome, '') NOT IN ('question', 'unreviewed')""") if own(w)]
     for k in waiting:
         for sub in ("out", "refute1"):
             src = WORK / sub / key_dir(k)

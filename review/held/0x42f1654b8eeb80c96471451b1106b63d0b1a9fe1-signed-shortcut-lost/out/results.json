@@ -1,0 +1,128 @@
+[
+ {
+  "id": "code-here",
+  "says": "the code runs at this address; it is not a proxy",
+  "status": "ok",
+  "found": "contract, 16,597 bytes"
+ },
+ {
+  "id": "exec-sel",
+  "says": "the relayed-call entry point is in the runtime code",
+  "status": "ok",
+  "found": "0x0c53c51c present"
+ },
+ {
+  "id": "exec",
+  "says": "the relay entry point takes a user, calldata and an ECDSA signature",
+  "status": "ok",
+  "found": "contracts/opensea/common/meta-transactions/NativeMetaTransaction.sol lines 34-34: function executeMetaTransaction("
+ },
+ {
+  "id": "require-verify",
+  "says": "the relay runs only if the signature verifies for the named user",
+  "status": "ok",
+  "found": "contracts/opensea/common/meta-transactions/NativeMetaTransaction.sol lines 47-50: require( verify(userAddress, metaTx, sigR, sigS, sigV), \"Signer and signature do not match\" );"
+ },
+ {
+  "id": "ecrecover",
+  "says": "the signature is checked with ecrecover",
+  "status": "ok",
+  "found": "contracts/opensea/common/meta-transactions/NativeMetaTransaction.sol lines 100-100: ecrecover("
+ },
+ {
+  "id": "recover",
+  "says": "the recovered address must equal the named user",
+  "status": "ok",
+  "found": "contracts/opensea/common/meta-transactions/NativeMetaTransaction.sol lines 98-105: return signer == ecrecover( toTypedMessageHash(hashMetaTransaction(metaTx)), sigV, sigR, sigS );"
+ },
+ {
+  "id": "relay",
+  "says": "the contract then calls itself with the user's address appended",
+  "status": "ok",
+  "found": "contracts/opensea/common/meta-transactions/NativeMetaTransaction.sol lines 62-64: (bool success, bytes memory returnData) = address(this).call( abi.encodePacked(functionSignature, userAddress) );"
+ },
+ {
+  "id": "ctx-self",
+  "says": "the appended user is read only when the contract calls itself",
+  "status": "ok",
+  "found": "contracts/opensea/common/meta-transactions/ContentMixin.sol lines 11-13: if (msg.sender == address(this)) { bytes memory array = msg.data; uint256 index = msg.data.length;"
+ },
+ {
+  "id": "ctx-direct",
+  "says": "a direct call uses the caller as the sender",
+  "status": "ok",
+  "found": "contracts/opensea/common/meta-transactions/ContentMixin.sol lines 22-22: sender = payable(msg.sender);"
+ },
+ {
+  "id": "override",
+  "says": "the ERC-721 functions take their sender from that context",
+  "status": "ok",
+  "found": "contracts/opensea/ERC721Tradable.sol lines 129-131: function _msgSender() internal view override returns (address sender) { return ContextMixin.msgSender(); }"
+ },
+ {
+  "id": "transfer-direct",
+  "says": "a transfer checks the sender, which is the caller on a direct call",
+  "status": "ok",
+  "found": "@openzeppelin/contracts/token/ERC721/ERC721.sol lines 158-158: require(_isApprovedOrOwner(_msgSender(), tokenId), \"ERC721: transfer caller is not owner nor approved\");"
+ },
+ {
+  "id": "approve-direct",
+  "says": "an approval checks the sender, which is the caller on a direct call",
+  "status": "ok",
+  "found": "@openzeppelin/contracts/token/ERC721/ERC721.sol lines 116-116: _msgSender() == owner || isApprovedForAll(owner, _msgSender()),"
+ },
+ {
+  "id": "no-1271",
+  "says": "the code holds no ERC-1271 isValidSignature selector",
+  "status": "ok",
+  "found": "absent in 16,597 bytes"
+ },
+ {
+  "id": "no-1271-legacy",
+  "says": "the code holds no legacy isValidSignature selector",
+  "status": "ok",
+  "found": "absent in 16,597 bytes"
+ },
+ {
+  "id": "relay-works",
+  "says": "a relayed approval signed by an account whose only code is an EIP-7702 delegation executes at the block",
+  "status": "ok",
+  "found": "0x"
+ },
+ {
+  "id": "direct-works",
+  "says": "the same approval succeeds when that account calls directly",
+  "status": "ok",
+  "found": ""
+ },
+ {
+  "id": "supply",
+  "says": "8,888 tokens exist",
+  "status": "ok",
+  "found": "8888"
+ },
+ {
+  "id": "max-supply",
+  "says": "the maximum supply is 8,888",
+  "status": "ok",
+  "found": "8888"
+ },
+ {
+  "id": "auction",
+  "says": "the auction is not active at the block",
+  "status": "ok",
+  "found": "False"
+ },
+ {
+  "id": "claiming",
+  "says": "claiming is not active at the block",
+  "status": "ok",
+  "found": "False"
+ },
+ {
+  "id": "paused",
+  "says": "the contract is not paused, so transfers run",
+  "status": "ok",
+  "found": "False"
+ }
+]

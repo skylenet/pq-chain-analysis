@@ -247,7 +247,8 @@ gh pr create --repo ethereum/pq-chain-analysis --base main --head <your login>:w
 - **Every row gets a review, whatever it holds** (the owner, 2026-12-07: "file everything we find"). An address that
   holds nothing and that nothing called is reviewed and filed like any other; value and activity decide neither
   whether a row gets a card nor its rating. Only an address not in use (an implementation never used alone, a retired
-  copy) is not affected there: its copies in use get the cards (step 5 of the loop).
+  copy) is not affected there: its copies in use get the cards (step 5 of the loop). One exception (the owner,
+  2026-12-10): a row whose code no one can read and that shows no use is set aside unreviewed, below.
 - **A recipe writes the cards of one reviewed shape.** `$R review.recipes shortcut --dry --who reader-1` reads every
   open `signed-shortcut-lost` row and says which would be written; without `--dry` it writes each one's draft,
   `review.submit` re-runs every check, and the row is settled as `trusted` with `stamped.json` naming the recipe.
@@ -283,6 +284,22 @@ gh pr create --repo ethereum/pq-chain-analysis --base main --head <your login>:w
   row of its own (step 5). A removal that names no proxy says so, and its lane's task lists it for a copy hunt
   (`Upgraded` logs, as readers found them). It is back-tested against every row readers settled: it removes none they
   kept, re-rated, moved, covered or left as a question. Anything else stays for a reader.
+- **A fourth recipe sets aside what no one can read** (the owner, 2026-12-10). `unreviewed` (`review/recipes.py`)
+  reads every open `rotate-signer-before-migrating` and `signed-shortcut-lost` row of your lane and sets aside one
+  whose code (the implementation, for a proxy) has no verified source at Sourcify or Blockscout, both asked and both
+  answering clearly (an outage or a rate limit is never read as no source), and that shows no use at the block:
+  nothing held (no ETH, no token, priced or not), no call in the 90 days, no signature recovery on record, no proxy
+  or clone running its code, no card, triage entry or list of copies that names the address or the code it runs
+  anywhere (a proxy's card names its logic, a pair's card its tokens: #1301), no other address of its code family in
+  use, carded or listed as a copy, and not a row a reader added as the account in use. Such a row is neither a finding
+  nor a removal: it is settled `unreviewed` with no reader and listed in
+  `studies/eip-8151-impact/results/not-reviewed.tsv` (flagged by the study, not reviewed, not cleared). Readers
+  filed cards for about 7 in 10 of the rows of this shape they settled and removed about 1 in 4; no rule a script can
+  apply told the two apart. After an import of sources (from Etherscan, say), or once cards name more contracts, the
+  lane's holder runs `$R review.recipes unreviewed --recheck --who reader-N` (three workers at most hit no rate limit;
+  `--recheck` runs one): every row the recipe would set aside no more goes back to todo in its lane, without the
+  recipe's stamp, for a reader, and the list follows. Only a card recipe's stamp (`review.sheet.CARDERS`) settles a
+  row `trusted`.
 - **A recipe qualifies before it files** (the owners, 2026-12-09). The cards of a new recipe, or of a change to one that
   changes which rows it writes or what its cards say, are filed for a lane only after two results, both in the pull
   request that brings it: a back-test against the rows readers settled and the verdicts readers of another model family

@@ -1,0 +1,287 @@
+{
+ "verdict": "finding",
+ "pattern": "PQ-19",
+ "issue": "signed-shortcut-lost",
+ "severity": "INFORMATIONAL",
+ "impact": "liveness",
+ "evidence_level": "source",
+ "title": "ChubbiFren holders whose accounts take real code lose relayed calls",
+ "justification": {
+  "text": "A holder loses only the relayed way, and only by moving its account to real code; direct calls still work.",
+  "checks": [
+   "recover",
+   "no-1271",
+   "ctx-direct"
+  ]
+ },
+ "whose": null,
+ "action": {
+  "text": "Tell holders that relayed calls stop once their account takes real code; direct transfers and approvals keep working.",
+  "checks": [
+   "ctx-direct",
+   "transfer-direct",
+   "approve-direct"
+  ]
+ },
+ "what": [
+  {
+   "text": "ChubbiFren is an NFT contract: a relayer runs a call for a user who signs it with ECDSA.",
+   "checks": [
+    "exec-sel",
+    "exec",
+    "require-verify",
+    "ecrecover",
+    "recover",
+    "transfer-direct",
+    "supply"
+   ]
+  },
+  {
+   "text": "A user whose account takes real code loses only that relayed way, and can still transfer and approve directly; an EIP-7702 delegation keeps working.",
+   "checks": [
+    "recover",
+    "no-1271",
+    "no-1271-legacy",
+    "ctx-self",
+    "ctx-direct",
+    "override",
+    "transfer-direct",
+    "approve-direct"
+   ]
+  },
+  {
+   "text": "All 8,888 tokens are minted and the contract is not paused.",
+   "checks": [
+    "supply",
+    "max-supply",
+    "paused"
+   ]
+  }
+ ],
+ "evidence": [
+  {
+   "text": "[executeMetaTransaction](https://etherscan.io/address/0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1#code) requires the ECDSA signer to equal the user named in the call, then calls the contract as that user.",
+   "checks": [
+    "exec",
+    "require-verify",
+    "recover",
+    "ecrecover",
+    "relay",
+    "no-1271"
+   ]
+  },
+  {
+   "text": "[The sender](https://etherscan.io/address/0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1#code) is the caller for a direct call and the appended user for a relayed one, so transfers and approvals stay open.",
+   "checks": [
+    "ctx-self",
+    "ctx-direct",
+    "override",
+    "transfer-direct",
+    "approve-direct"
+   ]
+  },
+  {
+   "text": "The [relay](https://etherscan.io/address/0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1#code) runs an approval signed by an account whose only code is an EIP-7702 delegation, and the same approval goes through when that account calls directly.",
+   "checks": [
+    "relay-works",
+    "direct-works"
+   ]
+  }
+ ],
+ "facts": {},
+ "mechanism": "executeMetaTransaction (NativeMetaTransaction.sol 34-68) builds a meta-transaction from the user's stored nonce and the supplied calldata, requires verify (47-50), bumps the nonce and then calls address(this) with the calldata and the user's address appended (62-64). verify (90-106) requires the named user to be non-zero and to equal ecrecover of the EIP-712 digest: ECDSA only, no ERC-1271. ContextMixin.msgSender (ContentMixin.sol 6-25) reads that appended address only when the contract calls itself and returns msg.sender otherwise; ERC721Tradable._msgSender (129-131) returns it, so approve, setApprovalForAll, transferFrom and safeTransferFrom (ERC721.sol 111-185) act as the signing user when relayed and as the caller when called directly. Under EIP-8151 ecrecover returns no address for an account with real code, so verify fails for that account while a direct call from the account still passes. claim and bid read msg.sender directly, not the relayed sender, so the relay never served them; the auction and claiming are closed at the block and all 8,888 tokens are minted. A relayed approval signed by an account without code succeeds in a read-only call at the block, and the same approval succeeds when that account calls directly.",
+ "ruled_out": [
+  "an ERC-1271 or code-check path for signers with code: verify has none (NativeMetaTransaction.sol 90-106), and the runtime code holds neither 0x1626ba7e nor 0x20c13b0b.",
+  "a gas amount fixed in the code: ecrecover is the Solidity builtin and the relayed self-call forwards all gas; the dossier has no replay of this contract that fails under the change.",
+  "a signature another party holds and the contract checks later: the relayed call runs at once and nothing stores the signature.",
+  "a lost mint or claim: claim and bid read msg.sender directly, and both are closed at the block with 8,888 of 8,888 tokens minted.",
+  "an address that is not in use: 8,888 tokens exist, the contract is not paused, and its transfer and approval paths are live."
+ ],
+ "questions": [],
+ "checks": [
+  {
+   "id": "code-here",
+   "code": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "is": "contract",
+   "bytes": 16597,
+   "says": "the code runs at this address; it is not a proxy"
+  },
+  {
+   "id": "exec-sel",
+   "selector": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "executeMetaTransaction(address,bytes,bytes32,bytes32,uint8)",
+   "says": "the relayed-call entry point is in the runtime code"
+  },
+  {
+   "id": "exec",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "contracts/opensea/common/meta-transactions/NativeMetaTransaction.sol",
+   "line": 34,
+   "has": "function executeMetaTransaction(",
+   "says": "the relay entry point takes a user, calldata and an ECDSA signature"
+  },
+  {
+   "id": "require-verify",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "contracts/opensea/common/meta-transactions/NativeMetaTransaction.sol",
+   "lines": [
+    47,
+    50
+   ],
+   "has": "verify(userAddress, metaTx, sigR, sigS, sigV)",
+   "says": "the relay runs only if the signature verifies for the named user"
+  },
+  {
+   "id": "ecrecover",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "contracts/opensea/common/meta-transactions/NativeMetaTransaction.sol",
+   "line": 100,
+   "has": "ecrecover(",
+   "says": "the signature is checked with ecrecover"
+  },
+  {
+   "id": "recover",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "contracts/opensea/common/meta-transactions/NativeMetaTransaction.sol",
+   "lines": [
+    98,
+    105
+   ],
+   "has": "signer ==",
+   "says": "the recovered address must equal the named user"
+  },
+  {
+   "id": "relay",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "contracts/opensea/common/meta-transactions/NativeMetaTransaction.sol",
+   "lines": [
+    62,
+    64
+   ],
+   "has": "abi.encodePacked(functionSignature, userAddress)",
+   "says": "the contract then calls itself with the user's address appended"
+  },
+  {
+   "id": "ctx-self",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "contracts/opensea/common/meta-transactions/ContentMixin.sol",
+   "lines": [
+    11,
+    13
+   ],
+   "has": "if (msg.sender == address(this))",
+   "says": "the appended user is read only when the contract calls itself"
+  },
+  {
+   "id": "ctx-direct",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "contracts/opensea/common/meta-transactions/ContentMixin.sol",
+   "line": 22,
+   "has": "sender = payable(msg.sender);",
+   "says": "a direct call uses the caller as the sender"
+  },
+  {
+   "id": "override",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "contracts/opensea/ERC721Tradable.sol",
+   "lines": [
+    129,
+    131
+   ],
+   "has": "return ContextMixin.msgSender();",
+   "says": "the ERC-721 functions take their sender from that context"
+  },
+  {
+   "id": "transfer-direct",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "line": 158,
+   "has": "require(_isApprovedOrOwner(_msgSender(), tokenId)",
+   "says": "a transfer checks the sender, which is the caller on a direct call"
+  },
+  {
+   "id": "approve-direct",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "line": 116,
+   "has": "_msgSender() == owner || isApprovedForAll(owner, _msgSender())",
+   "says": "an approval checks the sender, which is the caller on a direct call"
+  },
+  {
+   "id": "no-1271",
+   "bytecode": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "has": "1626ba7e",
+   "absent": true,
+   "says": "the code holds no ERC-1271 isValidSignature selector"
+  },
+  {
+   "id": "no-1271-legacy",
+   "bytecode": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "has": "20c13b0b",
+   "absent": true,
+   "says": "the code holds no legacy isValidSignature selector"
+  },
+  {
+   "id": "relay-works",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "executeMetaTransaction(address,bytes,bytes32,bytes32,uint8)(bytes)",
+   "args": [
+    "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "0xa22cb46500000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000000000000000000000000000000000000000000001",
+    "0x2399799bf7f6c8cafed091c7c03878c9b8457fd65d5e3d32d6ded48a32e5fb33",
+    "0x74044f6c4eee8c1740dcfe09b57c29d2db9a9051c381b6862eb764be9174b8c4",
+    28
+   ],
+   "from": "0x0000000000000000000000000000000000000001",
+   "is": "0x",
+   "says": "a relayed approval signed by an account whose only code is an EIP-7702 delegation executes at the block"
+  },
+  {
+   "id": "direct-works",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "setApprovalForAll(address,bool)()",
+   "args": [
+    "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    true
+   ],
+   "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+   "is": "0x",
+   "says": "the same approval succeeds when that account calls directly"
+  },
+  {
+   "id": "supply",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "totalSupply()(uint256)",
+   "is": "8888",
+   "says": "8,888 tokens exist"
+  },
+  {
+   "id": "max-supply",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "maxSupply()(uint256)",
+   "is": "8888",
+   "says": "the maximum supply is 8,888"
+  },
+  {
+   "id": "auction",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "isAuctionActive()(bool)",
+   "is": false,
+   "says": "the auction is not active at the block"
+  },
+  {
+   "id": "claiming",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "isClaimingActive()(bool)",
+   "is": false,
+   "says": "claiming is not active at the block"
+  },
+  {
+   "id": "paused",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "paused()(bool)",
+   "is": false,
+   "says": "the contract is not paused, so transfers run"
+  }
+ ]
+}

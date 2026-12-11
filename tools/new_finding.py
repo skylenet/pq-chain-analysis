@@ -149,21 +149,41 @@ def addr_from_call(raw: bytes | None) -> str | None:
 
 # --- Sourcify / Blockscout -----------------------------------------------------------------------------------
 
+VERIFICATION_PAUSES = (5, 15)  # seconds before the second and third try when a site gave no answer
+
+
+class VerificationOutage(RuntimeError):
+    """Sourcify or Blockscout gave no answer and neither said the code is verified: whether it is could not be read."""
+
+
 def verification(address: str) -> tuple[bool, str]:
-    """(verified, name) for one address."""
-    try:
-        status, body = http_get(f"https://sourcify.dev/server/v2/contract/1/{address}?fields=compilation")
-        if status == 200 and body and body.get("match"):
-            return True, body.get("compilation", {}).get("name") or ""
-    except Exception:
-        pass
-    try:
-        status, body = http_get(f"https://eth.blockscout.com/api/v2/smart-contracts/{address}")
-        if status == 200 and body and body.get("is_verified"):
-            return True, body.get("name") or ""
-    except Exception:
-        pass
-    return False, ""
+    """(verified, name) for one address. (False, "") only when both sites answer that it is not verified: Sourcify 404,
+    and Blockscout 404 or a body without `is_verified`. Any other answer (a network error, a timeout, 5xx, 429) is not
+    an answer: tried again, then VerificationOutage."""
+    why = ""
+    for pause in (0, *VERIFICATION_PAUSES):
+        time.sleep(pause)
+        failed = []
+        try:
+            status, body = http_get(f"https://sourcify.dev/server/v2/contract/1/{address}?fields=compilation")
+            if status == 200 and body and body.get("match"):
+                return True, body.get("compilation", {}).get("name") or ""
+            if status != 404:
+                failed.append(f"Sourcify HTTP {status}" + (", no match" if status == 200 else ""))
+        except Exception as e:  # noqa: BLE001 - a network error: the site gave no answer
+            failed.append(f"Sourcify {type(e).__name__}: {str(e)[:60]}")
+        try:
+            status, body = http_get(f"https://eth.blockscout.com/api/v2/smart-contracts/{address}")
+            if status == 200 and body and body.get("is_verified"):
+                return True, body.get("name") or ""
+            if not (status == 404 or (status == 200 and body)):  # a body without is_verified: not verified
+                failed.append(f"Blockscout HTTP {status}" + (", empty body" if status == 200 else ""))
+        except Exception as e:  # noqa: BLE001
+            failed.append(f"Blockscout {type(e).__name__}: {str(e)[:60]}")
+        if not failed:
+            return False, ""
+        why = "; ".join(failed)
+    raise VerificationOutage(f"no answer from Sourcify or Blockscout for {address} after {1 + len(VERIFICATION_PAUSES)} tries: {why}")
 
 
 def sources_of(address: str, cache: Path | None = None) -> dict[str, str]:

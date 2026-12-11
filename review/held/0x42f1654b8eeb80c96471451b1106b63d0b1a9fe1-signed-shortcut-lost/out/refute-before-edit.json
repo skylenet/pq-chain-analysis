@@ -1,0 +1,463 @@
+{
+ "cold_read": {
+  "what_is_wrong": "ChubbiFren is an NFT contract with an OpenSea-style meta-transaction relay: a relayer calls executeMetaTransaction with the user's ECDSA signature, the contract checks it with ecrecover and then acts as that user. A holder whose account has real code would lose that relayed path.",
+  "how_bad": "INFORMATIONAL: only the relayed, gasless way is lost, and only if the holder moves its own account to real code; direct transfer and approval stay open and nothing is locked.",
+  "whose_money": "The holders' own NFTs: the contract holds $0 in ETH and priced tokens, so no pooled funds are at stake; what a holder loses is a way to act, not the token.",
+  "what_can_the_team_do": "Nothing on chain: the contract is not upgradeable and its owner has no setter for the relay's verification, so the team can only tell holders that relayed calls stop once an account takes real code while direct transfers and approvals keep working."
+ },
+ "parts": [
+  {
+   "part": "what-1",
+   "holds": true,
+   "why": "NativeMetaTransaction.sol lines 34-64: executeMetaTransaction(userAddress, functionSignature, sigR, sigS, sigV) requires verify(userAddress, ...) and then calls address(this) with abi.encodePacked(functionSignature, userAddress), so a relayer runs the call for a user who signed it with ECDSA.",
+   "checks": [
+    "execute-source",
+    "require-verify",
+    "self-call-source"
+   ]
+  },
+  {
+   "part": "what-2",
+   "holds": true,
+   "why": "ContentMixin.msgSender() returns msg.sender unless msg.sender == address(this), when it reads the appended address; ERC721Tradable overrides _msgSender to that, and ERC721 approve (line 116) and transferFrom (line 158) gate on it, so a direct call acts as the caller; the study's change keeps a 7702 delegation recovering, so that case keeps working.",
+   "checks": [
+    "content-mixin",
+    "msg-sender-override",
+    "erc721-transfer-sender",
+    "erc721-approve-sender",
+    "direct-transfer",
+    "direct-approve"
+   ]
+  },
+  {
+   "part": "what-3",
+   "holds": true,
+   "why": "totalSupply() and maxSupply() both return 8,888 at block 26,438,999 and paused() returns false, so every token is minted and transfers are not paused.",
+   "checks": [
+    "supply",
+    "max-supply",
+    "not-paused"
+   ]
+  },
+  {
+   "part": "evidence-1",
+   "holds": true,
+   "why": "NativeMetaTransaction.sol 47-50 requires verify(userAddress, ...), 98-105 compares signer with ecrecover(toTypedMessageHash(hashMetaTransaction(metaTx)), ...), and 62-64 self-calls with the user appended; a flipped v is rejected with 'Signer and signature do not match'.",
+   "checks": [
+    "require-verify",
+    "verify-source",
+    "self-call-source",
+    "relay-rejects-bad-sig"
+   ]
+  },
+  {
+   "part": "evidence-2",
+   "holds": true,
+   "why": "ContentMixin.sol 11-24 and ERC721Tradable.sol 129-131 give the sender; ERC721.sol 116 and 158 gate approve and transferFrom on _msgSender; the owner of token 1 transfers it directly and 0xf39Fd6e5 sets an operator directly, both without reverting.",
+   "checks": [
+    "content-mixin",
+    "msg-sender-override",
+    "erc721-transfer-sender",
+    "erc721-approve-sender",
+    "direct-transfer",
+    "direct-approve"
+   ]
+  },
+  {
+   "part": "evidence-3",
+   "holds": false,
+   "why": "The relayed approval is signed by 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266, which at block 26,438,999 holds 23 bytes of code, an EIP-7702 delegation to 0x8a67b5020ee254ef48e3b6a04927f39baf7e408a (0xef01008a67b5020ee254ef48e3b6a04927f39baf7e408a), not empty code; so 'signed by an account without code' is false, and what the check shows is a signer whose only code is a 7702 delegation.",
+   "checks": [
+    "relay-succeeds",
+    "direct-approve",
+    "signer-is-delegated"
+   ]
+  },
+  {
+   "part": "title",
+   "holds": true,
+   "why": "executeMetaTransaction is the contract's only ECDSA path and ERC721 transfer and approve are open to direct calls, so a holder that loses the relay keeps the direct act: the title's 'lose relayed calls' is what the code shows.",
+   "checks": [
+    "exec-sel",
+    "erc721-transfer-sender"
+   ]
+  },
+  {
+   "part": "justification",
+   "holds": true,
+   "why": "The relay is the only signature check (one ecrecover, no ERC-1271 selector), and direct transferFrom, approve and setApprovalForAll are open to the caller, so 'only the relayed way' and 'direct calls still work' hold; the level follows the migration-notice table.",
+   "checks": [
+    "verify-source",
+    "no-1271",
+    "erc721-transfer-sender",
+    "direct-transfer"
+   ]
+  },
+  {
+   "part": "severity",
+   "holds": true,
+   "why": "patterns.md gives PQ-19 the migration-notice category, and AGENTS.md rates a notice INFORMATIONAL when it breaks only by a key holder moving its own account to code; nothing here is locked and direct calls stay open.",
+   "checks": [
+    "verify-source",
+    "erc721-transfer-sender",
+    "direct-approve"
+   ]
+  },
+  {
+   "part": "pattern",
+   "holds": true,
+   "why": "PQ-19's detection is a function whose recovered address must equal a named user, next to a direct function for the same act: verify compares ecrecover's answer with userAddress, and ERC721 transferFrom/approve are the direct acts.",
+   "checks": [
+    "verify-source",
+    "exec-sel",
+    "erc721-transfer-sender"
+   ]
+  },
+  {
+   "part": "action",
+   "holds": true,
+   "why": "The owner's setters are pause/unpause, setBaseTokenURI, auction parameters and maxTokensPerClaim (source read), none of which changes how the relay verifies a signature, and the address is not a proxy, so telling holders is all the team can do.",
+   "checks": [
+    "not-a-proxy",
+    "execute-source",
+    "owner"
+   ]
+  },
+  {
+   "part": "whose",
+   "holds": true,
+   "why": "The contract holds no ETH (Multicall3 getEthBalance is 0) and the dossier counts no priced tokens, so the value at stake is the holders' own tokens, which is 'users'.",
+   "checks": [
+    "eth-balance-zero"
+   ]
+  },
+  {
+   "part": "facts",
+   "holds": true,
+   "why": "Read at block 26,438,999: the code is 16,597 bytes at this address with the source's strings, the EIP-1967 implementation slot is zero, owner() is 0x55256f0e4f0e6e503a38e6e31b3b44904cd8d78f, totalSupply and maxSupply are 8,888, paused is false and the balance is 0; the name ChubbiFren is the verified contract's name and 341 calls in 90 days is the dossier's own read.",
+   "checks": [
+    "code-is-source",
+    "not-a-proxy",
+    "owner",
+    "supply",
+    "max-supply",
+    "not-paused",
+    "eth-balance-zero",
+    "name-source"
+   ]
+  }
+ ],
+ "attempts": {
+  "erc1271": {
+   "result": "tried-holds",
+   "note": "verify() only compares ecrecover's answer with the named user; the runtime code has neither ERC-1271 selector (0x1626ba7e, 0x20c13b0b) and no code-size branch asks a signer with code for its own signature.",
+   "checks": [
+    "no-1271",
+    "no-1271-legacy"
+   ]
+  },
+  "unused-implementation": {
+   "result": "does-not-apply",
+   "note": "The code runs at this address itself: 16,597 bytes with no EIP-1967 implementation slot, the dossier's scan.implementation_of is empty and no proxy in the table points here, so it is not an implementation used only behind proxies."
+  },
+  "key-state": {
+   "result": "does-not-apply",
+   "note": "The key the card speaks of is each holder's own EOA key: verify compares the recovered address with the userAddress the caller names, so it is neither an unset key nor a stored key that the code checks instead."
+  },
+  "setter": {
+   "result": "does-not-apply",
+   "note": "The card names no function to replace a key, upgrade or exit; the owner's setters (pause/unpause, setBaseTokenURI, auction parameters, maxTokensPerClaim) do not touch the relay's verification, and the card asks only that holders be told."
+  },
+  "path-closed": {
+   "result": "tried-holds",
+   "note": "executeMetaTransaction is in the runtime code and a relayed approval with a valid signature returns success at the block; the relay has no pause modifier, so the signed path is open.",
+   "checks": [
+    "exec-sel",
+    "relay-succeeds"
+   ]
+  },
+  "direct-path": {
+   "result": "tried-holds",
+   "note": "The card says a direct call exists and it does: the owner of token 1 can transferFrom directly, 0xf39Fd6e5 can setApprovalForAll directly, and the relay's own self-call with the appended user also passes for transferFrom.",
+   "checks": [
+    "direct-transfer",
+    "direct-approve",
+    "relay-transfer-inner"
+   ]
+  },
+  "rechecked-later": {
+   "result": "does-not-apply",
+   "note": "The relay executes the signature in the same transaction (the self-call at NativeMetaTransaction.sol 62-64); no voucher, channel state or stored signature is checked later on chain, so there is no other party holding a signature to rate under PQ-15."
+  },
+  "taken-back": {
+   "result": "does-not-apply",
+   "note": "The card is a notice (PQ-19), not a rated PQ-15 signature finding, so there is no held signature for the signer to take back without migrating."
+  },
+  "wrong-code": {
+   "result": "tried-holds",
+   "note": "The runtime code at this address (16,597 bytes) carries strings from the verified source ('Function call not successful', the ERC721 revert texts) and the executeMetaTransaction selector, so the card describes the code that runs here, not another implementation.",
+   "checks": [
+    "code-is-source",
+    "exec-sel"
+   ]
+  },
+  "value-whose": {
+   "result": "tried-holds",
+   "note": "The contract holds no ETH at the block (Multicall3 getEthBalance is 0) and the dossier counts no priced tokens; the row is one address (copies 1), so nothing is counted across copies.",
+   "checks": [
+    "eth-balance-zero"
+   ]
+  },
+  "children": {
+   "result": "does-not-apply",
+   "note": "The recovery and the sender context are in this contract's own code (NativeMetaTransaction.sol and ContentMixin.sol); it deploys nothing, and the proxy registry it calls does no recovery."
+  },
+  "gas": {
+   "result": "does-not-apply",
+   "note": "The card is not a gas finding; the one recovery is inside the relayer's own executeMetaTransaction call, whose self-call forwards all gas (line 62), so no fixed or tight budget exists here."
+  },
+  "breaks-by-itself": {
+   "result": "tried-holds",
+   "note": "Nothing fails with nobody migrating: the only recovery is the relayer's call, the self-call forwards all gas, the dossier's family lists no replay and no gas constant, and a relayed approval with a valid signature still succeeds at the block.",
+   "checks": [
+    "self-call-source",
+    "relay-succeeds"
+   ]
+  }
+ },
+ "verdict": "disagree",
+ "objections": [
+  "evidence-3 (and the relay-works check's says): the signer 0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266 holds 23 bytes of code, an EIP-7702 delegation (0xef01008a67b5020ee254ef48e3b6a04927f39baf7e408a), at block 26,438,999, so 'an account without code' is false; the card should say 'an account whose only code is an EIP-7702 delegation', which is what the relay check actually shows."
+ ],
+ "checks": [
+  {
+   "id": "exec-sel",
+   "selector": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "executeMetaTransaction(address,bytes,bytes32,bytes32,uint8)",
+   "says": "the relayed-call entry point is in the runtime code"
+  },
+  {
+   "id": "no-1271",
+   "bytecode": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "has": "1626ba7e",
+   "absent": true,
+   "says": "the code holds no ERC-1271 isValidSignature selector"
+  },
+  {
+   "id": "no-1271-legacy",
+   "bytecode": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "has": "20c13b0b",
+   "absent": true,
+   "says": "no legacy isValidSignature selector either"
+  },
+  {
+   "id": "execute-source",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "contracts/opensea/common/meta-transactions/NativeMetaTransaction.sol",
+   "line": 34,
+   "has": "function executeMetaTransaction(",
+   "says": "the relay takes a user, calldata and a signature"
+  },
+  {
+   "id": "require-verify",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "contracts/opensea/common/meta-transactions/NativeMetaTransaction.sol",
+   "lines": [
+    47,
+    50
+   ],
+   "has": "verify(userAddress, metaTx, sigR, sigS, sigV)",
+   "says": "the relay runs only if the signature verifies for the named user"
+  },
+  {
+   "id": "verify-source",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "contracts/opensea/common/meta-transactions/NativeMetaTransaction.sol",
+   "lines": [
+    98,
+    105
+   ],
+   "has": "signer ==",
+   "says": "the recovered address must equal the named user"
+  },
+  {
+   "id": "self-call-source",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "contracts/opensea/common/meta-transactions/NativeMetaTransaction.sol",
+   "lines": [
+    62,
+    64
+   ],
+   "has": "address(this).call(",
+   "says": "the relay's self-call forwards all gas: no gas budget is fixed in the code"
+  },
+  {
+   "id": "content-mixin",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "contracts/opensea/common/meta-transactions/ContentMixin.sol",
+   "lines": [
+    11,
+    13
+   ],
+   "has": "if (msg.sender == address(this))",
+   "says": "the appended user is read only when the contract calls itself"
+  },
+  {
+   "id": "msg-sender-override",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "contracts/opensea/ERC721Tradable.sol",
+   "lines": [
+    129,
+    131
+   ],
+   "has": "return ContextMixin.msgSender();",
+   "says": "the ERC-721 functions take their sender from that context"
+  },
+  {
+   "id": "erc721-transfer-sender",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "line": 158,
+   "has": "require(_isApprovedOrOwner(_msgSender(), tokenId)",
+   "says": "a transfer checks the sender, which is the caller on a direct call"
+  },
+  {
+   "id": "erc721-approve-sender",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "@openzeppelin/contracts/token/ERC721/ERC721.sol",
+   "line": 116,
+   "has": "_msgSender() == owner || isApprovedForAll(owner, _msgSender())",
+   "says": "an approval checks the sender, which is the caller on a direct call"
+  },
+  {
+   "id": "name-source",
+   "source": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "file": "contracts/ChubbiFren.sol",
+   "line": 11,
+   "has": "contract ChubbiFren is ChubbiAuction",
+   "says": "the verified contract is named ChubbiFren"
+  },
+  {
+   "id": "relay-succeeds",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "executeMetaTransaction(address,bytes,bytes32,bytes32,uint8)(bytes)",
+   "args": [
+    "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "0xa22cb46500000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000000000000000000000000000000000000000000001",
+    "0x2399799bf7f6c8cafed091c7c03878c9b8457fd65d5e3d32d6ded48a32e5fb33",
+    "0x74044f6c4eee8c1740dcfe09b57c29d2db9a9051c381b6862eb764be9174b8c4",
+    28
+   ],
+   "from": "0x0000000000000000000000000000000000000001",
+   "is": "0x",
+   "says": "a relayed approval signed by 0xf39Fd6e5 is accepted at the block"
+  },
+  {
+   "id": "relay-rejects-bad-sig",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "executeMetaTransaction(address,bytes,bytes32,bytes32,uint8)(bytes)",
+   "args": [
+    "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "0xa22cb46500000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c80000000000000000000000000000000000000000000000000000000000000001",
+    "0x2399799bf7f6c8cafed091c7c03878c9b8457fd65d5e3d32d6ded48a32e5fb33",
+    "0x74044f6c4eee8c1740dcfe09b57c29d2db9a9051c381b6862eb764be9174b8c4",
+    27
+   ],
+   "from": "0x0000000000000000000000000000000000000001",
+   "reverts_with": "Signer and signature do not match",
+   "says": "the relay enforces the signature: a flipped v is rejected"
+  },
+  {
+   "id": "direct-approve",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "setApprovalForAll(address,bool)()",
+   "args": [
+    "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    true
+   ],
+   "from": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+   "is": "0x",
+   "says": "a direct approval by 0xf39Fd6e5 succeeds at the block"
+  },
+  {
+   "id": "direct-transfer",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "transferFrom(address,address,uint256)()",
+   "args": [
+    "0x7156403C0A30d458Bb4b4796e4412E6A22624b30",
+    "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    1
+   ],
+   "from": "0x7156403C0A30d458Bb4b4796e4412E6A22624b30",
+   "is": "0x",
+   "says": "the owner of token 1 can transfer it directly"
+  },
+  {
+   "id": "relay-transfer-inner",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "data": "0x23b872dd0000000000000000000000007156403c0a30d458bb4b4796e4412e6a22624b3000000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c800000000000000000000000000000000000000000000000000000000000000017156403c0a30d458bb4b4796e4412e6a22624b30",
+   "from": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "is": "0x",
+   "says": "the relay's self-call with the appended user works for transferFrom"
+  },
+  {
+   "id": "signer-is-delegated",
+   "code": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+   "is": "delegation",
+   "bytes": 23,
+   "target": "0x8a67b5020ee254ef48e3b6a04927f39baf7e408a",
+   "says": "the signer of the card's relay evidence carries a 23-byte EIP-7702 delegation, not empty code"
+  },
+  {
+   "id": "code-is-source",
+   "bytecode": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "has": "46756e6374696f6e2063616c6c206e6f74207375636365737366756c",
+   "says": "the runtime code carries a string from the verified source"
+  },
+  {
+   "id": "not-a-proxy",
+   "storage": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "slot": "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc",
+   "is": "0",
+   "says": "no EIP-1967 implementation: the code runs at this address"
+  },
+  {
+   "id": "eth-balance-zero",
+   "call": "0xcA11bde05977b3631167028862bE2a173976CA11",
+   "fn": "getEthBalance(address)(uint256)",
+   "args": [
+    "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1"
+   ],
+   "is": "0",
+   "says": "the contract holds no ETH"
+  },
+  {
+   "id": "supply",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "totalSupply()(uint256)",
+   "is": "8888",
+   "says": "8,888 tokens exist"
+  },
+  {
+   "id": "max-supply",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "maxSupply()(uint256)",
+   "is": "8888",
+   "says": "the maximum supply is 8,888"
+  },
+  {
+   "id": "not-paused",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "paused()(bool)",
+   "is": false,
+   "says": "the contract is not paused"
+  },
+  {
+   "id": "owner",
+   "call": "0x42f1654b8eeb80c96471451b1106b63d0b1a9fe1",
+   "fn": "owner()(address)",
+   "is": "0x55256f0e4f0e6e503a38e6e31b3b44904cd8d78f",
+   "says": "the owner is 0x55256f0e, the admin the dossier records"
+  }
+ ]
+}

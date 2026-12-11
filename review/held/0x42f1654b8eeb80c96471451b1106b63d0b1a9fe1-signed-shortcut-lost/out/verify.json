@@ -1,0 +1,11 @@
+{
+ "verdict": "accept",
+ "class": "",
+ "reason": "executeMetaTransaction requires the ECDSA signer to be the named user (no ERC-1271), ContextMixin gives the caller for direct calls, and a relayed and a direct approval both succeed at the block; the EIP-7702 delegation wording is now right.",
+ "notes": [
+  "Live: 8,888 of 8,888 minted, not paused. claim and bid read msg.sender directly and are closed, so only transfers and approvals were relayed."
+ ],
+ "claims": "b4921b3f1231e0fcb749ad2ff139bfca50ef7da3f0800f4b2ca96f47e925f51b",
+ "model": "another model, from --prepare",
+ "at": "2026-12-11T10:08:22Z"
+}

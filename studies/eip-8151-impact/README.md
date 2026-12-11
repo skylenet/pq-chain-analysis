@@ -83,6 +83,13 @@ export`, kept with the private board): what each family of more than one address
 (`code_family.csv.gz`). The site shows a card's family total beside the card's own figure, and finds the cards of
 whatever code an address runs.
 
+`results/not-reviewed.tsv` lists the rows set aside unreviewed (`address`, `issue`, `set_aside`, the date it was set
+aside): rows of the two notice issues whose code has no verified source at Sourcify or Blockscout and that showed no
+use at the block (nothing held, no call in the 90 days, no signature recovery on record, nothing else running the
+code, no address of its code family in use or carded). The scan flagged them and no one read them: they are neither
+findings nor cleared. A row goes back to the queue once its code has verified source (`review/README.md`, "A fourth
+recipe").
+
 ## Limits
 
 - Code at a signer is simulated: no account can take real code before the fork.

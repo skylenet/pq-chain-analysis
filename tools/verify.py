@@ -466,7 +466,12 @@ def check_facts(head: dict, ctx: dict) -> list[tuple[str, str, str]]:
     valuer = None
     if ctx.get("value"):
         valuer = ctx.setdefault("valuers", {}).get(block) or ctx["valuers"].setdefault(block, nf.Value(hex(block), nf.block_time(block)[1]))
-    f, _ = nf.read_facts(c["address"], block, names=ctx.get("names", True), valuer=valuer if (c.get("copies") or 1) == 1 else None)
+    names, outage = ctx.get("names", True), None
+    try:
+        f, _ = nf.read_facts(c["address"], block, names=names, valuer=valuer if (c.get("copies") or 1) == 1 else None)
+    except nf.VerificationOutage as e:  # name and code could not be read: the other facts still can (#1861)
+        outage = e
+        f, _ = nf.read_facts(c["address"], block, names=False, valuer=valuer if (c.get("copies") or 1) == 1 else None)
     if not f["code_bytes"]:
         return [("code at the block", FAIL, "the address has no code")]
     out = [("code at the block", OK, f"{f['code_bytes']:,} bytes")]
@@ -484,17 +489,22 @@ def check_facts(head: dict, ctx: dict) -> list[tuple[str, str, str]]:
     same("proxy_of", c.get("proxy_of"), f["proxy_of"])
     same("upgradeable", c.get("upgradeable"), f["upgradeable"])
     same("admin", c.get("admin"), f["admin"])
-    if ctx.get("names", True):
+    if names and outage:  # a site did not answer: not a FAIL on the facts, a read the gate tries again
+        out += [(f"contract.{w}", FAIL, f"could not run: {outage}") for w in ("name", "code")]
+    elif names:
         same("name", c.get("name"), f["name"])
         # the code that runs: at a proxy_of the tool does not read (a custom slot, #661) but the card backs with a check,
         # the implementation's, as review.submit writes it; else the tool's (its proxy slots, delegation or own code)
         stated = str(c.get("proxy_of") or "").lower()
         at = stated if stated and stated != (f["proxy_of"] or "").lower() and any(
             "proxy_of" in (k.get("for") or []) for k in head.get("checks") or []) else ""
-        verified = nf.verification(at)[0] if at else bool(f["verified"])
-        claimed = c.get("code") == "verified"
-        out.append(("contract.code", OK if claimed == verified else FAIL,
-                    f"file {c.get('code')}, {'verified' if verified else 'not verified'} on Sourcify or Blockscout{f' at {at}' if at else ''}"))
+        try:
+            verified = nf.verification(at)[0] if at else bool(f["verified"])
+            claimed = c.get("code") == "verified"
+            out.append(("contract.code", OK if claimed == verified else FAIL,
+                        f"file {c.get('code')}, {'verified' if verified else 'not verified'} on Sourcify or Blockscout{f' at {at}' if at else ''}"))
+        except nf.VerificationOutage as e:
+            out.append(("contract.code", FAIL, f"could not run: {e}"))
     usd = (head.get("value") or {}).get("usd")
     if ctx.get("value") and usd is not None and (head.get("value") or {}).get("basis") == "held":
         if (c.get("copies") or 1) > 1:
@@ -608,6 +618,7 @@ def selftest() -> int:
     finally:
         nf.rpc = old
     wrong += selftest_sources()
+    wrong += selftest_verification()
     print("\n".join(wrong) if wrong else "verify selftest passed")
     return 1 if wrong else 0
 
@@ -655,6 +666,54 @@ def selftest_sources() -> list[str]:
             wrong.append(f"selftest: a contract that is not verified: {got}, expected FAIL, no verified source")
     finally:
         nf.http_get, time.sleep = old, old_sleep
+    return wrong
+
+
+def selftest_verification() -> list[str]:
+    """The name and code facts with Sourcify and Blockscout stubbed (#1861): both sites timing out once and then
+    answering reads the code as verified, both answering that it is not verified fails a card that claims it, and
+    sites that keep failing make the facts a read that could not run, not a FAIL on them."""
+    flaky, plain, down = "0x" + "b1" * 20, "0x" + "b2" * 20, "0x" + "b3" * 20
+    asked: list[str] = []
+
+    def http_get(url):
+        asked.append(url)
+        if flaky in url:  # the 2026-12-11 flake: a timeout at each site, then the answer
+            if sum(flaky in u and url.split("/")[2] in u for u in asked) == 1:
+                raise TimeoutError("timed out")
+            return (404, {"match": None}) if "sourcify" in url else (200, {"is_verified": True, "name": "RubiToken"})
+        if down in url:
+            return (429, None) if "sourcify" in url else (503, None)
+        return (404, {"match": None}) if "sourcify" in url else (200, {"creation_status": "success"})
+
+    def read_facts(address, block, names=True, valuer=None):
+        ok, name = nf.verification(address) if names else (False, "")
+        return {"code_bytes": 100, "proxy_of": None, "upgradeable": "no", "admin": "", "verified": ok, "name": name}, []
+
+    def facts(address: str) -> list[tuple[str, str, str]]:
+        head = {"block": 1, "contract": {"address": address, "name": "RubiToken", "upgradeable": "no", "admin": "",
+                                         "code": "verified"}, "checks": []}
+        try:
+            return [r for r in check_facts(head, {"names": True}) if r[0] in ("contract.name", "contract.code")]
+        except Exception as e:  # noqa: BLE001 - a selftest reports, it does not crash
+            return [("raised", FAIL, f"{type(e).__name__}: {e}")]
+
+    old = nf.http_get, nf.read_facts, time.sleep
+    nf.http_get, nf.read_facts, time.sleep = http_get, read_facts, lambda _: None
+    wrong = []
+    try:
+        got = facts(flaky)
+        if [s for _, s, _ in got] != [OK, OK]:
+            wrong.append(f"selftest: both sites time out once, then answer verified: {got}, expected name and code ok")
+        got = facts(plain)
+        if [(w, s) for w, s, _ in got] != [("contract.name", FAIL), ("contract.code", FAIL)] or any(
+                x.startswith("could not run") for _, _, x in got):
+            wrong.append(f"selftest: both sites answer not verified: {got}, expected name and code FAIL on the facts")
+        got = facts(down)
+        if len(got) != 2 or any(s != FAIL or not x.startswith("could not run") for _, s, x in got):
+            wrong.append(f"selftest: both sites keep failing: {got}, expected name and code that could not run")
+    finally:
+        nf.http_get, nf.read_facts, time.sleep = old
     return wrong
 
 

@@ -3,6 +3,7 @@
     ... -m review.recipes RECIPE --dry [--limit N] [--min-ord N] --who NAME        what would be written, and why not
     ... -m review.recipes RECIPE [--limit N] [--min-ord N] [--workers 4] --who NAME every open row of the issue: write, check, settle
     ... -m review.recipes RECIPE --one KEY --who NAME                one row (what the workers run)
+    ... -m review.recipes unreviewed --recheck --who NAME            the rows NAME set aside whose code has source now: requeued
 
 A recipe is for one shape of finding that many contracts share. The reasoning is the one authors wrote and refuters
 checked on the reviewed cards of that shape; what is particular to a contract is read here: where its own source does
@@ -54,6 +55,18 @@ locked    issues rotate-signer-before-migrating and signed-shortcut-lost: a remo
           The row is settled removed with no refuter (the owner's go of 2026-12-10, review.sheet.REMOVERS), and the
           proxy on record that runs it and holds the most gets a row of its own (review/README.md, loop step 5).
 
+unreviewed  issues rotate-signer-before-migrating and signed-shortcut-lost: neither a card nor a removal (the owner,
+          2026-12-10). A row whose code (the implementation, for a proxy) has no verified source at Sourcify or
+          Blockscout, both asked and both answering clearly (an outage or a rate limit is never read as no source),
+          and that shows no use at the block: nothing held (no ETH, no token, priced or not), no call in the 90 days
+          (the gateway's count or the study's), no signature recovery on record, no proxy or clone running its code,
+          no card, triage entry or list of copies that names the address or the code it runs anywhere (a proxy's
+          card names its logic, a pair's card its tokens: #1301), no other address of its code family in use, carded
+          or listed as a copy, and not a row a reader added as the account in use. It is settled unreviewed with no
+          reader and listed in the study's results/not-reviewed.tsv; --recheck requeues, without the recipe's stamp,
+          every row it would set aside no more (verified source since, or a card naming it), for its lane's next
+          holder, and the list follows.
+
 Ported from the study's scan repository (review2.recipes, which wrote the first recipe cards before the hand-over);
 one change: a function counts as the ECDSA library's by the file that declares it (`library ECDSA` in ECDSA.sol), so
 OpenZeppelin 5's tryRecoverCalldata no longer stops a row.
@@ -64,6 +77,7 @@ import argparse
 import csv
 import gzip
 import json
+import mmap
 import os
 import re
 import subprocess
@@ -581,8 +595,133 @@ def locked(key: str, d: dict, folder) -> tuple[dict | None, str]:
     return draft, "fits"
 
 
+NOT_REVIEWED = REGISTRY / "studies" / "eip-8151-impact" / "results" / "not-reviewed.tsv"
+CARD_OUTCOMES = ("kept", "re-rated", "moved", "trusted", "covered")
+
+
+def no_source(address: str) -> bool | None:
+    """True when Sourcify and Blockscout both answer that ADDRESS has no verified source, False when either has it, and
+    None when either gives no clear answer: an outage or a rate limit is never read as no source, which
+    new_finding.verification would do."""
+    try:
+        status, body = nf.http_get(f"https://sourcify.dev/server/v2/contract/1/{address}?fields=compilation")
+        if status == 200 and body and body.get("match"):
+            return False
+        if status != 404:
+            return None
+        status, body = nf.http_get(f"https://eth.blockscout.com/api/v2/smart-contracts/{address}")
+    except Exception:
+        return None
+    if status != 200 or not isinstance(body, dict) or "deployed_bytecode" not in body:
+        return None
+    return not body.get("is_verified")
+
+
+_FAMILIES: dict | None = None
+
+
+def family(fam: str) -> set[str]:
+    """The keys of every queue row of this code family (review/data/rows.jsonl.gz), indexed once per process."""
+    global _FAMILIES
+    if _FAMILIES is None:
+        _FAMILIES = {}
+        for k, x in R.rows().items():
+            if x.get("family"):
+                _FAMILIES.setdefault(x["family"], set()).add(k)
+    return _FAMILIES.get(fam, set())
+
+
+_CORPUS = None
+
+
+def corpus(root=REGISTRY) -> bytes:
+    """Every card, triage entry and list of copies of ROOT, lowercased in one blob (about 250 MB, a few seconds to read)."""
+    files = [*sorted((root / "findings").glob("*.md")), *sorted((root / "triage").glob("*.md")),
+             *sorted(root.glob("studies/*/results/copies/*")), *sorted((root / "results" / "copies").glob("*"))]
+    return b"\n".join(p.read_bytes().lower() for p in files if p.is_file())
+
+
+def named(*addresses: str) -> bool:
+    """Whether any card, triage entry or list of copies names one of ADDRESSES anywhere, in any case or form (a proxy's card
+    names its logic in proxy_of, a pair's card its tokens, a check its target: #1301). Read once per process, or from the
+    file a run's main() writes for its workers (PQ_CORPUS)."""
+    global _CORPUS
+    if _CORPUS is None:
+        path = os.environ.get("PQ_CORPUS")
+        if path:
+            with open(path, "rb") as f:
+                _CORPUS = mmap.mmap(f.fileno(), 0, access=mmap.ACCESS_READ)
+        else:
+            _CORPUS = corpus()
+    return any(_CORPUS.find(a.lower().removeprefix("0x").encode()) != -1 for a in addresses)
+
+
+def unreviewed(key: str, d: dict, folder) -> tuple[dict | None, str]:
+    """The facts that set the row aside unreviewed (the docstring's `unreviewed`), or why it stays for a reader."""
+    r, f, use = d["row"], d.get("facts") or {}, d.get("use") or {}
+    a = r["address"]
+    logic = (d.get("implementation") or {}).get("address") or a
+    if r.get("src") == "review":
+        return None, "a reader added this row as the account in use"
+    if (use.get("calls_in_90_days") or {}).get("transactions") or R.num(r.get("txs")):
+        return None, "something called it in the 90 days"
+    if R.num(f.get("value_usd")) or R.num(f.get("eth")) or f.get("tokens_held") or R.num(r.get("value_usd")):
+        return None, "it holds something at the block"
+    if SG.signed_use(d, use)[0] is not None:
+        return None, "a signature recovery is on record"
+    if runners(a) or (run_by(a) or {}).get("proxies_here") or (d.get("scan") or {}).get("implementation_of") or r.get("implementation_of"):
+        return None, "a proxy or a clone runs this code"
+    if named(a, logic):
+        return None, "a card, a triage entry or a list of copies names this address or the code it runs"
+    fam = r.get("family")
+    if fam:
+        mates = family(fam)
+        if any(R.num(R.rows()[k].get("txs")) or R.num(R.rows()[k].get("value_usd")) for k in mates):
+            return None, "another address of its code family is in use"
+        carded = R.db().execute(f"SELECT 1 FROM rows WHERE state = 'settled' AND outcome IN {CARD_OUTCOMES} AND key IN (SELECT value FROM json_each(?))",
+                                (json.dumps(sorted(mates)),)).fetchone()
+        if carded or any(REGISTRY.glob(f"studies/*/results/copies/{fam}.txt")) or (REGISTRY / "results" / "copies" / f"{fam}.txt").exists():
+            return None, "its code family has a card or a list of copies"
+    if files_of(folder, logic):
+        return None, "its code has verified source"
+    gone = no_source(logic)
+    if gone is None:
+        return None, UNCLEAR
+    if not gone:
+        return None, "its code has verified source now"
+    return {"issue": r["issue"], "checked": R.now()[:10]}, ""
+
+
+def write_list() -> None:
+    """The study's list of the rows set aside unreviewed, from this clone's queue (review.rows sync first)."""
+    rows = R.db().execute("SELECT key, settled_at FROM rows WHERE state = 'settled' AND outcome = 'unreviewed' ORDER BY ord").fetchall()
+    NOT_REVIEWED.write_text("address\tissue\tset_aside\n" + "".join(f"{k.split('|')[1]}\t{k.split('|')[0]}\t{at[:10]}\n" for k, at in rows))
+
+
+def recheck(who: str) -> None:
+    """Requeue every row WHO set aside that the recipe would set aside no more (its code has verified source now, or a card
+    names it), for its lane's next holder; a source site's unclear answer changes nothing. The list follows."""
+    keys = [k for (k,) in R.db().execute("SELECT key FROM rows WHERE state = 'settled' AND outcome = 'unreviewed' AND who = ? ORDER BY ord", (who,))]
+    back = {k: why for k in keys for draft, why in [unreviewed(k, *prepare(k))] if draft is None and why != UNCLEAR}
+    requeue(back, who)
+    write_list()
+    print(f"{len(back):,} of {len(keys):,} rows set aside by {who} are set aside no more and requeued; {NOT_REVIEWED.relative_to(REGISTRY)} rewritten")
+
+
+def requeue(back: dict[str, str], who: str) -> None:
+    """Each row of BACK to todo in WHO's lane with its reason, and without the recipe's stamp: a stamp left behind would let a
+    reader's own card settle trusted with no refuter (#1301)."""
+    for k, why in back.items():
+        (S.out_dir(k) / "stamped.json").unlink(missing_ok=True)
+        R.cmd_requeue(argparse.Namespace(keys=k, who=who, note=f"Set aside no more: {why}. Back in its lane for a reader."))
+
+
 RECIPES = {"shortcut": ("signed-shortcut-lost", shortcut), "signer": ("rotate-signer-before-migrating", SG.signer),
-           "locked": (("rotate-signer-before-migrating", "signed-shortcut-lost"), locked)}
+           "locked": (("rotate-signer-before-migrating", "signed-shortcut-lost"), locked),
+           "unreviewed": (("rotate-signer-before-migrating", "signed-shortcut-lost"), unreviewed)}
+UNREVIEWED = ("Set aside unreviewed (review/README.md, \"A fourth recipe\"): no verified source at Sourcify or Blockscout for the code it runs "
+              "({checked}), and no use at the block. No agent read this contract; requeued if its code gets verified source.")
+UNCLEAR = "Sourcify or Blockscout gave no clear answer: asked again on the next run"
 
 
 def prepare(key: str):
@@ -602,6 +741,8 @@ def one(name: str, key: str, who: str, dry: bool = False) -> str:
         return f"rejected: {type(e).__name__}: {str(e)[:140]}"
     if not draft:
         return f"rejected: {why}"
+    if dry and name == "unreviewed":
+        return f"fits: {draft['issue']}: unreviewed"
     if dry:
         problems = S.shape(draft)[0] or S.run_checks(draft, d)[0]
         said = draft["disproof"]["text"] if draft["verdict"] == "not-affected" else draft["title"]
@@ -612,9 +753,12 @@ def one(name: str, key: str, who: str, dry: bool = False) -> str:
     if c.execute("SELECT who FROM rows WHERE key = ?", (key,)).fetchone() != (who,):
         return "rejected: not a todo row of this reader's lane, or another reader holds it"
     out.mkdir(parents=True, exist_ok=True)
-    (out / "draft.json").write_text(json.dumps(draft, indent=1))
     env = dict(os.environ, ETH_RPC_URL=f"{GATEWAY}/{who}")
     run = lambda *args: (lambda p: (p.stdout + p.stderr).strip())(subprocess.run([sys.executable, "-m", *args], capture_output=True, text=True, env=env))
+    if name == "unreviewed":
+        (out / "stamped.json").write_text(json.dumps({"recipe": name, "at": R.now(), "by": who, **draft}))
+        return run("review.sheet", "settle", key, "--as", "unreviewed", "--who", who, "--note", UNREVIEWED.format(**draft)).splitlines()[-1]
+    (out / "draft.json").write_text(json.dumps(draft, indent=1))
     res = run("review.submit", key, "--who", who)
     if "NOT ACCEPTED" in res or "ACCEPTED" not in res:
         for f in ("draft.json", "results.json", "finding.md", "card.md", "refuter_input.md"):
@@ -652,7 +796,10 @@ def main():
     ap.add_argument("--min-ord", type=int, default=0, help="only rows of your lane from this queue position on")
     ap.add_argument("--workers", type=int, default=4)
     ap.add_argument("--who", required=True)
+    ap.add_argument("--recheck", action="store_true", help="unreviewed: requeue the rows WHO set aside that it would set aside no more")
     args = ap.parse_args()
+    if args.recheck:
+        return recheck(args.who) if args.recipe == "unreviewed" else ap.error("--recheck is for the unreviewed recipe")
     os.environ["ETH_RPC_URL"] = f"{GATEWAY}/{args.who}"
     if args.one:
         return print(one(args.recipe, args.one, args.who, args.dry))
@@ -660,6 +807,10 @@ def main():
     issues = RECIPES[args.recipe][0] if isinstance(RECIPES[args.recipe][0], tuple) else (RECIPES[args.recipe][0],)
     keys = [k for (k,) in R.db().execute(f"SELECT key FROM rows WHERE issue IN ({', '.join('?' * len(issues))}) AND {where} AND ord >= ? ORDER BY ord",
                                          list(issues) + params + [args.min_ord])][:args.limit]
+    if args.recipe == "unreviewed":  # one read of the cards for every worker (named)
+        (WORK / "recipes").mkdir(parents=True, exist_ok=True)
+        (WORK / "recipes" / "corpus.bin").write_bytes(corpus())
+        os.environ["PQ_CORPUS"] = str(WORK / "recipes" / "corpus.bin")
 
     def work(key):
         p = subprocess.run([sys.executable, "-m", "review.recipes", args.recipe, "--one", key, "--who", args.who] + ["--dry"] * args.dry,
@@ -681,6 +832,8 @@ def main():
                 rej.flush()
     print(f"{done:,} of {len(keys):,} rows " + ("would be written" if args.dry else "written and settled") + f" by the {args.recipe} recipe; {len(keys) - done:,} not"
           + f" ({log})")
+    if args.recipe == "unreviewed" and not args.dry:
+        write_list()
     for reason, n in sorted(why.items(), key=lambda x: -x[1])[:25]:
         print(f"{n:6,}  {reason}")
 

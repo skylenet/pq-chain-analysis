@@ -275,6 +275,79 @@ def removal_by_recipe():
         Fi.WORK = old
 
 
+def set_aside_unreviewed():
+    """The unreviewed recipe sets aside only an idle row whose code both source sites say has no verified source (an
+    outage is not read as no source) and that no card, triage entry or list of copies names, in any file or case, by its
+    address or its logic's (#1301); only its stamp, with a note, settles a row unreviewed, and a requeue drops the stamp."""
+    from . import recipes as RC
+    key = row("selftest-unreviewed")
+    d, folder, old, old_get, old_corpus = {"scan": {}, **ROWS[key]}, S.out_dir(key), RC.no_source, RC.nf.http_get, RC._CORPUS
+    try:
+        RC._CORPUS = b""  # nothing names the scratch address
+        unverified, verified = (200, {"deployed_bytecode": "0x00"}), (200, {"deployed_bytecode": "0x00", "is_verified": True})
+        for sourcify, blockscout, expected in (((404, {"match": None}), unverified, True), ((200, {"match": "match"}), None, False),
+                                               ((404, {"match": None}), verified, False), ((429, None), unverified, None),
+                                               ((404, {"match": None}), (502, None), None), ((404, {"match": None}), (200, {}), None),
+                                               ((404, {"match": None}), TimeoutError("scratch"), None)):
+            def get(url, s=sourcify, b=blockscout):
+                if isinstance(answer := s if "sourcify" in url else b, Exception):
+                    raise answer
+                return answer
+            RC.nf.http_get = get
+            assert RC.no_source(ADDRESS) is expected, f"Sourcify {sourcify}, Blockscout {blockscout}: no source is {RC.no_source(ADDRESS)}"
+        for answer, fits in ((True, True), (None, False), (False, False)):
+            RC.no_source = lambda a, answer=answer: answer
+            assert bool(RC.unreviewed(key, d, folder)[0]) == fits, f"source sites answer {answer}: set aside is {not fits}"
+        RC.no_source = lambda a: True
+        for change in ({"use": {"calls_in_90_days": {"transactions": 2}}}, {"facts": {**d["facts"], "eth": 1}},
+                       {"facts": {**d["facts"], "tokens_held": ["0x" + "ab" * 20]}}, {"row": {**d["row"], "src": "review"}},
+                       {"use": {"recoveries_to_block_24_7m": {"last_block": 20_000_000}}}):
+            assert RC.unreviewed(key, {**d, **change}, folder)[0] is None, f"set aside although {change}"
+        logic = "0x" + "10c1c" * 8
+        root = Path(tempfile.mkdtemp(prefix="review-selftest-cards-"))
+        for where, text in (("findings/proxy-card.md", f"  proxy_of: '0x{logic[2:].upper()}'\n"),
+                            ("triage/pair-entry.md", f"token1: {ADDRESS.upper()}\n"), ("studies/s/results/copies/f.txt", "0x" + "ab" * 20 + "\n")):
+            (root / where).parent.mkdir(parents=True, exist_ok=True)
+            (root / where).write_text(text)
+        RC._CORPUS = RC.corpus(root)
+        assert RC.named(ADDRESS) and RC.named(logic) and RC.named("0x" + "AB" * 20) and not RC.named("0x" + "cd" * 20), "a card file not read"
+        assert RC.unreviewed(key, d, folder)[0] is None, "set aside although a triage entry of another contract names it"
+        RC._CORPUS = RC.corpus(root).replace(ADDRESS[2:].encode(), b"")
+        assert RC.unreviewed(key, {**d, "implementation": {"address": logic}}, folder)[0] is None, "set aside although a card names its logic"
+        RC._CORPUS = b""
+    finally:
+        RC.no_source, RC.nf.http_get, RC._CORPUS = old, old_get, old_corpus
+    for stamp, note in ((None, "set aside"), ("locked", "set aside"), ("unreviewed", "")):
+        (S.out_dir(key) / "stamped.json").unlink(missing_ok=True)
+        if stamp:
+            (S.out_dir(key) / "stamped.json").write_text(json.dumps({"recipe": stamp}))
+        try:
+            settle(key, "unreviewed", note)
+        except SystemExit:
+            pass
+        assert state(key) == ("taken", None), f"settled unreviewed with stamp {stamp} and note {note!r}"
+    settle(key, "unreviewed", "set aside by the scratch recipe")
+    assert state(key) == ("settled", "unreviewed"), f"the recipe's stamp and a note leave the row {state(key)}"
+    RC.requeue({key: "a scratch reason"}, WHO)
+    assert state(key) == ("todo", None) and not (S.out_dir(key) / "stamped.json").exists(), "a requeued row keeps its state or its stamp"
+
+
+def trusted_needs_a_card_recipe():
+    """A row settles trusted on a recipe's stamp only when a card recipe wrote it, never on a removal's or a set-aside's (#1301)."""
+    for stamp, expected in (("unreviewed", ("taken", None)), ("locked", ("taken", None)), (None, ("taken", None)),
+                            ("signer", ("settled", "trusted"))):
+        key = row(f"selftest-trusted-{stamp}")
+        (S.out_dir(key) / "draft.json").write_text(json.dumps({"verdict": "finding"}))
+        (S.out_dir(key) / "finding.md").write_text("a scratch card")
+        if stamp:
+            (S.out_dir(key) / "stamped.json").write_text(json.dumps({"recipe": stamp}))
+        try:
+            settle(key, "trusted", "a scratch note")
+        except SystemExit:
+            pass
+        assert state(key) == expected, f"stamp {stamp}: row is {state(key)}, expected {expected}"
+
+
 def copy_question():
     """A copy (review.rows copies) has no refuter: once its author's draft exists it settles as a question with a note,
     as it settles trusted or removed; with no draft or no note it settles nothing, and a row that is no copy still waits
@@ -300,7 +373,7 @@ def main():
     failed = []
     for test in (settled_before_second_refuter, reopened_keeps_refutation, submit_keeps_related, submit_reads_verification_live,
                  clean_leaves_no_pointer, submit_needs_the_row_held, covered_by_a_filed_card, file_keeps_a_card_it_never_filed,
-                 file_keeps_a_card_it_just_wrote, removal_by_recipe, copy_question):
+                 file_keeps_a_card_it_just_wrote, removal_by_recipe, set_aside_unreviewed, trusted_needs_a_card_recipe, copy_question):
         try:
             test()
             print(f"ok    {test.__name__}")
