@@ -1,22 +1,22 @@
 ---
-id: contract-9066a2ab-validator-signatures
+id: ethbnbbridge-e9af960a-signer-key
 format: 2
 title:
 status: candidate
 severity:
 justification:
 category:
-pattern: PQ-5
+pattern: PQ-4
 study:
 as_of: 2026-12-10
 block: 26600000
 contract:
-  address: "0x9066a2abe2c7f2fc698b9b95f378ae0af02206ff"
-  name:
+  address: "0xe9af960a0a52653489916a27b2d593542d34a2f6"
+  name: "EthBnbBridge"
   project:
   label:
-  code: bytecode
-  code_url: https://etherscan.io/address/0x9066a2abe2c7f2fc698b9b95f378ae0af02206ff#code
+  code: verified
+  code_url: https://etherscan.io/address/0xe9af960a0a52653489916a27b2d593542d34a2f6#code
   proxy_of:
   copies: 1
   family:
@@ -33,8 +33,8 @@ impact:
 action:
 evidence_level:
 sources:
-- who: "skylenet:T-01a261e8-8d20-7160-bd8c-beb54c5406ad"
-  date: 2026-12-10
+- who: "skylenet:T-01a26228-ff04-7076-97d4-f9ce8db585de"
+  date: 2026-12-11
   by: ai-assisted
   verdict: reported
 reviews: []
@@ -57,13 +57,13 @@ TODO: the path through the code, for this contract.
 
 ### Checks
 
-- eth_getCode at block 26,600,000: 8,632 bytes
+- eth_getCode at block 26,600,000: 5,104 bytes
 - EIP-1967, EIP-1822, beacon and ZeppelinOS slots empty; not an EIP-1167 clone
 - not a proxy: no DELEGATECALL opcode and no upgradeTo, upgradeToAndCall or upgrade selector
 - owner() and admin() at block 26,600,000: no answer
-- Sourcify/Blockscout for 0x9066a2abe2c7f2fc698b9b95f378ae0af02206ff: not verified
+- Sourcify/Blockscout for 0xe9af960a0a52653489916a27b2d593542d34a2f6: verified, name EthBnbBridge
 - value at block 26,600,000: 0.00 ETH + 0 priced tokens = $0
 
 ### History
 
-- 2026-12-10: scaffolded by tools/new_finding.py at block 26600000.
+- 2026-12-11: scaffolded by tools/new_finding.py at block 26600000.
