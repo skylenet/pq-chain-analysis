@@ -131,6 +131,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: withdraw (Bridge.sol:618) needs verify, which returns recoverSigner(...) == verifyAddress (line 652, ecrecover); no isValidSignature; setVerifyAddress (line 600, onlyOwner) replaces the signer."
   claims: "f6d13483a6425eeae620daa31e95bdb8e12b869cd08f9a27ed61d182ce9e547d"
+- who: "skylenet:T-01a2640b-8349-77a4-b4a1-83219cb45de3, GLM"
+  date: 2026-12-11
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: correction holds: transferAnyERC20Token is commented out (Bridge.sol:637-640) and withdraw:615-622 pays on the stored signer's ECDSA; no other exit exists; the bridge held 506,362 DYP, 1 HEX, 0 ETH at the block"
+  claims: "f6d13483a6425eeae620daa31e95bdb8e12b869cd08f9a27ed61d182ce9e547d"
 related: []
 ---
 

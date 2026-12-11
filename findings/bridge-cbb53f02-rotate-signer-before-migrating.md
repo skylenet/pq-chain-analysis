@@ -130,6 +130,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: withdraw (Bridge.sol:615-618) pays only if ecrecover (line 662) equals stored verifyAddress; no 1271 selector, no owner exit (sweep commented out, line 637), no pause; setVerifyAddress (line 600) rotates it."
   claims: "d0c0b3c0fed8b67ab7117f24a130d987fa69c1737dbabc6d82d98aaca57d7313"
+- who: "skylenet:T-01a2640b-8349-77a4-b4a1-83219cb45de3, GLM"
+  date: 2026-12-11
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: correction holds at this address too: transferAnyERC20Token is commented out (Bridge.sol:637-640) and withdraw:615-622 is the only token exit, paid on the stored signer's ECDSA; held 185,022 DYP, 0 ETH at the block"
+  claims: "d0c0b3c0fed8b67ab7117f24a130d987fa69c1737dbabc6d82d98aaca57d7313"
 related: []
 ---
 

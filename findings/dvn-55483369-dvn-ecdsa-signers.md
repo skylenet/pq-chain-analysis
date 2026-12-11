@@ -112,6 +112,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: verifySignatures (MultiSig.sol:104,108) uses ecrecover quorum; DVN.execute (DVN.sol:176-210) and quorumChangeAdmin (137-159) gate on it; setSigner is onlySelf (104); no pause or closing guard."
   claims: "30c31bc0f2731f81ac2daddd512795517603589af3c4d76878ebd11f74210ac7"
+- who: "skylenet:T-01a2640b-8349-77a4-b4a1-83219cb45de3, GLM"
+  date: 2026-12-11
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: the added exit claims hold: execute (DVN.sol:176) is onlyRole(ADMIN_ROLE) and makes param.target.call (line 210), withdrawFeeFromUlnV2 (line 227) is ADMIN_ROLE and pays a message lib's fees; the DVN held only 1 HEX dust and 0 ETH at the block"
+  claims: "30c31bc0f2731f81ac2daddd512795517603589af3c4d76878ebd11f74210ac7"
 related: []
 ---
 

@@ -146,6 +146,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Impl bytecode at 0x1490 requires recovered signer == X.e9e974b8() else reverts, then marks nonce; tx 0x4110 (0xf53b9e99) paid 0.746825 USDT; router holds 0 USDT/USDC, allowances 0."
   claims: "53e2b5749bdb8c8494924e4f230eed469fa71b19c523c80ef08da263ba21d4f0"
+- who: "skylenet:T-01a2640b-8349-77a4-b4a1-83219cb45de3, GLM"
+  date: 2026-12-11
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: the added holdings claims hold: 0 USDT, 0 USDC and 0 ETH at block 26590000 re-read on the node, Blockscout lists no token; exits stay honestly unread (decompiled impl), fix an owner UUPS upgrade"
+  claims: "53e2b5749bdb8c8494924e4f230eed469fa71b19c523c80ef08da263ba21d4f0"
 related: []
 ---
 

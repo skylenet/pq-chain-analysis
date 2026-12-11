@@ -104,6 +104,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: MultiSig.sol:94-108 requires quorum*65 bytes of ecrecover signatures from committee members; DVN.sol:104 setSigner is onlySelf and rotates ECDSA addresses; no other path or duplicate found."
   claims: "fab0ccb7fbc799ab442aa2723c41e5edaa68d9170ae097875c3156d289537d83"
+- who: "skylenet:T-01a2640b-8349-77a4-b4a1-83219cb45de3, GLM"
+  date: 2026-12-11
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: the added exit claim holds: withdrawToken (Worker.sol:127, ADMIN_ROLE) calls Transfer.nativeOrToken, which sends native ETH on address(0); the DVN held only 1 HEX (8 dec, dust) and 0 ETH at the block"
+  claims: "fab0ccb7fbc799ab442aa2723c41e5edaa68d9170ae097875c3156d289537d83"
 related: []
 ---
 
