@@ -1,11 +1,11 @@
 ---
 id: bridgeeth-4b301fb9-signer-quorum
 format: 2
-title:
+title: BridgeEth pays owner-called unlocks on five stored signers' ECDSA signatures
 status: candidate
-severity:
-justification:
-category:
+severity: MEDIUM
+justification: Forged signer keys defeat the unlock check; immutable, so the fix is a new bridge the operator moves users to.
+category: quantum-exposure
 pattern: PQ-5
 study:
 as_of: 2026-12-10
@@ -24,14 +24,120 @@ contract:
   admin: "0x003d2b17a8b616d0a0fa6fd9e304dd8b083cf159"
 value:
   usd: 0
-  whose:
+  whose: users
   basis: held
 activity:
   txs_90d:
   last:
-impact:
-action:
-evidence_level:
+impact: funds-loss
+action: Deploy a new bridge that checks post-quantum signatures and move users to it before unpausing this one.
+evidence_level: source
+checks:
+- id: recover
+  source: '0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8'
+  file: BridgeEth.sol
+  line: 1418
+  has: (address signer, ) = ECDSAUpgradeable.tryRecover(
+  says: signaturesValid recovers a signer with ECDSA
+  for:
+  - what
+  - evidence-1
+  - justification
+- id: match
+  source: '0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8'
+  file: BridgeEth.sol
+  line: 1420
+  has: signatures[i]
+  says: the recovered address must be an address on the signer list it keeps
+  for:
+  - what
+  - evidence-1
+- id: guard-condition
+  source: '0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8'
+  file: BridgeEth.sol
+  line: 743
+  has: 'require(!paused(), "Pausable: paused");'
+  says: unlock, the signed entry, reverts unless this guard holds
+  for:
+  - what
+- id: guard-state
+  call: '0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8'
+  fn: paused()(bool)
+  is: true
+  says: At the block paused() is true, so the guard fails
+  for:
+  - what
+  - notes
+- id: guard-setter
+  source: '0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8'
+  file: BridgeEth.sol
+  lines:
+  - 1256
+  - 1257
+  has: function unPause() external onlyAdmin {
+  says: The owner can unpause it with unPause
+  for:
+  - what
+  - notes
+- id: admin
+  call: '0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8'
+  fn: admin()(address)
+  is: '0xb63c2e05635dbcb701820a22de28bb698b4c22a0'
+  says: The admin, an account without code, can unpause the bridge
+  for:
+  - notes
+- id: unlock-paused
+  source: '0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8'
+  file: BridgeEth.sol
+  line: 1365
+  has: ) external whenNotPaused returns (bool) {
+  says: unlock, the signed entry, runs only when the bridge is not paused
+  for:
+  - what
+- id: setter
+  source: '0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8'
+  file: BridgeEth.sol
+  line: 1236
+  has: function changeSignerStatus
+  says: changeSignerStatus changes who may sign
+  for:
+  - justification
+  - notes
+- id: thr
+  call: '0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8'
+  fn: minSignsRequired()(uint256)
+  is: 5
+  says: the signature check needs five signatures
+  for:
+  - what
+  - evidence-1
+  - justification
+- id: unlock-owner
+  source: '0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8'
+  file: BridgeEth.sol
+  line: 1366
+  has: require(msg.sender == owner, "Not the owner");
+  says: only the owner state variable can call unlock
+  for:
+  - what
+- id: lock
+  source: '0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8'
+  file: BridgeEth.sol
+  line: 1340
+  has: ERC20Interface.safeTransferFrom(msg.sender, address(this), amount);
+  says: lock pulls the depositor's own tokens into the bridge
+  for:
+  - whose
+  - what
+- id: unlock-mint
+  source: '0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8'
+  file: BridgeEth.sol
+  line: 1376
+  has: ERC20Interface.mint(address(this), amount - totalLocked);
+  says: unlock mints tokens beyond what is locked
+  for:
+  - what
+  - evidence-2
 sources:
 - who: "skylenet:T-01a261e8-8d20-7160-bd8c-beb54c5406ad"
   date: 2026-12-10
@@ -43,17 +149,19 @@ related: []
 
 ## What happens
 
-TODO: what this contract does, where it trusts the signature, what goes wrong.
+The bridge is paused and holds nothing. Once unpaused, anyone can deposit tokens. Unlock, callable only by the owner, credits a user against five ECDSA signatures from the stored signer list and mints tokens beyond what is locked. Forging the five listed keys defeats the signature check.
 
 ## Evidence
 
-TODO: one fact that shows the problem, with a link.
+- [signaturesValid](https://etherscan.io/address/0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8#code) recovers each signature with ECDSA and needs five addresses on the stored signer list.
+- [unlock](https://etherscan.io/address/0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8#code) is owner-only, credits the named user and mints beyond what is locked.
+- [lock](https://etherscan.io/address/0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8#code) pulls the depositor's own tokens in, so the unlockable value is users' deposits.
 
 ## Reviewer notes
 
 ### Mechanism
 
-TODO: the path through the code, for this contract.
+unlock (BridgeEth.sol 1360-1382) requires msg.sender == owner (1366) and signaturesValid (1406-1426): every signature recovered with ECDSAUpgradeable.tryRecover (1418) must be an address with signerKey true (1422), until minSignsRequired, five, are counted. It credits userClaimable[user] and, beyond totalLocked, mints tokens to the bridge (1376); claimTokens (1387-1401) pays the credit from the balance. lock (1320-1345) pulls depositors' tokens in. The bridge is paused at block 26,600,000 (paused() true) and holds $0. unPause (1256), changeSignerStatus (1236) and changeOwner (1226) are onlyAdmin (admin 0xb63c2e05, without code). The code is immutable: no proxy, no upgrade selector. Rated MEDIUM (exposure rubric, step 3): the fix is a new deployment users move to.
 
 ### Checks
 
@@ -63,6 +171,9 @@ TODO: the path through the code, for this contract.
 - owner() at block 26,600,000: 0x003d2b17a8b616d0a0fa6fd9e304dd8b083cf159
 - Sourcify/Blockscout for 0x4b301fb979a50a8350b9f7fd4f6bed8774a5c3f8: verified, name BridgeEth
 - value at block 26,600,000: 0.00 ETH + 0 priced tokens = $0
+- paused() true and value $0 at block 26,600,000; deposits made after an unpause are exposed the same way.
+- changeSignerStatus and changeOwner install other ECDSA keys; they do not end the exposure.
+- Project left empty: no check names the team.
 
 ### History
 
