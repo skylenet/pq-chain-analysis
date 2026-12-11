@@ -1,11 +1,11 @@
 ---
 id: bridgecontract-43212005-verifier-key
 format: 2
-title:
+title: BridgeContract pays ETH deposits on its verifiers' ECDSA signatures
 status: candidate
-severity:
-justification:
-category:
+severity: MEDIUM
+justification: Forging a verifier key drains the ETH deposits; the fix is the keys signing them to a new bridge.
+category: quantum-exposure
 pattern: PQ-4
 study:
 as_of: 2026-12-10
@@ -24,14 +24,72 @@ contract:
   admin: "0xea7d9225f74bf8206ac8d9ad358b7cc2c716ee89"
 value:
   usd: 0
-  whose:
+  whose: users
   basis: held
 activity:
   txs_90d:
   last:
-impact:
-action:
-evidence_level:
+impact: funds-loss
+action: Move users to a new bridge that checks post-quantum signatures.
+evidence_level: source
+checks:
+- id: recover
+  source: '0x43212005a9ed2dab40b7901662965fb282664091'
+  file: BridgeContract.sol
+  line: 829
+  has: address signer = ECDSA.recover(hash, signature);
+  says: withdrawEth recovers a signer with ECDSA
+  for:
+  - what
+  - evidence-1
+  - justification
+- id: match
+  source: '0x43212005a9ed2dab40b7901662965fb282664091'
+  file: BridgeContract.sol
+  line: 831
+  has: require(isVerifier[signer], 'Invalid signature');
+  says: the recovered address must be an address on the signer list it keeps
+  for:
+  - what
+  - evidence-1
+- id: setter
+  source: '0x43212005a9ed2dab40b7901662965fb282664091'
+  file: BridgeContract.sol
+  line: 755
+  has: function addVerifier
+  says: addVerifier changes who may sign
+  for:
+  - justification
+  - notes
+- id: eth-payout
+  source: '0x43212005a9ed2dab40b7901662965fb282664091'
+  file: BridgeContract.sol
+  line: 835
+  has: recipient.transfer(amount);
+  says: A withdrawal admitted by signature ends by paying the amount in ETH held by the bridge
+  for:
+  - what
+  - evidence-2
+- id: no-inventory
+  call: '0xca11bde05977b3631167028862be2a173976ca11'
+  fn: getEthBalance(address)(uint256)
+  args:
+  - '0x43212005a9ed2dab40b7901662965fb282664091'
+  is: 0
+  says: The bridge holds 0 ETH at the block, so any positive withdrawal reverts at the transfer
+  for:
+  - notes
+- id: swap-open
+  source: '0x43212005a9ed2dab40b7901662965fb282664091'
+  file: BridgeContract.sol
+  lines:
+  - 807
+  - 808
+  has: function swapEth(address recipient) external payable nonReentrant whenNotPaused {
+  says: swapEth is public, has no owner gate and no cap, and takes ETH from any caller into the bridge
+  for:
+  - whose
+  - what
 sources:
 - who: "skylenet:T-01a26228-ff04-7076-97d4-f9ce8db585de"
   date: 2026-12-10
@@ -43,17 +101,19 @@ related: []
 
 ## What happens
 
-TODO: what this contract does, where it trusts the signature, what goes wrong.
+The bridge holds ETH deposits and pays withdrawals on a stored verifier's ECDSA signature. It holds none now; anyone can deposit ETH to refill it. Forging a verifier key drains whatever is deposited.
 
 ## Evidence
 
-TODO: one fact that shows the problem, with a link.
+- [withdrawEth](https://etherscan.io/address/0x43212005a9ed2dab40b7901662965fb282664091#code) recovers the signature with ECDSA and requires a stored verifier.
+- A valid withdrawal [transfers](https://etherscan.io/address/0x43212005a9ed2dab40b7901662965fb282664091#code) the ETH to the recipient.
+- [swapEth](https://etherscan.io/address/0x43212005a9ed2dab40b7901662965fb282664091#code) is open to anyone refilling the pool.
 
 ## Reviewer notes
 
 ### Mechanism
 
-TODO: the path through the code, for this contract.
+swapEth (BridgeContract.sol 807) is open to anyone and pulls ETH into the bridge. withdrawEth (816-835) recovers the withdrawal signature with ECDSA (829) and requires a stored verifier (831), then transfers the ETH out (835). addVerifier (755) replaces keys. At block 26,600,000 the bridge holds no ETH, so every payout reverts at the transfer. The code is immutable: no proxy, no upgrade selector. The pool's only exit is verifier-approved withdrawals, so the fix is a new deployment the verifiers sign the funds to. Rated MEDIUM (exposure rubric, step 3): a new deployment, the verifiers acting.
 
 ### Checks
 
@@ -63,6 +123,9 @@ TODO: the path through the code, for this contract.
 - owner() at block 26,600,000: 0xea7d9225f74bf8206ac8d9ad358b7cc2c716ee89
 - Sourcify/Blockscout for 0x43212005a9ed2dab40b7901662965fb282664091: verified, name BridgeContract
 - value at block 26,600,000: 0.00 ETH + 0 priced tokens = $0
+- The bridge holds no ETH at block 26,600,000; ETH deposited later is exposed the same way.
+- addVerifier installs other ECDSA keys; it does not end the exposure.
+- Project left empty: no check names the team.
 
 ### History
 
