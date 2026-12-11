@@ -1,11 +1,11 @@
 ---
 id: fomobridge-ab437d6a-signer-key
 format: 2
-title:
+title: FomoBridge pays any token out on a signer-set ECDSA signature
 status: candidate
-severity:
-justification:
-category:
+severity: MEDIUM
+justification: Forging one signer-set key drains whatever is deposited; the fix is the signers signing it to a new bridge.
+category: quantum-exposure
 pattern: PQ-4
 study:
 as_of: 2026-12-10
@@ -24,14 +24,90 @@ contract:
   admin: "0x7edcf153429ac4eba16001911e18d5d544ef88b9"
 value:
   usd: 0
-  whose:
+  whose: users
   basis: held
 activity:
   txs_90d:
   last:
-impact:
-action:
-evidence_level:
+impact: funds-loss
+action: Move users to a new bridge that checks post-quantum signatures.
+evidence_level: source
+checks:
+- id: recover
+  source: '0xab437d6a7ae088fe256b13539b1c2f5258cf69de'
+  file: contracts/FomoBridge.sol
+  line: 46
+  has: require(isSigner(ecrecover(message, signature.v, signature.r, signature.s)), "sign error");
+  says: withdraw recovers a signer with ECDSA
+  for:
+  - what
+  - evidence-1
+  - justification
+- id: setter
+  source: '0xab437d6a7ae088fe256b13539b1c2f5258cf69de'
+  file: contracts/SignerRole.sol
+  line: 61
+  has: function addSigner
+  says: addSigner changes who may sign
+  for:
+  - justification
+  - notes
+- id: dep
+  source: '0xab437d6a7ae088fe256b13539b1c2f5258cf69de'
+  file: contracts/FomoBridge.sol
+  line: 38
+  has: IERC20(token).safeTransferFrom(msg.sender, address(this), amount);
+  says: deposit pulls the user's own tokens, of any kind, into the bridge
+  for:
+  - whose
+  - what
+- id: set-membership
+  source: '0xab437d6a7ae088fe256b13539b1c2f5258cf69de'
+  file: contracts/FomoBridge.sol
+  line: 46
+  has: require(isSigner(ecrecover(message, signature.v, signature.r, signature.s)), "sign error");
+  says: withdraw recovers the signature with ECDSA and requires an address in the signer set
+  for:
+  - what
+  - evidence-1
+- id: pay
+  source: '0xab437d6a7ae088fe256b13539b1c2f5258cf69de'
+  file: contracts/FomoBridge.sol
+  line: 47
+  has: IERC20(token).safeTransfer(msg.sender, amount);
+  says: a signed withdrawal pays the caller the token the request names
+  for:
+  - what
+  - evidence-2
+- id: owner-in-set
+  call: '0xab437d6a7ae088fe256b13539b1c2f5258cf69de'
+  fn: isSigner(address)(bool)
+  args:
+  - '0x7edcf153429ac4eba16001911e18d5d544ef88b9'
+  is: true
+  says: The owner is in the signer set at the block, so withdraw is live
+  for:
+  - what
+  - notes
+- id: constructor-add
+  source: '0xab437d6a7ae088fe256b13539b1c2f5258cf69de'
+  file: contracts/FomoBridge.sol
+  lines:
+  - 17
+  - 19
+  has: addSigner(signer);
+  says: the constructor added the deployment's signer to the set
+  for:
+  - notes
+- id: no-eth
+  call: '0xca11bde05977b3631167028862be2a173976ca11'
+  fn: getEthBalance(address)(uint256)
+  args:
+  - '0xab437d6a7ae088fe256b13539b1c2f5258cf69de'
+  is: 0
+  says: The bridge holds 0 ETH at the block
+  for:
+  - notes
 sources:
 - who: "skylenet:T-01a26228-ff04-7076-97d4-f9ce8db585de"
   date: 2026-12-11
@@ -43,17 +119,19 @@ related: []
 
 ## What happens
 
-TODO: what this contract does, where it trusts the signature, what goes wrong.
+The bridge pays any token out to a caller on one signature from its signer set; deposits pull any token in. It holds about $0 now. Forging one set member's key drains whatever is deposited.
 
 ## Evidence
 
-TODO: one fact that shows the problem, with a link.
+- [withdraw](https://etherscan.io/address/0xab437d6a7ae088fe256b13539b1c2f5258cf69de#code) recovers the signature with ECDSA and requires an address in its signer set.
+- A signed withdrawal then [transfers](https://etherscan.io/address/0xab437d6a7ae088fe256b13539b1c2f5258cf69de#code) the named token to the caller.
+- [deposit](https://etherscan.io/address/0xab437d6a7ae088fe256b13539b1c2f5258cf69de#code) pulls the user's own tokens in.
 
 ## Reviewer notes
 
 ### Mechanism
 
-TODO: the path through the code, for this contract.
+deposit (contracts/FomoBridge.sol 36-41) pulls any token the depositor names (38). withdraw (43-50) is open to any caller: it refuses a reused message (45), recovers the signature over (this, sender, token, amount, fromChain, chainId, txhash) with ecrecover and requires the recovered address to be in the signer set (46), then pays the caller (47). The constructor added the deployment's signer (18-20); addSigner (contracts/SignerRole.sol 61-63) is onlySigner — signers add further ECDSA keys. The owner (0x7edcf153) is in the set at the block. withdrawETH (56-58) lets the owner sweep the bridge's ETH. At block 26,600,000 the bridge holds no ETH — its token pool is whatever deposits left, and the value tool prices none — and has seen no calls in 90 days. The code is immutable: no proxy, no upgrade selector. The pool's only exit is signer-signed withdrawals, so the fix is a new deployment a signer signs the funds to. Rated MEDIUM (exposure rubric, step 3): a new deployment, a signer acting.
 
 ### Checks
 
@@ -63,6 +141,9 @@ TODO: the path through the code, for this contract.
 - owner() at block 26,600,000: 0x7edcf153429ac4eba16001911e18d5d544ef88b9
 - Sourcify/Blockscout for 0xab437d6a7ae088fe256b13539b1c2f5258cf69de: verified, name FomoBridge
 - value at block 26,600,000: 0.00 ETH + 0 priced tokens = $0
+- Holds about $0 at block 26,600,000 (no ETH, no priced tokens); tokens deposited later are exposed the same way.
+- addSigner installs further ECDSA keys; it does not end the exposure.
+- Project left empty: no check names the team.
 
 ### History
 
