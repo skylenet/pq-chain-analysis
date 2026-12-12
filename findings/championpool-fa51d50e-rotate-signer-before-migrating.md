@@ -230,11 +230,29 @@ sources:
   by: ai-assisted
   verdict: reported
 reviews:
-- who: "skylenet:T-01a26263-878c-70e8-8b6a-d98aa5ee2bd0, DeepSeek"
+- who: r-fa51d50e, the row's refuter
+  date: 2026-12-11
+  by: ai-assisted
+  verdict: confirmed
+  note: agree, no objection
+- who: reader-63, the reader who settled the row
+  date: 2026-12-11
+  by: ai-assisted
+  verdict: confirmed
+  rating: INFORMATIONAL
+  note: 'kept: PQ-17, INFORMATIONAL, a candidate from unverified code: this champion pool''s purchase path accepts
+    only signatures recovering to the signer in storage slot 4 (a fresh signature from a slot-4 override goes through
+    at block 26,438,999, and is refused BadSignature 0x5cd5d233 when slot 4 holds the real signer), and setSigner
+    is the only code that writes slot 4 and is owner-only (the owner 0x02b165...9626 is a live EOA with an EIP-7702
+    delegation, nonce 2,035, and its call returns 0x while a stranger''s reverts 0x118cdaa7). The address is in
+    use: 248 calls in the 90 days to the block, the latest a successful purchase at block 26,126,759 (left() fell
+    13 to 12), left is 12, not paused, and the pool owns its 12 Debits. The signer 0x5346ce...4f52 has no code.
+    The refuter agreed with no objection and re-read the slot, the setter and the live state itself.'
+- who: "reader-63"
   date: 2026-12-12
   by: ai-assisted
   verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: A purchase reverts BadSignature unless the recovered address equals signer() (storage slot 4, shown by a slot-4 override accepting a fresh key), and setSigner is owner-only and the only writer."
+  note: "tools/verify_card.py, another model, from --prepare: The purchase compares the recovered signer with storage slot 4 (a slot-4 override accepts a fresh signature), and setSigner is owner-only and the only writer; the pool is live with left 12."
   claims: "714534d38b5a2f029f352101140bfc3e99cad94c5af3b51719b39f2727b75ef8"
 related: []
 ---
@@ -270,4 +288,4 @@ buy(bytes32,uint256,uint256,bytes) takes an id, a price, a deadline and a signat
 ### History
 
 - 2026-11-19: reported by study eip-8151-impact.
-- 2026-12-11: reviewed again and rewritten from checks that were re-run.
+- 2026-12-12: reviewed again and rewritten from checks that were re-run.

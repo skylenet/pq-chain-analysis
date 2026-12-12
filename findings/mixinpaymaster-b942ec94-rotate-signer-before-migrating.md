@@ -327,11 +327,30 @@ sources:
   by: ai-assisted
   verdict: reported
 reviews:
-- who: "skylenet:T-01a26263-878c-70e8-8b6a-d98aa5ee2bd0, DeepSeek"
+- who: r-b942ec94, the row's refuter
+  date: 2026-12-11
+  by: ai-assisted
+  verdict: confirmed
+  note: agree, no objection
+- who: reader-63, the reader who settled the row
+  date: 2026-12-11
+  by: ai-assisted
+  verdict: confirmed
+  rating: INFORMATIONAL
+  note: 'kept: PQ-17, INFORMATIONAL, a candidate from unverified code: this Pimlico SingletonPaymaster (named MixinPaymaster)
+    accepts a paymaster signature only when the recovered address is set in its signers mapping (SingletonPaymasterV7.sol
+    169-173 in the verified source the refuter read), and addSigner and removeSigner are onlyAdminOrManager, succeeding
+    from the admin 0xD32d... and the manager 0x7EC8..., both live. The card rests on calls and bytecode because
+    the dossier read the code as unverified; the refuter found the source verified and confirmed the same lines,
+    so a later reader can upgrade the evidence level. The address is dormant: no EntryPoint deposit, 0 stake, no
+    ETH or tokens, 0 calls in 90 days, and the card leaves whether it was ever used as an open question; all three
+    signers and both role holders are at nonce 0. The dossier''s replay (0x29ad...) calls the copy at 0x84aa6bc8,
+    not this address, so it is not cited. The refuter agreed with no objection.'
+- who: "reader-63"
   date: 2026-12-12
   by: ai-assisted
   verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: The paymaster signature is checked against the signers map, and addSigner/removeSigner are admin- or manager-only and succeed from the two role holders the card names."
+  note: "tools/verify_card.py, another model, from --prepare: The paymaster signature is compared with the signers mapping, and addSigner/removeSigner are admin- or manager-only and succeed from the two role holders the card names."
   claims: "b454f773ae4d5223732cc99b6c1092d03b30ebf2e6385f7723504b150dccbb9e"
 related: []
 ---
@@ -369,4 +388,4 @@ ERC-4337 paymaster on EntryPoint v0.8 (entryPoint() = 0x4337084d9e255ff0702461cf
 ### History
 
 - 2026-11-19: reported by study eip-8151-impact.
-- 2026-12-11: reviewed again and rewritten from checks that were re-run.
+- 2026-12-12: reviewed again and rewritten from checks that were re-run.
