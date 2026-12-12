@@ -177,7 +177,31 @@ sources:
   date: 2026-11-19
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: r-bca556ea, the row's refuter
+  date: 2026-12-11
+  by: ai-assisted
+  verdict: confirmed
+  note: agree, no objection
+- who: reader-62, the reader who settled the row
+  date: 2026-12-11
+  by: ai-assisted
+  verdict: confirmed
+  rating: INFORMATIONAL
+  note: 'kept: Unverified code, holds nothing itself, at an address whose token is CALL (supply 1e27, two codeless
+    EOAs hold 99.9999%). Its permit is OZ-style ERC-2612: the owner must equal the recovered address, the ECDSA
+    library reverts when ecrecover returns nothing, there is no ERC-1271 or EXTCODESIZE path, and the one STATICCALL
+    to 0x01 forwards all gas. approve works from an EOA and from a contract. A holder whose account takes real code
+    loses permit and keeps approve. PQ-19, INFORMATIONAL, liveness. The refuter re-ran 13 attempts and confirmed
+    permit writing allowance[owner][spender] and approve writing allowance[msg.sender][spender]. Evidence level
+    bytecode, so the card stays a candidate. Header name and activity are the scaffold''s reads; the gateway refuses
+    logs wider than 2,000 blocks so the 90-day count could not be settled.'
+- who: "reader-62"
+  date: 2026-12-12
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Permit recovers with ecdsa and reverts ERC20Permit: invalid signature for another owner, approve sets the caller's allowance, and neither ERC-1271 selector is in the code; supply is 1e27 CALL."
+  claims: "1ec73b2d77c679d41ad8e09a83ad58f11828ca89314208831f297b801a4a3ada"
 related: []
 ---
 
@@ -214,4 +238,4 @@ Unverified 9,293-byte ERC-20 with the OpenZeppelin ERC20Permit layout and 15 fun
 ### History
 
 - 2026-11-19: reported by study eip-8151-impact.
-- 2026-12-11: reviewed again and rewritten from checks that were re-run.
+- 2026-12-12: reviewed again and rewritten from checks that were re-run.
