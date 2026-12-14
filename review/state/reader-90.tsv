@@ -76,7 +76,7 @@ signed-shortcut-lost|0x2b1a49be01de2a0b9d665d8719669ea133a5f121	4	7645	settled	r
 signed-shortcut-lost|0x2d3a1adc8c81d79251876ed686c996554fb31c1f	4	7646	settled	reader-90	re-rated	2026-12-14T04:26:38Z	DEUS's delegateBySig recovers the delegator with ECDSA and uses that address, while delegate sets the same delegation from the caller. PQ-19 migration notice, severity moved from the study's LOW to INFORMATIONAL. Correction from the refuter: the direct-path check now cites delegate (lines 2305-2308) instead of approve, so the card's 'nothing is locked' rests on the function that does the same act.
 signed-shortcut-lost|0x330549baae2d7b15108d25c8893b3986419f1b3d	4	7648	authored	reader-90			
 signed-shortcut-lost|0x3702fbd11c3caf6e1e21ed00f6fa6d6434404c65	4	7649	authored	reader-90			
-signed-shortcut-lost|0x387bdaf2512d57fa3a999cc81fe257d2424105c9	4	7650	authored	reader-90			
+signed-shortcut-lost|0x387bdaf2512d57fa3a999cc81fe257d2424105c9	4	7650	settled	reader-90	re-rated	2026-12-14T07:38:06Z	The vault's ERC20Permit recovers the signer with ECDSA and requires it to equal the owner, and approve grants the same allowance from the caller. PQ-19 migration notice, severity moved from the study's LOW to INFORMATIONAL. Correction from the refuter: deposit reverts until init runs, so the card now says the vault is dormant and that the factory governance key 0x1E38...3f94 can still call init to open it.
 signed-shortcut-lost|0x3b1a362d60e1fe48cb5c75d597f415d2e2d5b004	4	7651	authored	reader-90			
 signed-shortcut-lost|0x3beb74cf106c7fc23cb30e65d1f63f377e497ccd	4	7652	taken	reader-90			
 signed-shortcut-lost|0x3ca5ccc96648d016d41c5af40eed82202bd019cc	4	7653	authored	reader-90			
@@ -99,3 +99,5 @@ signed-shortcut-lost|0x65965d70ac784a6e8de81288247f29ff4bb48b55	4	7670	authored	
 signed-shortcut-lost|0x6805008a6195b1937b97206ae5a15e5ae9426ed4	4	7671	taken	reader-90			
 signed-shortcut-lost|0x6cfd58c2503fc46c1c4e97678a740d70c90ca808	4	7673	taken	reader-90			
 signed-shortcut-lost|0x6f906b03d5afda15118bc0029a4e9c31921e9072	4	7674	taken	reader-90			
+rotate-signer-before-migrating|0xae640ed5a9ab33efe7f15c84cfa3a03bd918c499	4	49370	authored	reader-90			
+signed-shortcut-lost|0xe11a6f0502d70ca611668f7cafd87a0bc28970b7	4	49382	settled	reader-90	re-rated	2026-12-14T07:19:45Z	A proxy over the PendleConcreteLBTCSY implementation, whose PendleERC20PermitUpg recovers the signer with ECDSA and requires it to equal the owner; approve grants the same allowance from the caller. PQ-19 migration notice, severity moved from the study's LOW to INFORMATIONAL. The refuter agreed: a valid signature over the proxy's own domain executes, another owner is refused, no ERC-1271 exists, and approve sets the same allowance from a caller with real code.
