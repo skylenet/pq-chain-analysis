@@ -583,3 +583,6 @@ at	key	who	step	outcome	detail
 2026-12-14T05:44:20Z	signed-shortcut-lost|0x142018f446797590c5a5ad45a5420921d3d3a8d5	reader-90	file	removed	
 2026-12-14T05:44:20Z	signed-shortcut-lost|0x2008a397ffb9e5c46074dbbce4f16cb28f7c2f14	reader-90	file	removed	findings/indextoken-2008a397-signed-shortcut-lost.md
 2026-12-14T05:44:20Z	signed-shortcut-lost|0x536b97cdfeaded592dd187587a4f353059a3e79e	reader-90	file	re-rated	findings/issuetoken-536b97cd-signed-shortcut-lost.md
+2026-12-14T06:04:37Z	signed-shortcut-lost|0x1136173e7fc044ea3499b0f67a7f82d759816dda	r-1136173e	refuter	agree	
+2026-12-14T06:04:55Z	signed-shortcut-lost|0x1136173e7fc044ea3499b0f67a7f82d759816dda	reader-90	reader	re-rated	The code is unverified, so the card rests on selectors and calls at the block: permit (0xd505accf) accepts a valid EIP-2612 signature and reverts 0x033af488 for another owner, approve (0x095ea7b3) sets allowance[caller][spender] with no signature, and no ERC-1271 selector exists in either form. PQ-19 migration notice, severity moved from the study's LOW to INFORMATIONAL. The refuter agreed and showed the permit dies when the recovered account has code.
+2026-12-14T06:05:17Z	signed-shortcut-lost|0x1136173e7fc044ea3499b0f67a7f82d759816dda	reader-90	file	re-rated	findings/contract-1136173e-signed-shortcut-lost.md
