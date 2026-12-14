@@ -80,7 +80,7 @@ signed-shortcut-lost|0x387bdaf2512d57fa3a999cc81fe257d2424105c9	4	7650	authored	
 signed-shortcut-lost|0x3b1a362d60e1fe48cb5c75d597f415d2e2d5b004	4	7651	authored	reader-90			
 signed-shortcut-lost|0x3beb74cf106c7fc23cb30e65d1f63f377e497ccd	4	7652	taken	reader-90			
 signed-shortcut-lost|0x3ca5ccc96648d016d41c5af40eed82202bd019cc	4	7653	authored	reader-90			
-signed-shortcut-lost|0x3eb91d799b27877562d7a6cca4a7e2e430981776	4	7654	authored	reader-90			
+signed-shortcut-lost|0x3eb91d799b27877562d7a6cca4a7e2e430981776	4	7654	settled	reader-90	re-rated	2026-12-14T06:24:29Z	IYOH's relayed call runs as the user because IYOH overrides _msgSender (IYOH.sol 229-231), and executeMetaTransaction requires the signature to recover to the named user (NativeMetaTransaction.sol 48, 100); approve acts for the caller. PQ-19 migration notice, severity moved from the study's LOW to INFORMATIONAL. The refuter agreed: a relayed setApprovalForAll for a throwaway signer succeeds, another key's signature is refused, and no ERC-1271 selector exists.
 signed-shortcut-lost|0x402ee4bd11f53b8cca031029652c3d7d8d8e2376	4	7655	authored	reader-90			
 signed-shortcut-lost|0x4030de8f22f17822e325287ce3c8d97c36982b67	4	7656	authored	reader-90			
 signed-shortcut-lost|0x478059f577cb739f0af0f37a365dd069ba5bd8be	4	7657	taken	reader-90			
