@@ -70,13 +70,6 @@ checks:
   - action
   - evidence-2
   - justification
-- id: unset
-  call: '0x1a14c41537f3a507c28973b35683e543275f8b09'
-  fn: serverAddress()(address)
-  is: '0x0000000000000000000000000000000000000000'
-  says: the server key is unset at the block
-  for:
-  - what
 - id: counter
   call: '0x1a14c41537f3a507c28973b35683e543275f8b09'
   fn: getCurrentSaleID()(uint256)
@@ -122,21 +115,21 @@ reviews:
   rating: INFORMATIONAL
   note: 're-rated: Sales721: purchase accepts a sale only when ECDSA recovers the stored serverAddress, with no
     ERC-1271 path; the owner (no code, nonce 648, an EIP-7702 delegation) replaces it with setServerAddress. At
-    block 26,438,999 the server key is unset and no sale has ever been created, so the signed path is dormant; the
-    owner can set a key and open sales. A key moving to real code would stop purchases: a migration notice, INFORMATIONAL,
+    block 26,438,999 no sale has ever been created, so the signed path is dormant; the owner can replace the key
+    and sellers can open sales. A key moving to real code would stop purchases: a migration notice, INFORMATIONAL,
     PQ-17 (was LOW). Holds no ETH; whose stays empty. No copies in the study''s tables. Refuter agreed; no corrections.'
-- who: "reader-125"
+- who: "skylenet:T-01a279ee-a373-77c4-ba6b-41a00411e77f, Anthropic Claude"
   date: 2026-12-15
   by: ai-assisted
   verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: purchase requires ecrecover == serverAddress (Sales721.sol:414); onlyOwner setServerAddress (403-405); owner live with 7702 delegation, key unset and counter 0 read at block"
-  claims: "53563a6d2435305a9bb70d557eee547443d42a80ff7b5a0a8301724ee9425eec"
+  note: "tools/verify_card.py, another model, from --prepare: purchase requires ecrecover == serverAddress (Sales721.sol:414) with no ERC-1271 path; onlyOwner setServerAddress (403-405) replaces it; owner is a live 7702 account; getCurrentSaleID is 0"
+  claims: "a9bcf9e90d354d920452be1fad1fece101fc9fba7c27fb847604aed8b33ea99a"
 related: []
 ---
 
 ## What happens
 
-Sales721 sells NFTs in flash sales; each purchase needs a signature it recovers with ECDSA and compares with a stored server key. Here the key is unset and no sale exists yet; the owner can set the key. If the key's account takes real code, purchases stop; an EIP-7702 delegation keeps working.
+Sales721 sells NFTs in flash sales; each purchase needs a signature it recovers with ECDSA and compares with a stored server key. No sale exists yet; the owner can replace the key. If the key's account takes real code, purchases stop; an EIP-7702 delegation keeps working.
 
 ## Evidence
 
@@ -147,13 +140,13 @@ Sales721 sells NFTs in flash sales; each purchase needs a signature it recovers 
 
 ### Mechanism
 
-purchase (Sales721.sol, lines 413-478) first requires ecrecover(hash, v, r, s) == serverAddress (line 414), then loads the flash sale, which must exist (line 513), takes payment and moves the seller's NFTs to the buyer. serverAddress is a stored address that setServerAddress (lines 401-405, onlyOwner, Ownable line 43 compares msg.sender) replaces. At block 26,438,999 serverAddress() returns the zero address and getCurrentSaleID() returns 0, so no flash sale or auction has ever been created and the signed path is dormant. owner() is 0x81fc6f6e44a2313743bcaa060681d24597adbdfb, an account with an EIP-7702 delegation and nonce 648, so it is live and can set or replace the key by a direct call. Under EIP-8151 a server key whose account takes real code recovers nothing, purchases revert, and the owner must install a new key.
+purchase (Sales721.sol, lines 413-478) first requires ecrecover(hash, v, r, s) == serverAddress (line 414), then loads the flash sale, which must exist (line 513), takes payment and moves the seller's NFTs to the buyer. serverAddress is a stored address that setServerAddress (lines 401-405, onlyOwner, Ownable line 43 compares msg.sender) replaces. At block 26,438,999 getCurrentSaleID() returns 0, so no flash sale or auction has ever been created and the signed path is dormant. owner() is 0x81fc6f6e44a2313743bcaa060681d24597adbdfb, an account with an EIP-7702 delegation and nonce 648, so it is live and can replace the key by a direct call. Under EIP-8151 a server key whose account takes real code recovers nothing, purchases revert, and the owner must install a new key.
 
 ### Checks
 
 - Header facts: this address alone, at block 26,438,999.
 - Ruled out: an ERC-1271 or code-size path for a server key with code: purchase has none (line 414).
-- Ruled out: the path is closed for good: no, the key is unset and no sale exists, but the live owner can set a key (setServerAddress) and whitelisted sellers can create sales.
+- Ruled out: the path is closed for good: no, no sale exists yet, but whitelisted sellers can create sales and the live owner can replace the key (setServerAddress).
 - Ruled out: a fixed gas amount: the recovery is a plain Solidity ecrecover, which forwards the gas it needs.
 - Ruled out: auctions: bid, settleAuction and cancelAuction use no signature, so they are unaffected.
 
