@@ -2,7 +2,7 @@
 id: antidrain-0000004a-7702-own-key-only
 format: 2
 title: Drained accounts' funds lock if they take Antidrain logic as real code
-status: candidate
+status: confirmed
 severity: INFORMATIONAL
 justification: Breaks only if an account takes this logic as real code; an EIP-7702 delegation keeps working.
 category: migration-notice
@@ -221,6 +221,12 @@ reviews:
   by: ai-assisted
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: isValidSignature accepts only address(this) (Antidrain.sol:232), the relay needs a 7702 delegation (546-554, 351), and execute* need msg.sender==_SELF (378, 406)"
+  claims: "60cc4816503dc82074d7febe7a871066153f9dd26a0eb311ee94419772927b5a"
+- who: "skylenet:T-01a27183-48c9-71ae-930e-d03f26315325, Z.ai GLM"
+  date: 2026-12-18
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Source matches every claim: ERC-1271 own-key-only (232), 23-byte delegation gate before recovery (546-554), execute* gated to _SELF, no owner fund path; node: live, unpaused, zero ETH; no duplicate."
   claims: "60cc4816503dc82074d7febe7a871066153f9dd26a0eb311ee94419772927b5a"
 related: []
 ---

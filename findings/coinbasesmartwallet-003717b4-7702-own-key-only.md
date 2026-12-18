@@ -2,7 +2,7 @@
 id: coinbasesmartwallet-003717b4-7702-own-key-only
 format: 2
 title: Account's EIP-7702 delegate stops working if the account takes real code
-status: candidate
+status: confirmed
 severity: INFORMATIONAL
 justification: Breaks only if this account takes real code; its holder can keep the delegation. A guardian can still
   act.
@@ -147,6 +147,12 @@ reviews:
   by: ai-assisted
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: All checks ok: 7702 delegation to a delegate with a signed batch path recovering to address(this), no ERC-1271 (0x1626ba7e absent); guardian acts unsigned, a different party; no duplicate."
+  claims: "48379aae5bdc4bba3842d7bd696494603fdde9e6bfcf947e68fb097a9718c180"
+- who: "skylenet:T-01a27183-48c9-71ae-930e-d03f26315325, Z.ai GLM"
+  date: 2026-12-18
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Node checks re-ran ok: the account is a 7702 delegation to a delegate whose signed batch recovers to address(this) with no ERC-1271, and the registry guardian acts unsigned as the card says."
   claims: "48379aae5bdc4bba3842d7bd696494603fdde9e6bfcf947e68fb097a9718c180"
 related: []
 ---

@@ -2,7 +2,7 @@
 id: contract-02b08cfb-7702-own-key-only
 format: 2
 title: Account's signed-order logic refuses its own key once it takes real code
-status: candidate
+status: confirmed
 severity: INFORMATIONAL
 justification: Works as an EIP-7702 delegation; breaks only if the account itself moves to real code.
 category: migration-notice
@@ -100,6 +100,12 @@ reviews:
   by: ai-assisted
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: the delegate compares the recovered signer with the account itself and relays only its own orders (self-sig, own-code, relay-only, eip1271-self); account delegates to it (delegated); ETH held (eth)"
+  claims: "c71ce729c59f9c94c5529c6039b0eb08679e4d199f295c9ec6463cb2cf44d420"
+- who: "skylenet:T-01a27183-48c9-71ae-930e-d03f26315325, Z.ai GLM"
+  date: 2026-12-18
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: The delegate compares the recovery with ADDRESS, relays only from the delegation target and its ERC-1271 uses the same helper; the ETH balance is read; the gas-margin doubt stays a question."
   claims: "c71ce729c59f9c94c5529c6039b0eb08679e4d199f295c9ec6463cb2cf44d420"
 related: []
 ---
