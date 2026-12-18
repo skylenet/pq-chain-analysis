@@ -2,7 +2,7 @@
 id: astrasponsoredtransferaccount-262dd9ff-7702-own-key-only
 format: 2
 title: Tokens lock if an account takes this transfer logic as real code
-status: confirmed
+status: candidate
 severity: INFORMATIONAL
 justification: Breaks only if an account takes this logic as real code; an EIP-7702 delegation keeps working.
 category: migration-notice
@@ -175,6 +175,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Verified source and node checks agree: the only transfer path recovers to address(this), there is no execute, batch, ERC-7821 or ERC-1271 function, and a foreign-key signature reverts 0x8baa579f."
   claims: "7105631749618afd95c295f93a7f5420e238ebd07b7436533d2f4cab12bd0e99"
+- who: "skylenet:T-01a27183-48c9-71ae-930e-d03f26315325, Z.ai GLM"
+  date: 2026-12-18
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Verified source and node checks agree: the only transfer path recovers to address(this), there is no execute, batch, ERC-7821 or ERC-1271 function, and a foreign-key signature reverts 0x8baa579f."
+  claims: "d124d7ac89b0fbd8321b0e45dd6c2d4894be9a08403b4ef177f96de0a2fc4830"
 related: []
 ---
 

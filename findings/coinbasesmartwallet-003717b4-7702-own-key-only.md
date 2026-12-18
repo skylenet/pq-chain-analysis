@@ -13,7 +13,6 @@ as_of: 2026-11-18
 block: 26438999
 contract:
   address: '0x003717b41801f3444ef79bc9c704e28200c5f9d0'
-  name: CoinbaseSmartWallet
   code: verified
   code_url: https://etherscan.io/address/0x000100abaad02f1cfc8bbe32bd5a564817339e72#code
   copies: 21

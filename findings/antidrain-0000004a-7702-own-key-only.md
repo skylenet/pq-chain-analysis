@@ -2,7 +2,7 @@
 id: antidrain-0000004a-7702-own-key-only
 format: 2
 title: Drained accounts' funds lock if they take Antidrain logic as real code
-status: confirmed
+status: candidate
 severity: INFORMATIONAL
 justification: Breaks only if an account takes this logic as real code; an EIP-7702 delegation keeps working.
 category: migration-notice
