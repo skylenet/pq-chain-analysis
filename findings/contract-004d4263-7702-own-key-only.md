@@ -116,12 +116,6 @@ reviews:
   by: ai-assisted
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Executed checks with the delegation placed on two accounts: the own-key batch passes and the other-key batch reverts 'Invalid signature'; the logic has no ERC-1271 function."
-  claims: "6388020b1a32baed507a0b3723fddf88ce3dff7c74246924f735922c846e4a45"
-- who: "skylenet:T-01a27183-48c9-71ae-930e-d03f26315325, Z.ai GLM"
-  date: 2026-12-18
-  by: ai-assisted
-  verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: Executed checks with the delegation placed on two accounts: the own-key batch passes and the other-key batch reverts 'Invalid signature'; the logic has no ERC-1271 function."
   claims: "0ee7bc300e06608438657ac9b3a415f99fa584174d2428cdefc62d2e312c3cb5"
 related: []
 ---

@@ -148,12 +148,6 @@ reviews:
   by: ai-assisted
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Executed: a batch and both ERC-1271 checks refuse a foreign signature; the dispatcher reverts on unknown selectors; 0 ETH read; with real code the delegate is gone and nothing runs."
-  claims: "2200c1692cd0c4d767c5ea4dbc48b44969cd59c05b9b89a6153f90c774626546"
-- who: "skylenet:T-01a27183-48c9-71ae-930e-d03f26315325, Z.ai GLM"
-  date: 2026-12-18
-  by: ai-assisted
-  verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: Executed: a batch and both ERC-1271 checks refuse a foreign signature; the dispatcher reverts on unknown selectors; 0 ETH read; with real code the delegate is gone and nothing runs."
   claims: "60030738201ea5ad4f12b1ccffcdb7a73988811d00851a9d834f35a76893ca70"
 related: []
 ---

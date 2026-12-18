@@ -111,12 +111,6 @@ reviews:
   by: ai-assisted
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Bytecode checks: execute compares the recovery with ADDRESS and even a self-call with a bad signature reverts; only three selectors exist; the ETH balance is read."
-  claims: "ee7e06a8373a93f0bd39056c52c7a86e5404f42f7326c09621a64dd57614bdd5"
-- who: "skylenet:T-01a27183-48c9-71ae-930e-d03f26315325, Z.ai GLM"
-  date: 2026-12-18
-  by: ai-assisted
-  verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: Bytecode checks: execute compares the recovery with ADDRESS and even a self-call with a bad signature reverts; only three selectors exist; the ETH balance is read."
   claims: "488d30a03a93f88a524a6e9d98d7e4372d4f07d08fd5bd53734dccfe3f6970ae"
 related: []
 ---

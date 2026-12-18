@@ -157,12 +157,6 @@ reviews:
   by: ai-assisted
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Delegate compares the recovery with ADDRESS and reverts InvalidSignature; no ERC-1271 or execute; paused and blocked read false so the path is live; nonce 76 shows a user key."
-  claims: "0b5d59fa5968c9b36a85c1d8d15cc28c83e2b75f2edf564f8161ea5c29dffebb"
-- who: "skylenet:T-01a27183-48c9-71ae-930e-d03f26315325, Z.ai GLM"
-  date: 2026-12-18
-  by: ai-assisted
-  verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: Delegate compares the recovery with ADDRESS and reverts InvalidSignature; no ERC-1271 or execute; paused and blocked read false so the path is live; nonce 76 shows a user key."
   claims: "649971d3cd3710c67b7b7643a1f5db90acba1cffe7a1ecaa594968c2cb7630d6"
 related: []
 ---
