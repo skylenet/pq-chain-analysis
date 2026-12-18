@@ -142,3 +142,7 @@ at	key	who	step	outcome	detail
 2026-12-18T04:22:20Z	signed-shortcut-lost|0x45d1393af0db656bdc4bfdfc33ecc83e95c1bf3d	r-45d1393a	refuter	agree	
 2026-12-18T04:33:38Z	signed-shortcut-lost|0x45d1393af0db656bdc4bfdfc33ecc83e95c1bf3d	r-45d1393a-2	refuter	agree	
 2026-12-18T04:34:23Z	signed-shortcut-lost|0x45d1393af0db656bdc4bfdfc33ecc83e95c1bf3d	reader-152	file	removed	findings/lacuna-45d1393a-signed-shortcut-lost.md
+2026-12-18T04:46:49Z	signed-shortcut-lost|0x4647e1a7a6e5bfd231d9de7be81a5c55699f2135	reader-152	reopen		wording correction; deleted findings/ticket-4647e1a7-signed-shortcut-lost.md
+2026-12-18T04:47:01Z	signed-shortcut-lost|0x4647e1a7a6e5bfd231d9de7be81a5c55699f2135	reader-152	author	finding	confirmed INFORMATIONAL PQ-19 as ticket-4647e1a7-signed-shortcut-lost
+2026-12-18T04:47:02Z	signed-shortcut-lost|0x4647e1a7a6e5bfd231d9de7be81a5c55699f2135	reader-152	reader	re-rated	a check cannot settle it.
+2026-12-18T04:48:40Z	signed-shortcut-lost|0x4647e1a7a6e5bfd231d9de7be81a5c55699f2135	reader-152	file	re-rated	findings/ticket-4647e1a7-signed-shortcut-lost.md
