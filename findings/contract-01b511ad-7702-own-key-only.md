@@ -143,6 +143,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Recovery compares with ADDRESS, the sponsor gate and self-call gates are in the bytecode, no ERC-1271; a live user account (nonce 11) holding 0.00023 ETH."
   claims: "1179a3d38607661c28d25ab221a2d293032120d46156676cb03cb120b33cd743"
+- who: "skylenet:T-01a27183-48c9-71ae-930e-d03f26315325, Z.ai GLM"
+  date: 2026-12-18
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Recovery compares with ADDRESS, the sponsor gate and self-call gates are in the bytecode, no ERC-1271; a live user account (nonce 11) holding 0.00023 ETH."
+  claims: "b593aef4c07301e9ae8851883d29864e24b86218715a17baffbea02c7ffd16d6"
 related: []
 ---
 

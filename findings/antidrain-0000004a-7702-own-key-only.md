@@ -228,6 +228,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Source matches every claim: ERC-1271 own-key-only (232), 23-byte delegation gate before recovery (546-554), execute* gated to _SELF, no owner fund path; node: live, unpaused, zero ETH; no duplicate."
   claims: "60cc4816503dc82074d7febe7a871066153f9dd26a0eb311ee94419772927b5a"
+- who: "skylenet:T-01a27183-48c9-71ae-930e-d03f26315325, Z.ai GLM"
+  date: 2026-12-18
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Source matches every claim: ERC-1271 own-key-only (232), 23-byte delegation gate before recovery (546-554), execute* gated to _SELF, no owner fund path; node: live, unpaused, zero ETH; no duplicate."
+  claims: "e5079b4de2001acfd5ae09b9e4b8e7c5d18e3bc46c5da9ccfa93b3b4bcfd0245"
 related: []
 ---
 

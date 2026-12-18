@@ -225,6 +225,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Operator gate and recovered-equals-ADDRESS bytecode checks plus the cited call's logs and before/after balances back every claim; the operator is live; no ETH or USDT at either block."
   claims: "c176a73e9d3e2fcf875593f3db59ec239ff96221cb2cc907703d35d1a2b827da"
+- who: "skylenet:T-01a27183-48c9-71ae-930e-d03f26315325, Z.ai GLM"
+  date: 2026-12-18
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Operator gate and recovered-equals-ADDRESS bytecode checks plus the cited call's logs and before/after balances back every claim; the operator is live; no ETH or USDT at either block."
+  claims: "ce67802f7b4623848060e3c383550a818b24ae8981fc2f10473b209b3c974d7f"
 related: []
 ---
 

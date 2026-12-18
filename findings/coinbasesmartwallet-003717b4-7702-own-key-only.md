@@ -154,6 +154,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Node checks re-ran ok: the account is a 7702 delegation to a delegate whose signed batch recovers to address(this) with no ERC-1271, and the registry guardian acts unsigned as the card says."
   claims: "48379aae5bdc4bba3842d7bd696494603fdde9e6bfcf947e68fb097a9718c180"
+- who: "skylenet:T-01a27183-48c9-71ae-930e-d03f26315325, Z.ai GLM"
+  date: 2026-12-18
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Node checks re-ran ok: the account is a 7702 delegation to a delegate whose signed batch recovers to address(this) with no ERC-1271, and the registry guardian acts unsigned as the card says."
+  claims: "ed382f88b909d79ed28392589f353a19fdc25dd2b7ece97647c98a6f0d14fddf"
 related: []
 ---
 
