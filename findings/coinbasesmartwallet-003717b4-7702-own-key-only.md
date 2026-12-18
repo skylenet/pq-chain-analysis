@@ -2,7 +2,7 @@
 id: coinbasesmartwallet-003717b4-7702-own-key-only
 format: 2
 title: Account's EIP-7702 delegate stops working if the account takes real code
-status: confirmed
+status: candidate
 severity: INFORMATIONAL
 justification: Breaks only if this account takes real code; its holder can keep the delegation. A guardian can still
   act.
@@ -13,6 +13,7 @@ as_of: 2026-11-18
 block: 26438999
 contract:
   address: '0x003717b41801f3444ef79bc9c704e28200c5f9d0'
+  name: CoinbaseSmartWallet
   code: verified
   code_url: https://etherscan.io/address/0x000100abaad02f1cfc8bbe32bd5a564817339e72#code
   copies: 21
@@ -147,18 +148,6 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: All checks ok: 7702 delegation to a delegate with a signed batch path recovering to address(this), no ERC-1271 (0x1626ba7e absent); guardian acts unsigned, a different party; no duplicate."
   claims: "48379aae5bdc4bba3842d7bd696494603fdde9e6bfcf947e68fb097a9718c180"
-- who: "skylenet:T-01a27183-48c9-71ae-930e-d03f26315325, Z.ai GLM"
-  date: 2026-12-18
-  by: ai-assisted
-  verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: Node checks re-ran ok: the account is a 7702 delegation to a delegate whose signed batch recovers to address(this) with no ERC-1271, and the registry guardian acts unsigned as the card says."
-  claims: "ed382f88b909d79ed28392589f353a19fdc25dd2b7ece97647c98a6f0d14fddf"
-- who: "skylenet:T-01a27183-48c9-71ae-930e-d03f26315325, Z.ai GLM"
-  date: 2026-12-18
-  by: ai-assisted
-  verdict: confirmed
-  note: "tools/verify_card.py, another model, from --prepare: Node checks re-ran ok: the account is a 7702 delegation to a delegate whose signed batch recovers to address(this) with no ERC-1271, and the registry guardian acts unsigned as the card says."
-  claims: "ffb345072574b5c88ce2fa897c7a3c51803792edca7c4f054ea575e37adb9a44"
 related: []
 ---
 
