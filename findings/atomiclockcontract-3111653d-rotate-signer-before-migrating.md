@@ -237,6 +237,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: HIGH under R3/R4: users' tokens lock; 3 of 6 executors can install a new set before migrating; checks re-ran at the block."
   claims: "6e2fe58099b2510fb1cd153c47dca3837ece5784551fb7ca275994f0bb31c6f0"
+- who: "skylenet:T-01a2ae8f-308b-7764-ae7c-b03047272fe1, DeepSeek"
+  date: 2026-12-25
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: HIGH under R3/R4: users' tokens lock if signers migrate; 3 of 6 executors can install a new set and the live admin can upgrade; checks re-ran at the block."
+  claims: "381417e5a20302fce93ff79b756f49c624e17f5c6fcb9cd69aa813eeca0e9933"
 related: []
 ---
 

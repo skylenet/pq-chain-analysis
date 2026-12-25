@@ -275,6 +275,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: HIGH under R3/R4: users' USDC and USDT lock; 3 of 4 executors can install a new set before migrating; checks re-ran at the block."
   claims: "4c1b04af77a69ee8403406ad692f50b5f0dc0ed720ae6adc7c55355448d93f28"
+- who: "skylenet:T-01a2ae8f-308b-7764-ae7c-b03047272fe1, DeepSeek"
+  date: 2026-12-25
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: HIGH under R3/R4: users' USDC and USDT lock if signers migrate; 3 of 4 executors can install a new set and the live admin can upgrade; checks re-ran at the block."
+  claims: "bc3b0b92f716f588e884ca7dd1d0526a7f8c1c5328ef69b638a525efc3ed271a"
 related: []
 ---
 
