@@ -265,6 +265,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: HIGH under R3/R4: users lose; only the oracles, who govern the set by vote, can vote a key out in time. The checks were re-read at the card's block."
   claims: "e044a8e23c8110349f4e0d649332b94b9f427e55e5cd79650e5826a65d2cae81"
+- who: "skylenet:T-01a2ae8f-308b-7764-ae7c-b03047272fe1, DeepSeek"
+  date: 2026-12-25
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: HIGH under R3/R4: users' tokens lock if two of three oracles migrate; the oracles can vote in a new set first; checks re-ran at the block."
+  claims: "e044a8e23c8110349f4e0d649332b94b9f427e55e5cd79650e5826a65d2cae81"
 related: []
 ---
 
