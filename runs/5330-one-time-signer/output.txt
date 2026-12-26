@@ -1,0 +1,114 @@
+# forge test --fork-url <mainnet archive> --fork-block-number 26600000 -vvv
+
+Ran 1 test for test/Single.t.sol:BridgeEthTest
+[PASS] test_bridgeeth_bfb9edb6() (gas: 8144743)
+Logs:
+  held: 5546340112656591356659
+  refused: an ordinary ECDSA key's signature
+  refused: the batch with the receiver changed
+  paid to the receiver: 5546340112656591356659
+  refused: a made-up signature sent straight to the bridge, after the batch
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 24.54s (15.35s CPU time)
+
+Ran 1 test suite in 24.55s (24.54s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
+
+Ran 1 test for test/Single.t.sol:EthBridgeTest
+[PASS] test_ethbridge_f50783cf() (gas: 8139057)
+Logs:
+  held: 501429792816013548899415455
+  refused: an ordinary ECDSA key's signature
+  refused: the batch with the receiver changed
+  paid to the receiver: 501429792816013548899415455
+  refused: a made-up signature sent straight to the bridge, after the batch
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 37.27s (37.27s CPU time)
+
+Ran 1 test for test/Single.t.sol:CosmosTest
+[PASS] test_cosmosbridge_e4e22a52() (gas: 5609214)
+Logs:
+  held: 839406359
+  refused: an ordinary ECDSA key's signature
+  refused: the batch with the receiver changed
+  paid to the receiver: 839406359
+  refused: a made-up signature sent straight to the bridge, after the batch
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 38.95s (38.95s CPU time)
+
+Ran 1 test for test/Single.t.sol:DuckTest
+[PASS] test_duckbridge_aad2458f() (gas: 8198257)
+Logs:
+  held (token at index 4): 165524502658898785588
+  daily cap at the block: 400000000000000000000000
+  refused: an ordinary ECDSA key's signature
+  refused: the batch with the receiver changed
+  paid to the receiver: 165524502658898785588
+  refused: a made-up signature sent straight to the bridge, after the batch
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 47.01s (47.01s CPU time)
+
+Ran 3 test suites in 47.01s (123.23s CPU time): 3 tests passed, 0 failed, 0 skipped (3 total tests)
+
+Ran 1 test for test/Multi.t.sol:EthWaxTest
+[PASS] test_ethwaxbridge_f60ab4a1() (gas: 8505055)
+Logs:
+  held: 3539272000000000000000000
+  oracles registered at the block, of the 7 the owner ever registered: 6
+  refused: an ordinary ECDSA key's signature
+  refused: the batch with the receiver changed
+  paid to the receiver: 3539272000000000000000000
+  left, below the claim's 1e10 unit: 0
+  refused: a made-up signature sent straight to the bridge, after the batch
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 71.33s (71.33s CPU time)
+
+Ran 1 test for test/Multi.t.sol:BridgeAssistTest
+[PASS] test_bridgeassist_1b2322a5() (gas: 8524343)
+Logs:
+  held: 50100000000000000
+  the Safe also held the admin role: 1
+  refused: an ordinary ECDSA key's signature
+  refused: the batch with the receiver changed
+  paid to the receiver: 50100000000000000
+  left, below one unit of the exchange rate: 0
+  refused: a made-up signature sent straight to the bridge, after the batch
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 87.53s (87.53s CPU time)
+
+Ran 1 test for test/Multi.t.sol:DBridgeTest
+[PASS] test_dbridge_a7c14010() (gas: 8606238)
+Logs:
+  held: 567038455360681037752449153
+  VOW mintable here: 0
+  platform fee, wei: 300000000000000
+  refused: an ordinary ECDSA key's signature, from a revoked relayer
+  refused: the batch with the receiver changed
+  paid to the receiver: 567038455360681037752449153
+  refused: a made-up signature sent straight to the bridge, after the batch
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 88.12s (88.12s CPU time)
+
+Ran 1 test for test/Multi.t.sol:BridgeVaultTest
+[PASS] test_bridgevault_6c70c6a2() (gas: 9189591)
+Logs:
+  timelock delay waited, seconds: 172800
+  old signers removed: 4
+  refused: an ordinary ECDSA key's signature
+  refused: the batch with the receiver changed
+  token: 0xC02aaA39b223FE8D0A0e5C4F27eAD9083C756Cc2
+    paid to the receiver: 3413917451997328849
+    left: booked fees: 81413307648155404
+  token: 0x6B175474E89094C44Da98b954EedeAC495271d0F
+    paid to the receiver: 2303627286429430780075
+    left: booked fees: 82861599303957091894
+  token: 0xA0b86991c6218b36c1d19D4a2e9Eb0cE3606eB48
+    paid to the receiver: 88935379026
+    left: booked fees: 520682477
+  token: 0x2260FAC5E5542a773Aa44fBCfeDf7C193bc2C599
+    paid to the receiver: 8085465
+    left: booked fees: 55538
+  refused: a made-up signature sent straight to the vault, after the batch
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 100.11s (100.11s CPU time)
+
+Ran 4 test suites in 100.11s (347.09s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
