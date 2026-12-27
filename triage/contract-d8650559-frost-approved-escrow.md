@@ -189,7 +189,7 @@ related: [contract-4e677e6d-frost-approved-withdrawal, contract-5c744626-risc0-g
 
 ## What happens
 
-This escrow holds pool shares while users wait for their Bitcoin, and burns them once the payment is mined. Each payment needs a 2-of-2 signing group's approval. A forged approval alone does not change a payee: the custody policy refuses it. A theft also needs a forged Bitcoin proof, which the proof oracle's card covers.
+This escrow holds pool shares while users wait for their Bitcoin, and burns them once the payment is mined. Each payment needs a 2-of-2 signing group's approval. A forged approval alone does not change a payee: the custody policy refuses it. A theft also needs a forged Bitcoin proof.
 
 ## Evidence
 
@@ -200,7 +200,11 @@ This escrow holds pool shares while users wait for their Bitcoin, and burns them
 
 ### Mechanism
 
-Part of the Bitcoin custody system whose approval contract, 0x4e677e6d, is a card of its own (contract-4e677e6d-frost-approved-withdrawal). A 2-of-2 FROST group signs one secp256k1 Schnorr signature over an operation; the coordinator 0x1e7aaacb checks it and 0x4e677e6d records the operation as approved, for one named contract to use once. 0xeac38da5 records the signed Bitcoin transaction of a batch and uses up the approval; 0x9d15e4d3 later takes its inclusion proof, burns the shares and pays the fee part on. The proof of payment trusts the RISC Zero oracle 0x5c744626 through the deposit book 0xd9c6ad47 (contract-5c744626-risc0-groth16-oracle, MEDIUM), which carries what a forged proof could take. Four setters use an approval too. The deposit book's and the callback registry's are set once and refuse again ("registry binding", "callback registry fixed"). No recovery contract is named, and the recovery setter (0xe8e3df3c) needs the batch contract 0x5cf59aef's counter at 1; the counter is 2, and every write to it in the decompiled bytecode adds one. With a forged approval and a stand-in the factory 0x3e850192 marks as its own, the setter is refused at that counter, before the approval is asked. A recovery contract is what would reach the deposits' wallet registration and this escrow's 0xdb615f4f. The pool setter (0x682ef07a) registers each pool once; it registered 0xad083319. Requests come only from a pool the callback registry 0x75e3043b admits; that registry has no storage and asks the pool contract 0x70f1ef7d about the caller. The Bitcoin sits under the group key of key-generation session 0x6302d309, which the batch contract names; not this contract's path.
+Part of the Bitcoin custody system whose approval contract 0x4e677e6d has its own card (contract-4e677e6d-frost-approved-withdrawal): a 2-of-2 FROST group signs one secp256k1 Schnorr signature per operation. 0xeac38da5 records a batch's signed Bitcoin transaction and uses up the approval; 0x9d15e4d3 later takes its inclusion proof and burns the shares. The proof trusts the RISC Zero oracle 0x5c744626 (contract-5c744626-risc0-groth16-oracle, MEDIUM), which carries what a forged proof could take.
+
+Four setters use an approval. The deposit book's and the callback registry's are set and refuse again ("registry binding", "callback registry fixed"). No recovery contract is named, and the recovery setter (0xe8e3df3c) needs the batch contract 0x5cf59aef's counter at 1; it is 2, and every write to it in the decompiled bytecode adds one. A forged approval for a stand-in the factory 0x3e850192 marks as its own is refused at that counter. The pool setter (0x682ef07a) registers each pool once; it registered 0xad083319. Requests come only from a pool the callback registry 0x75e3043b admits; it holds no storage and asks the pool contract 0x70f1ef7d about the caller.
+
+The Bitcoin sits under the group key of key-generation session 0x6302d309, which the batch contract names; not this contract's path.
 
 ### Checks
 
@@ -210,18 +214,18 @@ Part of the Bitcoin custody system whose approval contract, 0x4e677e6d, is a car
 - owner() and admin() at block 26,720,000: no answer
 - Sourcify and Etherscan for 0xd86505597015b858bbc760ba10ba1cfdcd0721d7: not verified
 - value at block 26,720,000: 0.00 ETH + 0 priced tokens = $0
-- Read from the decompiled bytecode and from the traces of the transactions; no source is verified.
+- Read from the decompiled bytecode and transaction traces.
 - The callback registry's runtime code has no SSTORE or SLOAD; an unknown caller is refused ("callback not admitted").
-- The system is small: 826 satoshi of shares in all at the block, and the group's deployer and two participants have sent every approved operation.
+- 826 satoshi of shares in all at the block; the group's deployer and two participants sent every approved operation.
 
 ### History
 
 - 2026-12-27: scaffolded by tools/new_finding.py at block 26720000.
 - 2026-12-27: reported for #5792: this contract began to use the group's approvals after the block #247 was scanned to.
-- 2026-12-27: for #5828 by skylenet: a forged approval does not change a payment's payee (the custody policy 0xcfe9ca94 refuses it); the proof of payment trusts the RISC Zero oracle, a card of its own (contract-5c744626-risc0-groth16-oracle). Candidate kept with a narrower question.
-- 2026-12-27: the owner's census session ruled on #5828: LOW rather than not affected, once the open questions close with a check.
-- 2026-12-27: for #5828 by skylenet: the recovery setter is refused at the batch counter with a forged approval; the custody key is session 0x6302d309's. The pool setter remains open: candidate kept.
+- 2026-12-27: for #5828 by skylenet: the custody policy 0xcfe9ca94 refuses a forged approval's changed payee. Candidate kept.
+- 2026-12-27: the owner's census session ruled on #5828: LOW once its questions close with a check.
+- 2026-12-27: for #5828 by skylenet: the recovery setter is refused at the batch counter; the pool setter stays open, so candidate kept.
 
 ### Questions
 
-- Can a forged approval register, through the pool setter 0x682ef07a, a second pool made by the pool contract 0x70f1ef7d that the callback registry admits, and have its withdrawals paid from this custody without shares backed by proven deposits? If not, LOW per the census ruling; if so, rated by its fix.
+- Can a forged approval register, through the pool setter 0x682ef07a, a second pool from 0x70f1ef7d that the callback registry admits, and have its withdrawals paid from this custody without proven deposits behind its shares? If not, LOW per the census ruling; if so, rated by its fix.

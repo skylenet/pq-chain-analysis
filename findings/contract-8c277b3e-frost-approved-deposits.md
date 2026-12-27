@@ -143,7 +143,7 @@ reviews:
   by: ai-assisted
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: forged-recipient and its control both refuse a changed recipient at 26,643,110; custody-key and approval-key show the Bitcoin's key differs from the approval key"
-  claims: "f18df79fb92d72ac47c5307137715fd139bead0f22ca9c29f487a003c9fb86bc"
+  claims: "84f3155287f03e63e4ae997de33e85d129d23379a634fbcdb5f1ddfef2930d01"
 related: [contract-4e677e6d-frost-approved-withdrawal, contract-5c744626-risc0-groth16-oracle]
 ---
 
@@ -161,9 +161,9 @@ This contract turns Bitcoin deposits into a pool's shares once the deposit is pr
 
 ### Mechanism
 
-Part of the Bitcoin custody system whose approval contract, 0x4e677e6d, is a card of its own (contract-4e677e6d-frost-approved-withdrawal). A 2-of-2 FROST group signs one secp256k1 Schnorr signature over an operation; the coordinator 0x1e7aaacb checks it and 0x4e677e6d records the operation as approved, for one named contract to use once. 0x99873609 takes a Bitcoin transaction, its inclusion proof and an operation hash; it uses up the approval, has the deposit book 0xd9c6ad47 check the proof, and tells the pool 0xad083319 to mint. The deposit book takes Bitcoin chain heads from the adapter 0x851e3642, which reads the RISC Zero oracle 0x5c744626 (contract-5c744626-risc0-groth16-oracle, MEDIUM); that card carries what a forged proof could take. A forged approval with a changed recipient is refused ("deposit allocation commitment") before the approval is asked, so the approval adds nothing a forger can use on its own. Two setters, one for a transfer gateway and one for an admission contract, work once each on an approval alone, and both are set. A wallet registration (0x8f1185be) is open only to the recovery contract the escrow 0xd8650559 names; it names none (contract-d8650559-frost-approved-escrow).
+Part of the Bitcoin custody system whose approval contract, 0x4e677e6d, has its own card (contract-4e677e6d-frost-approved-withdrawal). A 2-of-2 FROST group signs one secp256k1 Schnorr signature over an operation; 0x4e677e6d records it as approved, for one named contract to use once. 0x99873609 takes a Bitcoin transaction, its inclusion proof and an operation hash; it uses up the approval, has the deposit book 0xd9c6ad47 check the proof, and tells the pool 0xad083319 to mint. The deposit book takes Bitcoin chain heads from the adapter 0x851e3642, which reads the RISC Zero oracle 0x5c744626; its card (contract-5c744626-risc0-groth16-oracle, MEDIUM) carries what a forged proof could take. A changed recipient is refused ("deposit allocation commitment") with or without a forged approval. The transfer gateway and admission setters work once each, and both are set. The wallet registration (0x8f1185be) is open only to the recovery contract the escrow 0xd8650559 names, and it names none.
 
-The deposit's Taproot output key 0x814b980f is the group key that key-generation session 0x6302d309 published in 0x94185d6b, which the batch contract 0x5cf59aef names; the approval contract stores another key (0x554e6746). Both are FROST secp256k1 group keys published on chain, so a quantum attacker who recovers the custody key spends the Bitcoin without this contract. That is not this contract's path, and the rating does not count it.
+The deposit's Taproot output key 0x814b980f is the group key that key-generation session 0x6302d309 published in 0x94185d6b, and the batch contract 0x5cf59aef names that session; the approval contract stores another key (0x554e6746). A quantum attacker who recovers the custody key spends the Bitcoin without this contract. That is not this contract's path, and the rating does not count it.
 
 ### Checks
 
@@ -173,8 +173,8 @@ The deposit's Taproot output key 0x814b980f is the group key that key-generation
 - owner() and admin() at block 26,720,000: no answer
 - Sourcify and Etherscan for 0x8c277b3e253e70ddd295fa18ac83a15b3c8ea265: not verified
 - value at block 26,720,000: 0.00 ETH + 0 priced tokens = $0
-- Read from the decompiled bytecode and from the traces of the transactions; no source is verified.
-- The forged-recipient runs are at block 26,643,110, one block before the deposit was credited; later the deposit is used up and any replay fails for that reason.
+- Read from the decompiled bytecode and transaction traces.
+- The forged-recipient runs are at block 26,643,110, one block before the deposit was credited, after which it is used up.
 - The system is small: 826 satoshi of shares in all at the block, and the group's deployer and two participants have sent every approved operation.
 
 ### History
@@ -182,5 +182,5 @@ The deposit's Taproot output key 0x814b980f is the group key that key-generation
 - 2026-12-27: scaffolded by tools/new_finding.py at block 26720000.
 - 2026-12-27: reported for #5792: this contract began to use the group's approvals after the block #247 was scanned to.
 - 2026-12-27: for #5828 by skylenet: a forged approval does not change a deposit's recipient (the transfer gateway refuses it either way); the Bitcoin proof trusts the RISC Zero oracle, a card of its own (contract-5c744626-risc0-groth16-oracle). Candidate kept with a narrower question.
-- 2026-12-27: the owner's census session ruled on #5828: LOW rather than not affected, once the custody key question closes. Rated LOW at step 3: nothing can be taken through the check; the combined loss is the oracle card's.
-- 2026-12-27: confirmed for #5828 by skylenet: the custody key is session 0x6302d309's group key, not the approval contract's; the wallet registration is closed while the escrow names no recovery contract.
+- 2026-12-27: the owner's census session ruled on #5828: LOW (step 3, nothing can be taken through the check; the combined loss is the oracle card's).
+- 2026-12-27: confirmed for #5828 by skylenet: the custody key is session 0x6302d309's, not the approval contract's.
