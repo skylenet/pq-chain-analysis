@@ -1,6 +1,6 @@
 # Guards behind the FROST group approval (#5828)
 
-`run.py` re-runs, as `eth_call` with state overrides on an archive node, what a forged group approval changes in the
+`run.py` re-runs, as `eth_call` with state overrides, what a forged group approval changes in the
 Bitcoin pool's deposits contract (0x8c277b3e) and escrow (0xd8650559). `output.txt` is its output, read on
 2026-12-27.
 

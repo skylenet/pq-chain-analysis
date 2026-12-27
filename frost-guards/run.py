@@ -1,5 +1,5 @@
 """#5828: guard refusals behind the FROST group approval, as eth_call with state overrides.
-Runs against ETH_RPC_URL (an archive node). Reads the deposit and escrow cases from the cards' checks.
+Runs against the node at ETH_RPC_URL. Reads the deposit and escrow cases from the cards' checks.
 Usage: ETH_RPC_URL=... python3 run.py <repo root>"""
 import json, os, sys, subprocess, urllib.request, yaml
 U = os.environ['ETH_RPC_URL']
