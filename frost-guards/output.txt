@@ -1,0 +1,16 @@
+== deposits 0x8c277b3e: credited deposit with another recipient (block 26,643,110)
+approved: ok 0x
+not-approved: reverts 0xf354d336
+forged-recipient: reverts 'deposit allocation commitment'
+forged-recipient-control: reverts 'deposit allocation commitment'
+== escrow 0xd8650559: recorded payment with another payee (block 26,656,975)
+approved: ok 0x
+not-approved: reverts 0xf354d336
+forged-payee: reverts 0x20b48473
+forged-payee-control: reverts 0xf354d336
+== escrow 0xd8650559: naming a recovery contract (block 26,720,000)
+batch counter 2
+factory-marked stub, no approval: reverts 0x05088c0f
+factory-marked stub, forged approval: reverts 0x05088c0f
+counter set to 1, no approval: reverts 0xf354d336
+counter set to 1, forged approval: reverts 'recovery script'
