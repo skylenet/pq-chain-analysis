@@ -1,0 +1,392 @@
+# The 373 unsettled cards of #6053, plus deltawolvescheckinclaim-51da6a6c, in the census's order (8152525571)
+
+Columns are those of rotate-6053.tsv: card, address, block, usd, how the run ended, the replacing call it tried, its holder, what a stranger got.
+
+## 1 stranger also passes (open): 19
+
+- bot-51c72848-rotate-signer-before-migrating | 0x51c72848c68a965f66fa7a88855f9f7784502a7f | 67654990 | open | open | 0xa0f1898f(address) | 0xa0f1898fb62aee04f9aa1aa5866bc48e6b4cb1d8
+- contract-f61cbe88-rotate-signer-before-migrating | 0xf61cbe88a2ce59f816f1577903230239efdb274d | 893 | open | open | transfer(address,uint256) | ok
+- nesslandbox-462928e0-rotate-signer-before-migrating | 0x462928e0850a97a1899ebeebe8cd799f40f83930 | 144 | open | open | 0xf4300ca3 | 0xcf925e2ec4ae8f55fcfe7d9b3727c79d30bec9b3
+- contract-87a4b630-rotate-signer-before-migrating | 0x87a4b6307f985e13f89a25265e0ba5ef22cc68a4 | 64 | open | open | admin() | 0x03ee73989d3815d23f717170194a0ba178de34dd
+- ustbminting-4a6b08f7-rotate-signer-before-migrating | 0x4a6b08f7d49a507778af6fb7eebae4ce108c981e | 39 | open | open | setDelegatedSigner(address) | 0x3aa3fd1b762cac519d405297ce630bed30430b00
+- ethenaminting-7f498db1-rotate-signer-before-migrating | 0x7f498db12682dde784cb30a4a5b8e93e4854ae16 | 20 | open | open | setDelegatedSigner(address) | 0x3aa3fd1b762cac519d405297ce630bed30430b00
+- avantmintingv2-09becf6e-rotate-signer-before-migrating | 0x09becf6e5e297825d19aa14ed6081a03524532d7 | 0 | open | open | setDelegatedSigner(address) | 0xd4d23209aae8630bf386b7393763a5b7865e57cb
+- contract-2aea6165-rotate-signer-before-migrating | 0x2aea6165552d06e8eef6fee370726f67bd1a03d4 | 0 | open | open | setSigner(address,bool) | 0x42949e0e30da08d56c0feef56fcc8bd0e78044e5
+- contract-8c0109c7-rotate-signer-before-migrating | 0x8c0109c76e892a5481b156285faee6f0ab0ff1a0 | 0 | open | open | configure(address,address,uint256,uint8,bytes32,bytes32) | 0x47244b04311eb97b381e7038a28a9e1f97c2fb7a
+- contract-eb2a4764-rotate-signer-before-migrating | 0xeb2a4764dec1c8d38007aefceb96bd2c1f1b241a | 0 | open | open | registerOperator() | 0xe2e6e1f1ef4487c874709ee3402ccbd35aeb0b3a
+- contract-ff61f755-rotate-signer-before-migrating | 0xff61f7551c8117e623de56cf65f972a61bcd38f6 | 0 | open | open | 0xdd27b8b1 | 0x00039a8df29012d218396695830fe2875ee8a096
+- deltawolvescheckinclaim-51da6a6c-rotate-signer-before-migrating | 0x51da6a6c791ea58554e80e8dea5625d624c4353c | 0 | open | open | setSourceWallet(address) | 0x24f3f966ca35101db9baf125a8cd3db33b030724
+- ecdsappsoracle-366d88f0-rotate-signer-before-migrating | 0x366d88f03b8ef34eb49f32a927ff6e1609f694f2 | 0 | open | setValidatorConfig | open | updatePPS((address[],bytes[][],uint256[],uint256[])) | 0x31a11c7502f6a5e551f50f0871d72e8ce02d39e2
+- foreignbridgeerctonative-83c2e0e3-rotate-signer-before-migrating | 0x83c2e0e3b5328e599a3cba95d97090fa7d0fde8b | 0 | open | open | initialize(address,address,uint256,uint256,uint256[],uint256[],address,uint256,address) | 0xb289f0e6fbdff8eee340498a56e1787b303f1b6d
+- megausdminting-7293d7af-rotate-signer-before-migrating | 0x7293d7afaad2f461c2e87561c222ece165b0f995 | 0 | open | open | setDelegatedSigner(address) | 0xca520ebca297c41f0886bd5402344026bad88b7a
+- multisigcold-48182cd3-rotate-signer-before-migrating | 0x48182cd3643849aef7ab12b13e92ebb8f002ed1c | 0 | open | open | initOwner() | ok
+- settler-8be430d2-rotate-signer-before-migrating | 0x8be430d29a2c5692f9345a28506b849c6a99edaa | 0 | open | open | setSafeguardWithSignature((address,bytes,uint256,uint256),bytes) | 0xff7723f03958b0e457b132657849b62811d53ae3
+- suburbancolors-7ed580eb-rotate-signer-before-migrating | 0x7ed580eb1134a6d404d9aca36c080c84c0a4472b | 0 | open | open | transferOwnership(address) | 0xe2236f21fdab4080c95db90688f1d6075628af4a
+- usbdminting-3ac8a6b8-rotate-signer-before-migrating | 0x3ac8a6b8e61db2133ed73b96da043c1e5c90f3e7 | 0 | open | open | initiateDelegatedSigner(address) | 0x44c87cf328b4433163b7504298a2f916c0158ecb
+
+## 2 refused for both callers: 92
+
+- proxy-d54f502e-rotate-signer-before-migrating | 0xd54f502e184b6b739d7d27a6410a67dc462d69c8 | 453743 | refused | refused | registerUser(address,uint256,bytes) | 0x3fed7bf5bf3e738bc30fbe61b048fdcb82368545
+- contract-f393d008-rotate-signer-before-migrating | 0xf393d008077c97f2632fa04a910969ac58f88e3c | 241755 | refused | refused | 0x465c4d15 | 0xe3be9de4f2e10c0bc863a4a44977226ed6ffb2a8
+- keeperregistry2-1-6593c7de-rotate-signer-before-migrating | 0x6593c7de001fc8542bb1703532ee1e5aa0d458fd | 172653 | refused | setConfig | refused | setConfig(address[],address[],uint8,bytes,uint64,bytes) | 0xcc4b5b07316be81ed6edb44ca61e4cab28a1950d
+- ethen-f4c27b8b-rotate-signer-before-migrating | 0xf4c27b8b002389864ac214cb13bfeef4cc5c4e8d | 78359 | refused | refused | setCoeff(uint8,uint128,uint8,bytes32,bytes32) | 0x8a1ff1f8a84c78d89cbc3d2fd4e6442e68af4a9b
+- contract-1f2788f8-rotate-signer-before-migrating | 0x1f2788f8fdf2ba0014cfd49264846a6a1e8b5888 | 14465 | refused | refused | 0x42d28a22 | 0x82b8320626dae4f3b7c8b19e25887cc4ed05650c
+- contract-bf4cfccd-rotate-signer-before-migrating | 0xbf4cfccd11257e568a936a7867d138f54a43cffa | 13428 | refused | refused | 0x2aba9a28 | 0x643381adf2f9a677539daef42a92cba2b12e17c6
+- futureicons-90423144-rotate-signer-before-migrating | 0x9042314460be7690db3ad9c7c6f7d189d907a7c5 | 3694 | refused | refused | mint(uint256,uint256,bytes) | 0x272a37742a69191b0aed2a0c31129ea5cb8fe84a
+- quadpassport-2e779749-rotate-signer-before-migrating | 0x2e779749c40cc4ba1cab4c57ef84d90755cc017d | 1065 | refused | refused | setAttributes((bytes32[],bytes32[],bytes32[],bytes32,uint256,uint256,uint256,uint256),bytes,bytes) | 0x7256a9ee71fffc02a92cabbf950ea6e27f71bbf5
+- moonpassvault-ab36be59-rotate-signer-before-migrating | 0xab36be5921cf1807e6e18c46abc4df76974bd642 | 225 | refused | refused | setAuthorizer(address) | 0x3b38e3de0349e98f7cded36b2b9551e4cc8a55e7
+- posterminter-48d4a832-rotate-signer-before-migrating | 0x48d4a832f975f0411e6788d86fc9014b42c22de9 | 180 | refused | refused | grantRole(bytes32,address) | 0x46bf170dfeb05481c30ce81c2e1ebcd40cac9a9a
+- universalbridgev1-da864364-rotate-signer-before-migrating | 0xda864364f7d1ebcc7c89e9610ebdef45ddf5f81b | 139 | refused | refused | 0x1629ce9d(address) | 0xa3cb56292e5c4c2180a4a0635f5fbd49c0cc64b5
+- contract-ba043908-rotate-signer-before-migrating | 0xba0439088dc1e75f58e0a7c107627942c15cbb41 | 36 | refused | refused | grantRole(bytes32,address) | 0x125cde169191c6c6c5e71c4a814bb7f7b8ee2e3f
+- salesmanager-3a773ffa-rotate-signer-before-migrating | 0x3a773ffaaf44baa79bb09daedc67f261f5964612 | 25 | refused | refused | grantRole(bytes32,address) | 0x5e9e847218efdf916f7155e3b6dea9a97ffdde1f
+- paidhub-305688c8-rotate-signer-before-migrating | 0x305688c83216c2449782a7be48750c28841bb280 | 12 | refused | refused | acceptAttester() | 0xfe83299a9928ce7449455fc4b3685ce7b934e088
+- dutchauction-1bc736a2-rotate-signer-before-migrating | 0x1bc736a2b144096a4752534c557d7e6c311ccaf1 | 11 | refused | refused | setMintDetails((uint64,uint64,uint128),bytes) | 0xae4b3f704aa5980a65b08b32bcb90ced04b11846
+- nayms-39e2f550-rotate-signer-before-migrating | 0x39e2f550fef9ee15b459d16bd4b243b04b1f60e5 | 7 | refused | refused | assignRole(bytes32,bytes32,string) | 0xd5c10a9a09b072506c7f062e4f313af29add9904
+- raycashpaymentescrow-29c81fe6-rotate-signer-before-migrating | 0x29c81fe69afe74d0b6d68090d50d62864c043abc | 2 | refused | refused | cancelPayment(address,address,address) | 0x59ccbc433a564d385cc49386a5904f6762beff29
+- contract-11c831e1-rotate-signer-before-migrating | 0x11c831e116b3d9b1b014e64151e29931ece60b10 | 1 | refused | refused | grantRole(bytes32,address) | 0xeaf710595f0bc1e0ce19984eefb8228d0a524771
+- contract-201f0603-rotate-signer-before-migrating | 0x201f06030a86d463bf4b2ce64cb7bc006f483d4d | 1 | refused | refused | mint(bytes) | 0xb9d72c1c585e78d5810589991b8524f276becb5e
+- contract-985f3f7d-rotate-signer-before-migrating | 0x985f3f7d918464c135b926791c31438dcc0a1cfe | 1 | refused | refused | 0xce5cdd77 | 0x8c5d99676e1bd8f2f3b6bcc5edf1e707c0be2fd1
+- airnoderrp-f0a346aa-rotate-signer-before-migrating | 0xf0a346aa4be63bbedaf3b64277be9e2d99a059e8 | 0 | refused | refused | fail(bytes32,address,address,bytes4,string) | Invalid request fulfillment
+- api3serverv1oevextension-2e787629-rotate-signer-before-migrating | 0x2e787629c3b7545271240a87197108823ce8303b | 0 | refused | refused | updateDappOevDataFeed(uint256,bytes[]) | 0xd09ebd2550d295dcea51e1a02e3d90c7160988a7
+- authereumaccount-79fee076-rotate-signer-before-migrating | 0x79fee076b1bcd4054dff0b4364c26899492198dc | 0 | refused | refused | addAuthKey(address) | BA: Auth key or self is invalid
+- bptswapper-6030331c-rotate-signer-before-migrating | 0x6030331c9225ee5ae3f3d08fbd19e8bf053df498 | 0 | refused | refused | setOracleSigner(address,bool) | 0xb3afb6db38a8e72905165c1fbb96772e63560790
+- brokeraccepter-f8fe437d-rotate-signer-before-migrating | 0xf8fe437d4e952c0d2d2e762b4030ff78b2e843f5 | 0 | refused | refused | grantRole(bytes32,address) | 0x1b53f3a61ed1dd19aee36401b79a344c3ddea59d
+- cfhelpersvaulttemplatev1-1-ce8635e5-rotate-signer-before-migrating | 0xce8635e5d0a0d2e9b9b8919d3a5d82ee390cc3d6 | 0 | refused | refused | rotateUser(bytes32,string,address) | 0x0acd9ec17d6aa2edce77314bb6e164be5c929f15
+- cfhelpersvaulttemplatev1-b6e5f83b-rotate-signer-before-migrating | 0xb6e5f83b3d53d2c1e98d1e9d077def565e9347df | 0 | refused | refused | rotateUser(bytes32,string,address) | 0xd1923dbb7f1881659bd892391f99c4aeb54bdffb
+- collateral-69697d21-rotate-signer-before-migrating | 0x69697d217bfdc930950d45637256574c206a08b7 | 0 | refused | refused | transferTeam(address[],string,bytes32[],bytes[],uint8) | 0x21ebc2f23a91fd7eb8406cdce2fd653de280b5fc
+- contract-00000000000b-rotate-signer-before-migrating | 0x00000000000b88710d85fcd8beaaff0acbd77f79 | 0 | refused | refused | setAddressPermit(bytes[],uint256,address,bool) | 0x0000000000d4075cbdbeed08a867ca1bc343c88c
+- contract-0a189dd1-rotate-signer-before-migrating | 0x0a189dd1b9e5fac0a12084bc2b32cc2496596a7c | 0 | refused | refused | 0x61461954 | 0x3684e3a73b23019142339738c29b3b1558747481
+- contract-11b45cd4-rotate-signer-before-migrating | 0x11b45cd4192b03d4746d60fb9ced95d4d5dd3fbc | 0 | refused | refused | refund(address) | 0x09f3a6fb07b688a0bf918e118f06a8590b6b71f0
+- contract-2cb43101-rotate-signer-before-migrating | 0x2cb431010e2b2254312693f70f349a4cc8f9f7ba | 0 | refused | refused | report((uint256,uint256,uint256,uint256,uint256,uint256,bytes32,bytes32,uint256),bytes) | 0xd054a75dd3a5e1071f6012e4d0aa7fe056389493
+- contract-2da512ea-rotate-signer-before-migrating | 0x2da512ea8cff88c046d1b402251ff37398752458 | 0 | refused | refused | setSigner(address,bool) | 0x5d1bb9fc307ed198c7bce78da22b998bd53e5d14
+- contract-34b30f4d-rotate-signer-before-migrating | 0x34b30f4d1a4ad909cd58610e5c9a552b5c9b28d3 | 0 | refused | refused | setSigner(address) | 0xb222da0f9c22ad2addcb0b0d6b150f398e44157a
+- contract-42a479f4-rotate-signer-before-migrating | 0x42a479f4973c173ef640e729453c630c6388949b | 0 | refused | refused | setSigner(address,bool) | 0x79fe51e97fbb1a73ad54c22c87bdce80bf9a1278
+- contract-43fd64dc-rotate-signer-before-migrating | 0x43fd64dce55928fb939af921d234bb46c489a756 | 0 | refused | refused | 0x92149446 | 0xd95a170f3528cbba48ac63788d9b13e98ce800bd
+- contract-513ef3f0-rotate-signer-before-migrating | 0x513ef3f0d5259a0819370459a86930d047bf8e9d | 0 | refused | refused | swapOwner(address,address,address) | 0x0b992db3779bcc418a960fc191c133b6fad9d369
+- contract-5fb9173e-rotate-signer-before-migrating | 0x5fb9173ec3f84a8c055591e46946f2decee3f655 | 0 | refused | refused | 0x969ac7c0(address) | 0x5d43fd96fbb76717b32d831cc1cca149ff9e153f
+- contract-7561deaf-rotate-signer-before-migrating | 0x7561deaf4ecf96dc9f0d50b4136046979acdad3e | 0 | refused | refused | 0xe0fdb1c0(address) | 0x627282925bc2bafc5e58d07adefd02306f3e7ca0
+- contract-7ac94003-rotate-signer-before-migrating | 0x7ac940038125796a7819652136c3f16db9b5568c | 0 | refused | refused | setSigner(address) | 0xba1ba1ba1ba1ba1ba1ba1ba1ba1ba1ba1ba1ba1b
+- contract-7d84fee1-rotate-signer-before-migrating | 0x7d84fee1ff55e7b8c5e3e9e26f3d947b02556999 | 0 | refused | refused | setPolicy(address) | 0xc48a9306ab089c22b78908747d99e55d47db890c
+- contract-8f6839b0-rotate-signer-before-migrating | 0x8f6839b0acd8d7c7d2f01c1c7ecca982ca354333 | 0 | refused | refused | 0x7ec2e278 | 0x9785f8e50229ebd2b3788452abc31d1942394e0c
+- contract-a6a02d65-rotate-signer-before-migrating | 0xa6a02d654c9a941eb95e8a925655903ad77bbe6b | 0 | refused | refused | updateSigners(uint256,uint256,address[]) | 0x852635f18c394a39aea93813d36ad1077b8dc9d9
+- contract-dd86e606-rotate-signer-before-migrating | 0xdd86e6060aa8e5f05fa7c1ae81bd7cd23fa8a0fb | 0 | refused | refused | setSigner(address) | Ownable: caller is not the owner
+- contract-e8d3160d-rotate-signer-before-migrating | 0xe8d3160d0254c9c7cb39780d8dae17aed4f49814 | 0 | refused | refused | setWordKey(uint32,address) | 0x82b42900
+- contract-f2559911-rotate-signer-before-migrating | 0xf255991108a3b58ae06bfee83fc893179212268d | 0 | refused | refused | 0x50eb160e(address) | 0x996213ed4099707059b8b5d7489fff23dac9770d
+- contributorimplementation-b0da10de-rotate-signer-before-migrating | 0xb0da10de05467960532413cc0557f7cffa747baf | 0 | refused | refused | initSale(bytes) | 0x870dc16249b860af63d671e02966b82ff44ac0a6
+- cowsmanagement-4e38dea2-rotate-signer-before-migrating | 0x4e38dea24285510990e085445f9e2ec3d62fd63a | 0 | refused | refused | switchCowsManagementKey(bytes32,address,address,uint256,bytes32,bytes) | 0xe413892852d67fcae5c5336992952732b7b5059f
+- customredstoneoracleadapter-67c15923-rotate-signer-before-migrating | 0x67c15923248baf96fb3944a2a326a237b4c21030 | 0 | refused | refused | registerAuthorizedSigners(address[]) | 0x8bb8f32df04c8b654987daaed53d6b6091e3b774
+- delmundotest-05c0c5f6-rotate-signer-before-migrating | 0x05c0c5f6c3057eb7aa0af26b5542f83bb3607059 | 0 | refused | refused | grantRole(bytes32,address) | 0x348f389d3c8b68cdb089e101b2e6838ffff7a20e
+- deviumbridgegovernance-e6a8f8e2-rotate-signer-before-migrating | 0xe6a8f8e2cf9a39afef992d4edb44ed6b45aeb5a2 | 0 | refused | refused | setSigners(address[3]) | 0x52a47a79a50497de18354a40ece89c90a865a5d3
+- erc20claimer2-46adec41-rotate-signer-before-migrating | 0x46adec4182ae274337b31dfaf69520fb37843bea | 0 | refused | refused | setSwapSigner(address) | 0x6278c27cf5534f07fa8f1ab6188a155cb8750ffa
+- erc2771forwarderaccount-62e4790f-rotate-signer-before-migrating | 0x62e4790f5c7ea5d327f20108dc698b7bb2d023e9 | 0 | refused | refused | addExecutor(address,address) | 0x4f7f106b88688b0808ed3cc15aa88e3966856f44
+- eternalstorageproxy-07955be2-rotate-signer-before-migrating | 0x07955be2967b655cf52751fce7ccc8c61ea594e2 | 0 | refused | refused | addValidator(address) | 0x4ae4c3d31fb9617c9980e1cf5b27b74db21c9721
+- eternalstorageproxy-49d267c3-rotate-signer-before-migrating | 0x49d267c36d25cdcd8e35c2fa3d6828552aac19c8 | 0 | refused | refused | addValidator(address) | 0x0f4c290764ff39881f5da218c4b608b8ba548748
+- eternalstorageproxy-7a677ed8-rotate-signer-before-migrating | 0x7a677ed8fddbe75d67737aa437c39f0d4d371ee5 | 0 | refused | refused | initialize(address,address,uint256,uint256,uint256[3],uint256[2],address,int256,address) | 0x220b42da5bae996deb550d7b3f25a9d3dda09245
+- eternitytetra-0046ad4f-rotate-signer-before-migrating | 0x0046ad4f2f8c963acd0393dc0992851a474554fa | 0 | refused | refused | merge((uint256,string,address,bytes32,uint128,bytes)) | 0xdecaa0bd754ab5d1f47e27672fae33c900dd1c25
+- fiatminter-896a4f34-rotate-signer-before-migrating | 0x896a4f34ec6e9486c153b8c9d05281f79e0bf8ec | 0 | refused | refused | grantRole(bytes32,address) | 0x84f1e166d7f0c4884cbff06a35600442c80ecd76
+- issuetoken-487e0871-rotate-signer-before-migrating | 0x487e087179babe8699bdf30f71ae9e5efb3f2f23 | 0 | refused | refused | whitelistUserWithRegKey(address,bool,bytes,string) | 0x4a2457948cf69f6747af1a7d5e3f84707bf1ab84
+- issuetokendistributionmanager-c91876d2-rotate-signer-before-migrating | 0xc91876d2b01998f8483b37c0a2d0bd8bfc0244b6 | 0 | refused | refused | addReferrerEmailHashAsExpander(bytes32,bytes32,uint64,bytes) | 0xead140af0ec3de7d47c18efc17b1b1e479f2326c
+- issuetokendistributionmanager-ce4a9ee9-rotate-signer-before-migrating | 0xce4a9ee91fab7694d3afce3427d25da43c897ec5 | 0 | refused | refused | addReferrerEmailHashAsExpander(bytes32,bytes32,uint64,bytes) | 0xead140af0ec3de7d47c18efc17b1b1e479f2326c
+- ksbridgerouter-430afbc0-rotate-signer-before-migrating | 0x430afbc085bca263385b3864fac2454f4fd4af33 | 0 | refused | refused | grantRole(bytes32,address) | 0xbe2f0354d970265bfc36d383af77f72736b81b54
+- ksbridgerouter-62d2e975-rotate-signer-before-migrating | 0x62d2e97516d296757822d735eb75628b8fc2e730 | 0 | refused | refused | grantRole(bytes32,address) | 0xbe2f0354d970265bfc36d383af77f72736b81b54
+- ksbridgerouter-6470998f-rotate-signer-before-migrating | 0x6470998fc57f74682ebde0739119608c37a6cdc0 | 0 | refused | refused | grantRole(bytes32,address) | 0x69694c738fe96c41ecce3588fa5759d717cf9cc6
+- legionpreliquidsalev1-053f89ea-rotate-signer-before-migrating | 0x053f89ea3020e1cdf41f3671ed2cab0b7eeaeb22 | 0 | refused | refused | grantRoles(address,uint256) | 0x18eafffa3238251e5cdd1293e61218849fd64916
+- lockedstakingfactory-834cc51f-rotate-signer-before-migrating | 0x834cc51f652e10244adb2f6ae012c9a406874539 | 0 | refused | refused | setSigner(address) | 0x4bf7015197b519c463fde5698625bfdcd26010e4
+- merkledistributor-a9dc250d-rotate-signer-before-migrating | 0xa9dc250df4ee9273d09cfa455da41fb1cac78d34 | 0 | refused | refused | setRewardsRoot(bytes32,string,bytes) | 0x2685c0e39eeaad383fb71ec3f493991d532a87ae
+- mintergateway-f7f9638c-rotate-signer-before-migrating | 0xf7f9638cb444d65e5a40bf5ff98ebe4ff319f04e | 0 | refused | refused | updateCollateral(uint256,uint256[],bytes32,address[],uint256[],bytes[]) | 0xee4d4938296e3bd4cd166b9b35ee1b8fed2f93c1
+- multimerkleminterv1-6be91ff2-rotate-signer-before-migrating | 0x6be91ff26ab62b45eaedd06254b051589aa20a38 | 0 | refused | refused | updateSystemAddress(uint256,address) | 0xbba167ca4334f0b3a6eaff346c2a2e23df0a193b
+- neoprismart-f0052e3a-rotate-signer-before-migrating | 0xf0052e3aac0be3210e0765e7d51cd828d0cafb8c | 0 | refused | refused | setClaimSigner(address) | 0x958df8e683b05140eb97999a5b00be0ff06ef976
+- nftminter-092c317b-rotate-signer-before-migrating | 0x092c317bb9dca38a12178df83889e911e5994bec | 0 | refused | refused | registerENSNameOnChain(bytes,bytes) | 0x208e4302d41cabeecd8e7774ff22bb6e1339d0a5
+- nftminter-d0d8c258-rotate-signer-before-migrating | 0xd0d8c258e173c40647bea8d36d670a46cad58830 | 0 | refused | refused | registerENSNameOnChain((bytes32,bytes32,bytes32,address,string),bytes) | 0xc80fdc84d1a2565ebca1e1b978e38a2777616e76
+- nvm-l1crossdomainmessenger-01df38e2-rotate-signer-before-migrating | 0x01df38e20738c58af8141504aa6c88013d3d6c5a | 0 | refused | refused | setAddress(string,address) | 0x44ef162dc605b89d65a06a84482e1561cdd0000b
+- offchainresolver-004c187a-rotate-signer-before-migrating | 0x004c187acb63152d6bfa86b1463cc788fb095c7e | 0 | refused | refused | setSigners(address[]) | 0xd151cf05e7f06e4ba34b5147705ec181d114ba70
+- p1mirrororacleethusd-29a199a4-rotate-signer-before-migrating | 0x29a199a49af8d657c110418c2b0d2f932b025de7 | 0 | refused | refused | drop(address[]) | 0xba2906b18b069b40c6d2cafd392e76ad479b1b53
+- peddleshandlepotfactory-eb4151af-rotate-signer-before-migrating | 0xeb4151af845a51a8d14917fa9dc47cad208bef8d | 0 | refused | refused | acceptOracle() | 0xf0ea13e9f0d6c2766211e04a4e24cdeb3c1e5f64
+- poaconstellationoracle-81c1001e-rotate-signer-before-migrating | 0x81c1001e1621d05be250814123cc81bbb244cb07 | 0 | refused | refused | setTotalYieldAccrued(bytes,(int256,uint256,uint256)) | 0x7afab8a8b8c6b6c5c2bb1035e64c2d4f7f84e299
+- polarbearnftcontract-70c8eb24-rotate-signer-before-migrating | 0x70c8eb24c5a2a429c635886a433571ee70a93db3 | 0 | refused | refused | grantRole(bytes32,address) | 0x513dd56aba23c2458751ba4da491d040fa143d65
+- policyexecutor-e5e0f024-rotate-signer-before-migrating | 0xe5e0f024d8edc1f890e245be302402610c34da33 | 0 | refused | refused | revokeSession(bytes32) | 0x12080fe82af1e3c62d9127775571cabdc0d3ab50
+- polygonl1switchboard-03d51955-rotate-signer-before-migrating | 0x03d51955216a7e6f301e0613515fa86a6f3d59a9 | 0 | refused | refused | untrip(uint256,bytes) | 0x752b38fa38f53df7fa60e6113cfd9094b7e040aa
+- propammethereumfront-00000000-rotate-signer-before-migrating | 0x0000000000d1252f208f6072c1c186463e67f250 | 0 | refused | refused | setWordKey(uint32,address) | 0x41d5bd3c5135981fbdb16c99d369f6ee1b2bb337
+- roundmanager-32854b04-rotate-signer-before-migrating | 0x32854b045da2d7c23c6d90bea66fa114e13b7c66 | 0 | refused | refused | addIssuerSignature(uint256,bytes) | 0xe7216d30e84cdf067b08e1a41ded4ef60de31023
+- salecontract-0fa22508-rotate-signer-before-migrating | 0x0fa225084012ac7ce76e5b8a61b6a5443abadcf1 | 0 | refused | refused | init((uint256,address,address[],uint16[],uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256,uint256 | 0x1fbb5d9f21b36c9e44d2be70e7477791a414a746
+- salesmanager-32b109ae-rotate-signer-before-migrating | 0x32b109ae207f7f627f14607f0a1850baba93969a | 0 | refused | refused | grantRole(bytes32,address) | 0x5e9e847218efdf916f7155e3b6dea9a97ffdde1f
+- securesgxverifier-41e79eb4-rotate-signer-before-migrating | 0x41e79eb4f03abb5df8716b759528dc5d8f6a84ee | 0 | refused | refused | registerInstance(((bytes2,bytes2,bytes4,bytes2,bytes2,bytes16,bytes20),(bytes16,bytes4,bytes28,bytes16,bytes32,bytes32,b | 0x75ba76403b13b26ad1bec70d6ee937314eeacd0a
+- securesgxverifier-9d3c595b-rotate-signer-before-migrating | 0x9d3c595bff6ff7d2b2cbdecf94ad917eb2fcffd8 | 0 | refused | refused | registerInstance(((bytes2,bytes2,bytes4,bytes2,bytes2,bytes16,bytes20),(bytes16,bytes4,bytes28,bytes16,bytes32,bytes32,b | 0x75ba76403b13b26ad1bec70d6ee937314eeacd0a
+- settlement-d273533e-rotate-signer-before-migrating | 0xd273533ee5880aa1aa46b6cab0b3ff900b99b10a | 0 | refused | refused | setOperator(address,address,bool) | 0x1111111111111111111111111111111111111111
+- sgxverifier-7e6409e9-rotate-signer-before-migrating | 0x7e6409e9b6c5e2064064a6cc994f9a2e95680782 | 0 | refused | refused | registerInstance(((bytes2,bytes2,bytes4,bytes2,bytes2,bytes16,bytes20),(bytes16,bytes4,bytes28,bytes16,bytes32,bytes32,b | 0x75ba76403b13b26ad1bec70d6ee937314eeacd0a
+- sgxverifier-9e322fc5-rotate-signer-before-migrating | 0x9e322fc59b8f4a29e6b25c3a166ac1892aa30136 | 0 | refused | refused | registerInstance(((bytes2,bytes2,bytes4,bytes2,bytes2,bytes16,bytes20),(bytes16,bytes4,bytes28,bytes16,bytes32,bytes32,b | 0x75ba76403b13b26ad1bec70d6ee937314eeacd0a
+- vfburnislandv1-337ff9e7-rotate-signer-before-migrating | 0x337ff9e7569388df57f8e16f072e9ec4eebb1733 | 0 | refused | refused | setBurnSigner(address) | 0x91e29c8cfdc161217d75286188507f07a576629b
+- wallexmultisig-7777784f-rotate-signer-before-migrating | 0x7777784f2ef34b492f5eb7892488781d17277777 | 0 | refused | refused | addOwner(address) | 0x000000f3fba795e99e2702b5900edaa4714e7777
+- wormholeexecutoradapter-302e8608-rotate-signer-before-migrating | 0x302e8608f1e64af7b5f49bcbcd03f5ae22fa5ebe | 0 | refused | refused | removeBridgeAdapter(uint256,address) | 0x5893b5a76c3f739645648885bdccc06cd70a3cd3
+
+## 3 holder is a contract, not a Safe, timelock or governor: 86
+
+- creditvault-e3d41d19-rotate-signer-before-migrating | 0xe3d41d19564922c9952f692c5dd0563030f5f2ef | 6756809 | ok-contract | ok-contract | setSigner(address) | 0x9b9dc7c56e18cfda57d402ca7ded491b1544dc56
+- svault-05b21522-rotate-signer-before-migrating | 0x05b21522d4dfa274be480c02fbe4cdc15f1aad89 | 675324 | ok-contract | ok-contract | setWithdrawer(address) | 0x141240e159d5eb89039e01e2c289f470d75e8e4c
+- dlnsource-ef4fb24a-rotate-signer-before-migrating | 0xef4fb24ad0916217251f553c0596f8edc630eb66 | 439961 | ok-contract | ok-contract | admin() | 0xa7b88a746fa457578d5abd6234471f07d895f46b
+- contract-4110b84b-rotate-signer-before-migrating | 0x4110b84b96208c887f12282cf4637a57fb25d919 | 139953 | ok-contract | ok-contract | syncLegionAddresses() | 0x4a7aca57a685c9e893f60a716415e5e588500533
+- depositvault-7c509ab4-rotate-signer-before-migrating | 0x7c509ab4ebff0377c91b373a4d165d44db660e4f | 78243 | ok-contract | ok-contract | setGovernanceSnapshot((uint64,uint16,uint16,uint16,(address,address)[],address[])) | 0x8d4a4a0a1046fd6689cf92e344ad679b96fd2f95
+- l1erc20predicate-63105ee9-rotate-signer-before-migrating | 0x63105ee97bfb22dfe23033b3b14a4f8fed121ee9 | 39383 | ok-contract | ok-contract | 0x761c91c1 | 0x3345702fea1669efa1e085610a62f89d159bc0c8
+- contract-084269fa-rotate-signer-before-migrating | 0x084269fa6439c3c259fa45b87a682a477ccb6868 | 672 | ok-contract | ok-contract | updateSigner(address) | 0x99b314cbce1c8c24a7cc63445bbcb41bd4a15bec
+- contract-c6af2903-rotate-signer-before-migrating | 0xc6af2903731307c08e2e66939ff760c6b43e2ede | 571 | ok-contract | ok-contract | grantRole(bytes32,address) | 0x8abd886f76d1c1777cb33c38df84581ca896e3ac
+- ethenaminting-e13a984d-rotate-signer-before-migrating | 0xe13a984deea627fe332d164d54ddb828cdd978c3 | 396 | ok-contract | ok-contract | mint(address,uint256) | 0x8a39215693aab95038727fb31ebe19ce18903885
+- upgradebeaconproxy-5d94309e-rotate-signer-before-migrating | 0x5d94309e5a0090b165fa4181519701637b6daeba | 305 | ok-contract | ok-contract | setUpdater(address) | 0x3009c99d370b780304d2098196f1ebf779a4777a
+- contract-2621f522-rotate-signer-before-migrating | 0x2621f522e4ee32dd69ef6cc74511470641558740 | 273 | ok-contract | ok-contract | setOracleAddress(address) | 0x49ad07611d8462068fac1fc866d7d4bc693186f6
+- contract-4bea17e1-rotate-signer-before-migrating | 0x4bea17e1ebde0a304773f1e6fba572d80a8f1e2b | 69 | ok-contract | ok-contract | 0x02deaf8f | 0xbb38639312ff30444afd18688c810e65812cc873
+- contract-9a00dabc-rotate-signer-before-migrating | 0x9a00dabcb2cc9086fc5a663ce15bed080b43df22 | 58 | ok-contract | ok-contract | admin() | 0xb89c582b590d5364eaa3365b1170a98dbc415ec1
+- contract-a4f327ab-rotate-signer-before-migrating | 0xa4f327ab8fd2f412ad377614ed1a36ce0b335e49 | 4 | ok-contract | ok-contract | updateSigner(address) | 0x2a2e15bd1cc1da7f7739504b23e8b3e5c7001821
+- kyberswapdistributorv2-6a4c7928-rotate-signer-before-migrating | 0x6a4c79289fb5b7a7ddb71f7eff6a2cbe59be5e60 | 1 | ok-contract | ok-contract | setVerifier(address) | 0x2475039bf2ecdce2ee4c82954e64be9674f43546
+- allforeverwrapper-18e869b7-rotate-signer-before-migrating | 0x18e869b7911653fe5519b14c1d3d0b5916e6ee2f | 0 | ok-contract | ok-contract | setQuoteSigner(address) | 0x46b96a80ccac629f8b6b3f067af0c10255296c93
+- api3market-9f5223d4-rotate-signer-before-migrating | 0x9f5223d4a93a771d178992078db1abe421dd4218 | 0 | ok-contract | ok-contract | setHash(bytes32,bytes32) | 0x81bc85f329cdb28936fbb239f734ae495121f9a6
+- api3marketv2-3f5c77bb-rotate-signer-before-migrating | 0x3f5c77bb36a16118ccc9ca83ddee8a01b6c01811 | 0 | ok-contract | ok-contract | setHash(bytes32,bytes32) | 0x81bc85f329cdb28936fbb239f734ae495121f9a6
+- artsyapes-61830492-rotate-signer-before-migrating | 0x618304922d1a51d4f572e2ad3ff2962e8f7d4aad | 0 | ok-contract | ok-contract | createPhysicalItem(uint256,address,string) | 0x8dd637ad1396e1bd07117fadc5b3510e4e5d2585
+- avsoperator-fb487f21-rotate-signer-before-migrating | 0xfb487f216ca24162119c0c6ae015d680d7569c2f | 0 | ok-contract | ok-contract | updateEcdsaSigner(address) | 0x2093bbb221f1d8c7c932c32ee28be6dee4a37a6a
+- berezkadeposit-05fc3003-rotate-signer-before-migrating | 0x05fc3003bb04b1163a1433f02dcbc35871de988e | 0 | ok-contract | ok-contract | setOracleAddress(address) | 0xf8a8d25049ebfaf36cf1dd7ff51ebd0777fc9b32
+- btcspendauthorizer-fbbf1084-rotate-signer-before-migrating | 0xfbbf108486fa07f1b06a811c5b66ed68dd9c508a | 0 | ok-contract | ok-contract | setBTCSpendValidator(address) | 0x0023b71b586795ee5fa4e83e384345c1ec8bb946
+- bytecoderepository-1ce2b1be-rotate-signer-before-migrating | 0x1ce2b1be96a082b1b1539f80d5d8f82ec06a0f9a | 0 | ok-contract | ok-contract | addAuditor(address,string) | 0xb1576bba248d48cbdf50000db84a0df8cde7b3ca
+- contract-248038fd-rotate-signer-before-migrating | 0x248038fdb6f00f4b636812ca6a7f06b81a195ab8 | 0 | ok-contract | ok-contract | setValidator(address) | 0xb5d33324ff6985f5cd76d5f16d3a1a707e9bafb7
+- contract-29c80000-rotate-signer-before-migrating | 0x29c800000000d7609273629046451a089a8bb1af | 0 | ok-contract | ok-contract | setSwapSigner(address) | 0x36c54110936d18ecb11ddd1aaad73e1488888800
+- contract-537dfc2d-rotate-signer-before-migrating | 0x537dfc2d44f045db5a5a6d20073467d176a17a4a | 0 | ok-contract | ok-contract | 0x34c414ba | 0x5108fcbdd62b56d6b383ed9145b9594c0539d23e
+- contract-5af7ce7a-rotate-signer-before-migrating | 0x5af7ce7a8065735fca87aa41b5dbc0945fb646d7 | 0 | ok-contract | ok-contract | setOperator(address,uint256) | 0xc71d3638e2f14c115eb53163ae97ae76eae9d7f6
+- contract-5cc226c3-rotate-signer-before-migrating | 0x5cc226c3bdeedd9bce0297c79b66c500f93c32c5 | 0 | ok-contract | ok-contract | updateSigner(address) | 0x86054bffae91d4e203edee43139fdb46972a91a6
+- contract-8637d273-rotate-signer-before-migrating | 0x8637d273285faa6794e3d4d1ca180ad52575dce6 | 0 | ok-contract | ok-contract | setSignatoryAddress(address) | 0xb6b4c7ac240b1f176c5589d064733066a83884a1
+- contract-b70bfe6b-rotate-signer-before-migrating | 0xb70bfe6ba1b2d28ca3b901be236b42f4d6da8305 | 0 | ok-contract | ok-contract | admin() | 0xdf148eac858176ee487d26abbaacbf3895080921
+- contract-bf151b7b-rotate-signer-before-migrating | 0xbf151b7be7208afb5f13040a2308bb84b55f5044 | 0 | ok-contract | ok-contract | setSigner(address) | 0x716ca912728505438eeb118db014104cc74e6f0d
+- contract-c97c01ab-rotate-signer-before-migrating | 0xc97c01ab261abeee8c633065e560cf46b09ea5a1 | 0 | ok-contract | ok-contract | 0xb80caf54 | 0xb6b4c7ac240b1f176c5589d064733066a83884a1
+- contract-d730df52-rotate-signer-before-migrating | 0xd730df52f2575da8560d02d84fe39fbf518f5497 | 0 | ok-contract | ok-contract | addRelayer(address) | 0x5d70e4dba834f82aa02258a28843eb1c9d5b394f
+- coordinator-2a607055-rotate-signer-before-migrating | 0x2a6070558151d47410ce9e72f8a3483946e5cf35 | 0 | ok-contract | ok-contract | addExecutor(address) | 0x6d1e1634e1fcc463d682123868a0567a27f2b7b6
+- crosschain-0bbc02ef-rotate-signer-before-migrating | 0x0bbc02ef7ce79a820b7edda8d5d409ae7615e636 | 0 | ok-contract | ok-contract | addNodeAddr(address[]) | 0x2a9da57ee6e79bb17b90d122f49785917d24dfd9
+- crosschainv3-118475ce-rotate-signer-before-migrating | 0x118475cebe775092149fed7a3f71e7f268cf0db4 | 0 | ok-contract | ok-contract | addNodeAddr(address[]) | 0xd99a4d39fd865068da0e7018c1bb22eaff41c7d1
+- cryptonerdz-5a192ff1-rotate-signer-before-migrating | 0x5a192ff14810ecea58b977f7479f893ae919c55d | 0 | ok-contract | ok-contract | setSignerAddress(address) | 0x772220ae1553ac5f37b3475d1312a199a840c549
+- dataexchange-d077c09a-rotate-signer-before-migrating | 0xd077c09a7e65c4cca490a776d5e395fb4fe7179a | 0 | ok-contract | ok-contract | registerNotary(address,string,string,string) | 0x0183b6ffc017ac4f767e460886291d09229a848b
+- depositsecuritymodule-710b3303-rotate-signer-before-migrating | 0x710b3303fb508a84f10793c1106e32be873c24cd | 0 | ok-contract | ok-contract | addGuardian(address,uint256) | 0x3e40d73eb977dc6a537af587d48316fee66e9c8c
+- endpoint-60322d4e-rotate-signer-before-migrating | 0x60322d4e60fde2901ddbb4a78fc9310866ba4be2 | 0 | ok-contract | ok-contract | addTransmitters(bytes32,address[]) | 0x3f97f08ddb1664fd0a3dbb8b965c9bd36d422f9b
+- ethteleportagent-e48537a2-rotate-signer-before-migrating | 0xe48537a24c42b7a9ddc67beea9e95b44f8515417 | 0 | ok-contract | ok-contract | setSignOwner(address) | 0xe97f919722226076442bd53a8c19825d179a5985
+- flexibleerc721-46f41c72-rotate-signer-before-migrating | 0x46f41c72fa68e7ed7c56e642b782cf86c5794f77 | 0 | ok-contract | ok-contract | grantRole(bytes32,address) | 0x4b227e2eb3f39d4ee23938c430821d80dc15a2d5
+- fluidpermissiongate-2db78a7c-rotate-signer-before-migrating | 0x2db78a7ce712ae4c5436d3d61676e613646f1e32 | 0 | ok-contract | ok-contract | setBotSigner(address,bool) | 0x4f6f977acdd1177dcd81ab83074855ecb9c2d49e
+- frozenerc1155-b5954965-rotate-signer-before-migrating | 0xb595496501d4e2580325abbfd626761ace7d301d | 0 | ok-contract | ok-contract | grantRole(bytes32,address) | 0x4b227e2eb3f39d4ee23938c430821d80dc15a2d5
+- holdandarbtrader-834b00d1-rotate-signer-before-migrating | 0x834b00d1964286de33bde786b420722d3ce01be6 | 0 | ok-contract | ok-contract | setSigner(address) | 0x143395428158a57d17bcd8899770460656de98e4
+- homegate-1541a01c-rotate-signer-before-migrating | 0x1541a01c407dcf88f32659d2c4a21bb5763fd2b4 | 0 | ok-contract | ok-contract | addOperator(address) | 0x4a28406ece8ffd7a91789738a5ac15dac44bfa1b
+- humanboundtokendeviceupgradeable-2c9ec5ff-rotate-signer-before-migrating | 0x2c9ec5ff70469a146de0b88f1348f5e921dc7dd0 | 0 | ok-contract | ok-contract | setServerSigner(address) | 0xf1791c554ce97d6fe66c02de42f0898361f4690d
+- humanboundtokenorbupgradeable-7228db7f-rotate-signer-before-migrating | 0x7228db7f00bc30bd77153fb11ea937541cb92f0a | 0 | ok-contract | ok-contract | setServerSigner(address) | 0xf1791c554ce97d6fe66c02de42f0898361f4690d
+- kineexchangetreasury-545a25cb-rotate-signer-before-migrating | 0x545a25cbbcb63a5b6b65af7896172629ca763645 | 0 | ok-contract | ok-contract | _changeTruthHolder(address) | 0xa6e17ae4b683ed2ee7cb7414a92bd8316f330191
+- kyccrowdsale-56a9a9b7-rotate-signer-before-migrating | 0x56a9a9b7de3f4a6ffe1f61319aa33b49ede13590 | 0 | ok-contract | ok-contract | setSignerAddress(address) | 0x7bb187351421c3affda57c7a5132e304f73167c8
+- kyccrowdsale-941b7f6d-rotate-signer-before-migrating | 0x941b7f6d2f77bf472f491d96d9fdd14c294b892a | 0 | ok-contract | ok-contract | setSignerAddress(address) | 0x7bb187351421c3affda57c7a5132e304f73167c8
+- l1nativetokenpredicate-3ca373f5-rotate-signer-before-migrating | 0x3ca373f5ecb92ac762f9876f6e773082a4589995 | 0 | ok-contract | ok-contract | toggleIsPaused(bool) | 0x3345702fea1669efa1e085610a62f89d159bc0c8
+- legiontokendistributor-bbe830d5-rotate-signer-before-migrating | 0xbbe830d5b5377c1bdedd94e87c0fb1cfd45f7555 | 0 | ok-contract | ok-contract | syncLegionAddresses() | 0x4a7aca57a685c9e893f60a716415e5e588500533
+- lendoperation-10dab7fd-rotate-signer-before-migrating | 0x10dab7fd24a298513d985c5305493733b4c1262d | 0 | ok-contract | ok-contract | updateBackendSigner(address) | 0x38207c4961fcf6af22a47cea9109120a4b31823f
+- lendoperation-35aa0e6b-rotate-signer-before-migrating | 0x35aa0e6b72a57965eef2dde4025f2bc73fd3d6be | 0 | ok-contract | ok-contract | updateBackendSigner(address) | 0xbfbaff7afe2bea4fd130c4965b6eb28bd1da4061
+- lendoperation-8733d688-rotate-signer-before-migrating | 0x8733d688edc07a036c1457fde2d1c7f8351aaf91 | 0 | ok-contract | ok-contract | updateBackendSigner(address) | 0xbfbaff7afe2bea4fd130c4965b6eb28bd1da4061
+- llamab2e-480f3caf-rotate-signer-before-migrating | 0x480f3caff1ba1476c3ca02f4bb7028c1129208b2 | 0 | ok-contract | ok-contract | updateSigner(address) | 0x0000000000ffe8b47b3e2130213b802212439497
+- medianbtcusd-e0f30cb1-rotate-signer-before-migrating | 0xe0f30cb149faadc7247e953746be9bbbb6b5751f | 0 | ok-contract | ok-contract | drop(address[]) | 0xbe8e3e3618f7474f8cb1d074a26affef007e98fb
+- minter-68f11eaf-rotate-signer-before-migrating | 0x68f11eaf81c6f9a646c343f2bb60cd62458e94c1 | 0 | ok-contract | ok-contract | addSigner(address) | 0x45702fda4b791956a4ed6fe90ea47cf33eabdbd5
+- nativerfqpool-22b1a53a-rotate-signer-before-migrating | 0x22b1a53ac4be63cdc1f47c99572290eff1edd802 | 0 | ok-contract | ok-contract | updateSigner(address,bool) | 0x30ec9aad2fd30f5c7226f1d279932be7995c6cb6
+- nftypass-46c1d006-rotate-signer-before-migrating | 0x46c1d006e1f6611825cd448e1d49cf660a2b79a1 | 0 | ok-contract | ok-contract | setSignerAddress(address) | 0x96516c18a3be6e036b364a916cefd89e8f3fa079
+- offchainresolver-0002df5c-rotate-signer-before-migrating | 0x0002df5cd440f8899344da52be33c4a970803668 | 0 | ok-contract | ok-contract | addSigner(address) | 0x0041d5c452acf9064466ea6b199d312ad5acce55
+- oldmastermemes-f7cf6747-rotate-signer-before-migrating | 0xf7cf6747c81829585f18e8021d267fd4866e5189 | 0 | ok-contract | ok-contract | setPresaleSigner(address) | 0xace2599d915d8601816b86c3f962bc7fc54eb6d0
+- otcdesk-f7f7c652-rotate-signer-before-migrating | 0xf7f7c652bd1b795c803c3e4920ed592b277ef3b8 | 0 | ok-contract | ok-contract | updateSigner(address) | 0x1bda9d0e8dbd9b1eb353c50e1470da355b3fd444
+- ownedupgradeabilityproxy-cafeac0f-rotate-signer-before-migrating | 0xcafeac0ff5da0a2777d915531bfa6b29d282ee62 | 0 | ok-contract | ok-contract | setRiSigner(address) | 0xcafea6063d4ec6b045d9676e58897c1f0882ca32
+- payment-472742d7-rotate-signer-before-migrating | 0x472742d722e32e7b75ed703f021107339bafe38c | 0 | ok-contract | ok-contract | setSigner(address) | 0x7b9ef01284d9e2f09779bfdd0509432808dc8937
+- photochromicresolver-fa6eaae4-rotate-signer-before-migrating | 0xfa6eaae48ae6c10062fd3ac85b9e422654c1cd2a | 0 | ok-contract | ok-contract | updateSignerAddress(address) | 0x2db959050b1c2859746b95af5a1f4a0cab809a37
+- pkpvalidation-29922d3c-rotate-signer-before-migrating | 0x29922d3ccb86516f6c24f89f1eb3068655ca7fa0 | 0 | ok-contract | ok-contract | addValidator(uint256,address,string) | 0x0023b71b586795ee5fa4e83e384345c1ec8bb946
+- pyxis-8259c9ee-rotate-signer-before-migrating | 0x8259c9ee33c31f169c37ca34c3abcdf1a7bf32aa | 0 | ok-contract | ok-contract | setCouponOwner(address) | 0x7708f4aa4433aad0d3f9a395591d655b58c78e80
+- quotation-00000ddb-rotate-signer-before-migrating | 0x00000ddbc92c9501c6b48fc9a9e0ef8a97ca1884 | 0 | ok-contract | ok-contract | setTimestampRepeated(uint256) | 0x5407381b6c251cfd498ccd4a1d877739cb7960b8
+- quotation-cafea284-rotate-signer-before-migrating | 0xcafea28488fdb84588a27d31ff42c4206c702a4c | 0 | ok-contract | ok-contract | 0xbb7f7018 | 0xcafea6063d4ec6b045d9676e58897c1f0882ca32
+- raincollateralcontroller-e5d3d7da-rotate-signer-before-migrating | 0xe5d3d7da4b24bc9d2fda0e206680cd8a00c0febd | 0 | ok-contract | ok-contract | updateControllerAdmin(address) | 0x6d1e1634e1fcc463d682123868a0567a27f2b7b6
+- roboheronft-dbd0c453-rotate-signer-before-migrating | 0xdbd0c4537156cd3921282a4a6446d8ac363b9f80 | 0 | ok-contract | ok-contract | transferOwnership(address) | 0x645d18c6fca6389a45799a4a09bb7bf4be535393
+- squeekcore-a2abf2b8-rotate-signer-before-migrating | 0xa2abf2b8384c2712be328d494ac48cd63152172d | 0 | ok-contract | ok-contract | pause() | 0x898f22f774b5145064c070bf39ec71f02644dbc1
+- swapescrow-d67fc2e3-rotate-signer-before-migrating | 0xd67fc2e33d73838a381b0c7fd16fe60189564d74 | 0 | ok-contract | ok-contract | setQuoteSigner(address) | 0xc3150d425b0e7eee88774703d27997aeee4cee60
+- tally-5c8e1db0-rotate-signer-before-migrating | 0x5c8e1db0a5595f8f923bc8674229209c2cf01390 | 0 | ok-contract | ok-contract | halt() | 0x4a50af9b6065f92e444681ed7a1f8b8c8248bd00
+- tarotcards-e7801065-rotate-signer-before-migrating | 0xe7801065a91aa8e472dffe893dfb29d2c3d4798a | 0 | ok-contract | ok-contract | setQuoteSigner(address) | 0x710028a55e9c7170f2ba5b95ddcd73f7a1da9f53
+- transactionrelayer-33f4baf9-rotate-signer-before-migrating | 0x33f4baf9054b5f8f3a84e9122f141929c566b84d | 0 | ok-contract | ok-contract | setDSService(uint256,address) | 0x9c838a27966863ba35c59bba89260e147bead7af
+- upgradebeaconproxy-5bae47bf-rotate-signer-before-migrating | 0x5bae47bf29f4e9b1e275c0b427b84c4daa30033a | 0 | ok-contract | ok-contract | setUpdater(address) | 0x3009c99d370b780304d2098196f1ebf779a4777a
+- valuewbtcusd-b8e21d2a-rotate-signer-before-migrating | 0xb8e21d2ad752c7fd562b95f84d61a377d7b1411a | 0 | ok-contract | ok-contract | drop(address[]) | 0x045a1b4cc48483f55e2d266a601b683ed95aaa3c
+- valuewstethusd-21e696ea-rotate-signer-before-migrating | 0x21e696ea8d94f6969fa587577a3d8a2c5be5af1b | 0 | ok-contract | ok-contract | drop(address[]) | 0x045a1b4cc48483f55e2d266a601b683ed95aaa3c
+- verifier-4d14355c-rotate-signer-before-migrating | 0x4d14355c3fc905446908d70190eadf36f34db711 | 0 | ok-contract | ok-contract | addAttester(address) | 0x5aeaf4f4f8e3692dafc75b63c17230a85969dcd5
+- visa-101eaab7-rotate-signer-before-migrating | 0x101eaab78395a0a87be2e2eb3ad68f8a113fef5f | 0 | ok-contract | ok-contract | updateSigner(address) | 0x1bda9d0e8dbd9b1eb353c50e1470da355b3fd444
+- witoracletrustabledefault-e1b5faae-rotate-signer-before-migrating | 0xe1b5faae40bfabe3af85f97e2bd9a6a172c5128c | 0 | ok-contract | ok-contract | setReporters(address[]) | 0x03232abe800d1638b30432feef300581de323a4e
+- xtoken-0cfc0240-rotate-signer-before-migrating | 0x0cfc024082c0279641f536c7ec3275aa5bc5e9e4 | 0 | ok-contract | ok-contract | _changeValidatorAddress(address) | 0xc42157f3542905665b563026bf6380ecb36a1ae7
+- zamaog-b3f2ddae-rotate-signer-before-migrating | 0xb3f2ddaed136cf10d5b228ee2eff29b71c7535fc | 0 | ok-contract | ok-contract | grantRole(bytes32,address) | 0x31bbd7a242a38372de92ca304fe29c12c90a382c
+
+## 4 no setter found: 166
+
+- contract-f95f0359-rotate-signer-before-migrating | 0xf95f0359704a66db38d159e5a99721f069f30d9c | 78031 | no-setter | no-setter
+- contract-4080eba7-rotate-signer-before-migrating | 0x4080eba7392e3a1824b5a4eba09d7307a5c51b2d | 48385 | no-setter | no-setter
+- oxideportal-cb99c58f-rotate-signer-before-migrating | 0xcb99c58fe81ae6b2cb4835e46f7b703745879042 | 44873 | no-setter | no-setter
+- shidobridge-3d64bd58-rotate-signer-before-migrating | 0x3d64bd587300af85ae54007d350bfd293dc24581 | 42686 | no-setter | no-setter
+- biddableescrow-1ce865c8-rotate-signer-before-migrating | 0x1ce865c81e76aafd2003e69acd2d196d19aac144 | 41903 | no-setter | no-setter
+- contract-ab59de42-rotate-signer-before-migrating | 0xab59de4265a8c5115a1215e61ad280be178ef0d0 | 19910 | no-setter | no-setter
+- oxideportal-2ebfee28-rotate-signer-before-migrating | 0x2ebfee284babf94869fac44bc85edb3c34e536d8 | 16738 | no-setter | no-setter
+- vault-d6810a81-rotate-signer-before-migrating | 0xd6810a81d6539b070c8867694bcc6207ce2df461 | 8596 | no-setter | no-setter
+- contract-883e3c18-rotate-signer-before-migrating | 0x883e3c18d43c8414cc22e49512b9785fb571f0c4 | 7788 | no-setter | no-setter
+- starterkit-85cef9f9-rotate-signer-before-migrating | 0x85cef9f957c644e91c081eef2e5da318458778b1 | 6010 | no-setter | no-setter
+- contract-ca0f3f92-rotate-signer-before-migrating | 0xca0f3f9200e14c07ff848ef42e2a678c2189eb24 | 5724 | no-setter | no-setter
+- orchidlottery1-6db8381b-rotate-signer-before-migrating | 0x6db8381b2b41b74e17f5d4eb82e8d5b04dda0a82 | 5609 | no-setter | no-setter
+- contract-6d0c50e0-rotate-signer-before-migrating | 0x6d0c50e0d32faca05c79cdc3cff7ec296ad1603a | 4993 | no-setter | no-setter
+- contract-258399d5-rotate-signer-before-migrating | 0x258399d5f1f80773a8c2f671653fcd00750229f7 | 4331 | no-setter | no-setter
+- contract-9b58c0b0-rotate-signer-before-migrating | 0x9b58c0b0c2c9403e03a65bf7b7a2cb71b7b25ce0 | 3989 | no-setter | no-setter
+- editions-c5f16743-rotate-signer-before-migrating | 0xc5f167436534886ad3d16b37df907598ad93c62a | 3201 | no-setter | no-setter
+- contract-ec4549ca-rotate-signer-before-migrating | 0xec4549cadce5da21df6e6422d448034b5233bfbc | 2898 | no-setter | no-setter
+- contract-9d85595f-rotate-signer-before-migrating | 0x9d85595fe4e75d9811c7c0991333ee9768891093 | 1377 | no-setter | no-setter
+- contract-999408fd-rotate-signer-before-migrating | 0x999408fd1139f8d6423d34bf728d4f82a48031a6 | 984 | no-setter | no-setter
+- contract-f4e593de-rotate-signer-before-migrating | 0xf4e593de384280adf970bd8957edca0e95a2ebe4 | 411 | no-setter | no-setter
+- contract-04f6ffe4-rotate-signer-before-migrating | 0x04f6ffe440b50d4170c836fcc59dff1ef6ca16a9 | 330 | no-setter | no-setter
+- contract-9cc1aa0a-rotate-signer-before-migrating | 0x9cc1aa0adb9809d37eecf28a1668324bed761c12 | 200 | no-setter | no-setter
+- n2merc721-ddc197b1-rotate-signer-before-migrating | 0xddc197b1ee3e11d14a3c62489266ea1d5a07862f | 180 | no-setter | no-setter
+- contract-5d11da0d-rotate-signer-before-migrating | 0x5d11da0d13f38893f23f40e83d5684d3b40bf843 | 177 | no-setter | no-setter
+- contract-79551eec-rotate-signer-before-migrating | 0x79551eecaa1da5f90ec85b47395cc33378b624d4 | 130 | no-setter | no-setter
+- contract-df97e5f2-rotate-signer-before-migrating | 0xdf97e5f22f7f1f457bc08600ea365b65b6b39bdb | 129 | no-setter | no-setter
+- contract-0aa6f298-rotate-signer-before-migrating | 0x0aa6f2988722c1f5ef8d1e2f2fbb75676093358c | 106 | no-setter | no-setter
+- contract-deb84693-rotate-signer-before-migrating | 0xdeb846935bca44c8a098cb87c5108c21b255a609 | 104 | no-setter | no-setter
+- adminupgradeabilityproxy-2e3b7d5f-rotate-signer-before-migrating | 0x2e3b7d5f7bbf2829a88cecd749eaca51551c0562 | 92 | no-setter | no-setter
+- sale1-1b3fcfe3-rotate-signer-before-migrating | 0x1b3fcfe3668151b16255f3f9190762ffe535e898 | 59 | no-setter | no-setter
+- contract-0dc6614b-rotate-signer-before-migrating | 0x0dc6614bf66f557f296ec2e7a5f112d009cc8d05 | 56 | no-setter | no-setter
+- moonpassvault-48c50973-rotate-signer-before-migrating | 0x48c509737af25c9b14efdb9c5835e44920eae59b | 55 | no-setter | no-setter
+- contract-cea9afbe-rotate-signer-before-migrating | 0xcea9afbeaddfe2dcb90e62711ee58546a8ded6c9 | 42 | no-setter | no-setter
+- contract-64e029d7-rotate-signer-before-migrating | 0x64e029d770f3b641a31b4880e2cb1323298ae358 | 24 | no-setter | no-setter
+- contract-e6e1dd9a-rotate-signer-before-migrating | 0xe6e1dd9aae13bd8b19853bd15875162ff4fdf553 | 18 | no-setter | no-setter
+- transparentupgradeableproxy-3cd129ba-rotate-signer-before-migrating | 0x3cd129ba3e64be523c7de4829da1ec40894ae88a | 8 | no-setter | no-setter
+- contract-52c2816f-rotate-signer-before-migrating | 0x52c2816fb73a7900fb23ed804083d5875f58b0d4 | 7 | no-setter | no-setter
+- contract-015414e9-rotate-signer-before-migrating | 0x015414e9d45a2c61a350c2c256c03ae9704d0518 | 6 | no-setter | no-setter
+- contract-b7bf13a0-rotate-signer-before-migrating | 0xb7bf13a02029de5c197361122127fbab48900eb5 | 5 | no-setter | no-setter
+- orderprocessorevm-1eea5653-rotate-signer-before-migrating | 0x1eea5653fce30f8aa6e34dd7cea7c19dfb77e672 | 4 | no-setter | no-setter
+- contract-d2ab97f9-rotate-signer-before-migrating | 0xd2ab97f952e380cae3c0840f44f06d17a803eb37 | 3 | no-setter | no-setter
+- multiplestakev2-4bdd0d37-rotate-signer-before-migrating | 0x4bdd0d37d1393ee36411c05aa4f2e7809e4865b8 | 3 | no-setter | no-setter
+- paytheflypro-102671c1-rotate-signer-before-migrating | 0x102671c157c4f7d12a90857291001519aa1fea73 | 3 | no-setter | no-setter
+- contract-1376addf-rotate-signer-before-migrating | 0x1376addfb28cf9505779c0104096c3a7075ad8c7 | 2 | no-setter | no-setter
+- contract-44562e40-rotate-signer-before-migrating | 0x44562e4077c98a83b410074112b4601d161b8366 | 2 | no-setter | no-setter
+- contract-c31d50ab-rotate-signer-before-migrating | 0xc31d50abc481491a0b78ffb594a25322d2747792 | 2 | no-setter | no-setter
+- contract-2f9611eb-rotate-signer-before-migrating | 0x2f9611ebd38c36bc3e06911b96b97a5174cc7fc7 | 1 | no-setter | no-setter
+- contract-8cdf95fb-rotate-signer-before-migrating | 0x8cdf95fbd7cff3400ab2eced32848df32ae1f5cd | 1 | no-setter | no-setter
+- contract-a43f9da6-rotate-signer-before-migrating | 0xa43f9da6d516c79ffcc793119283ca7bf682022a | 1 | no-setter | no-setter
+- contract-ca3dad26-rotate-signer-before-migrating | 0xca3dad26b05c3afef9a5d8a53b51d7638a51ad3f | 1 | no-setter | no-setter
+- allocatedcrowdsale-d2cd43c4-rotate-signer-before-migrating | 0xd2cd43c4f6a6fa7bdfa44ee5bc486bae34f9a2aa | 0 | no-setter | no-setter
+- artistv2-597c5b98-rotate-signer-before-migrating | 0x597c5b98c20d777d0910c5b8499e92a81ebcf37b | 0 | no-setter | no-setter
+- attnlaunchpad-1c4a2e9e-rotate-signer-before-migrating | 0x1c4a2e9e43527cf1afe75f599d6aa237439f130a | 0 | no-setter | no-setter
+- authregistry-2f75ba58-rotate-signer-before-migrating | 0x2f75ba58ab7ac6e627cbe1cfbb14a1ababc59116 | 0 | no-setter | no-setter
+- authregistry-7363ffc0-rotate-signer-before-migrating | 0x7363ffc0c3e993cb4f8d2e9df9c8c9ad6bb54feb | 0 | no-setter | no-setter
+- bankrolllending-58bcba35-rotate-signer-before-migrating | 0x58bcba35086251a1a0d357837a3b2f7479590983 | 0 | no-setter | no-setter
+- candidecheckout-f1fa6c35-rotate-signer-before-migrating | 0xf1fa6c355e52581974bf743a634b58c1da91a213 | 0 | no-setter | no-setter
+- companionnft-d2c710a1-rotate-signer-before-migrating | 0xd2c710a1934a15ab62facacaae90f8e71f2c8543 | 0 | no-setter | no-setter
+- configurableguildrewardnft-015f4aee-rotate-signer-before-migrating | 0x015f4aee4659272bf2adf56e62b8ae94aa189acf | 0 | no-setter | no-setter
+- contract-00000000008d-rotate-signer-before-migrating | 0x00000000008dc0dd5448646392332af924e2aa14 | 0 | no-setter | no-setter
+- contract-0309dbd4-rotate-signer-before-migrating | 0x0309dbd4658c0fbf14e8e59fa5dd1849d2e50e5e | 0 | no-setter | no-setter
+- contract-06440916-rotate-signer-before-migrating | 0x064409168198a7e9108036d072ef59f923dedc9a | 0 | no-setter | no-setter
+- contract-08052cfd-rotate-signer-before-migrating | 0x08052cfd0225e8ca1796ff5ec3d1384011f9af83 | 0 | no-setter | no-setter
+- contract-17fdafb4-rotate-signer-before-migrating | 0x17fdafb44736e7a88348fc560d8b738da73d8f68 | 0 | no-setter | no-setter
+- contract-1d739f78-rotate-signer-before-migrating | 0x1d739f78446ce0efda2aaa253c5b90c93d94d66c | 0 | no-setter | no-setter
+- contract-2238f90f-rotate-signer-before-migrating | 0x2238f90f51ab021c06cb28bd98f5f1ce04cbdf5c | 0 | no-setter | no-setter
+- contract-227be0f8-rotate-signer-before-migrating | 0x227be0f88ecb7899a0e6e0347888b909d622c8e1 | 0 | no-setter | no-setter
+- contract-22a73e87-rotate-signer-before-migrating | 0x22a73e87fee050ac62f12e88aa0ce7fb67372aec | 0 | no-setter | no-setter
+- contract-2875e488-rotate-signer-before-migrating | 0x2875e488533165a08a34372f876c0d892bf7c33f | 0 | no-setter | no-setter
+- contract-2d28272e-rotate-signer-before-migrating | 0x2d28272ebfb04f21a675e9955df09507c6b28b25 | 0 | no-setter | no-setter
+- contract-2f2370bc-rotate-signer-before-migrating | 0x2f2370bc4e33c4cd8f21ece6327b58365f9b843e | 0 | no-setter | no-setter
+- contract-304eddbe-rotate-signer-before-migrating | 0x304eddbe69db7539d0f8d3538a1fae5fd3ab52c9 | 0 | no-setter | no-setter
+- contract-321c67ff-rotate-signer-before-migrating | 0x321c67ff4c3d313565131f67568bb6c12fb42ef7 | 0 | no-setter | no-setter
+- contract-384fe3d2-rotate-signer-before-migrating | 0x384fe3d260acaf82d3e7fe1a66eba6bfc1537107 | 0 | no-setter | no-setter
+- contract-44765433-rotate-signer-before-migrating | 0x447654338fba13ce25988cc576b2903ac7cdcec3 | 0 | no-setter | no-setter
+- contract-45cbe169-rotate-signer-before-migrating | 0x45cbe1696e4ed4b23840947919891732f2423826 | 0 | no-setter | no-setter
+- contract-4c385a9d-rotate-signer-before-migrating | 0x4c385a9d049df669aef0ebfa0abb5f5ce08e6e32 | 0 | no-setter | no-setter
+- contract-4cc29101-rotate-signer-before-migrating | 0x4cc291016c2d771e77cce5682c5648b6ac162fe6 | 0 | no-setter | no-setter
+- contract-4f7bda55-rotate-signer-before-migrating | 0x4f7bda55fe429c2de625b843e77d9bb8d450fad7 | 0 | no-setter | no-setter
+- contract-50df3a9f-rotate-signer-before-migrating | 0x50df3a9f91c66f323e7fdacb93bb8dc234aaf70d | 0 | no-setter | no-setter
+- contract-54a6543e-rotate-signer-before-migrating | 0x54a6543e748221aac10b43a5eb2964ad018ccc23 | 0 | no-setter | no-setter
+- contract-5690fe8c-rotate-signer-before-migrating | 0x5690fe8c34fe8804ec3a80b2e76c342142452c4d | 0 | no-setter | no-setter
+- contract-60cc6ab3-rotate-signer-before-migrating | 0x60cc6ab378949475a3bc8fe463682d458c0bfe59 | 0 | no-setter | no-setter
+- contract-64bb3b15-rotate-signer-before-migrating | 0x64bb3b15f1fb516c6a73f832c2ceea0476efaa88 | 0 | no-setter | no-setter
+- contract-64f4fcfb-rotate-signer-before-migrating | 0x64f4fcfb8377deaabf334ed42ac113e6813a55d0 | 0 | no-setter | no-setter
+- contract-65d0096c-rotate-signer-before-migrating | 0x65d0096c53527dbf5281ce944da511bfa168e491 | 0 | no-setter | no-setter
+- contract-6b21eacd-rotate-signer-before-migrating | 0x6b21eacd03ceed6b7914794bb2e483905586861d | 0 | no-setter | no-setter
+- contract-6ed1a0ad-rotate-signer-before-migrating | 0x6ed1a0ad2ada9801531e27a5369f8d17fb08a662 | 0 | no-setter | no-setter
+- contract-7592e2f2-rotate-signer-before-migrating | 0x7592e2f251a7f7da27211625d652092769f43a60 | 0 | no-setter | no-setter
+- contract-7672466b-rotate-signer-before-migrating | 0x7672466b988f93ed311ee35d8a33add06f915404 | 0 | no-setter | no-setter
+- contract-7d021a9a-rotate-signer-before-migrating | 0x7d021a9a50f09fcb6c5a0105ffd25eb957589935 | 0 | no-setter | no-setter
+- contract-80e8ee51-rotate-signer-before-migrating | 0x80e8ee519fdbfd4975fd57c2d8f1f0b94ea02c39 | 0 | no-setter | no-setter
+- contract-829f3eb4-rotate-signer-before-migrating | 0x829f3eb4ca4f7519228a79f5b0cdc45b4e58d40c | 0 | no-setter | no-setter
+- contract-8ed832ce-rotate-signer-before-migrating | 0x8ed832ced651aa0684bab220652f433863f2e109 | 0 | no-setter | no-setter
+- contract-8fa38b0a-rotate-signer-before-migrating | 0x8fa38b0a1c6cc0ddaddf4da8fd54d3cea1266a77 | 0 | no-setter | no-setter
+- contract-95f41f9f-rotate-signer-before-migrating | 0x95f41f9fcf2dead1a7d2efde6f8a5d8ad3a96028 | 0 | no-setter | no-setter
+- contract-99928d74-rotate-signer-before-migrating | 0x99928d74b065cbf119c0e4386d292447c4e44594 | 0 | no-setter | no-setter
+- contract-9d3f4f44-rotate-signer-before-migrating | 0x9d3f4f44ca6eb2b57ae42fa32bc464809c85bb53 | 0 | no-setter | no-setter
+- contract-9edd2915-rotate-signer-before-migrating | 0x9edd29151ccfbc5417e618757cfe9139d2431224 | 0 | no-setter | no-setter
+- contract-a3d4d7df-rotate-signer-before-migrating | 0xa3d4d7df3988d48c48728787cb5910a8a4cc4d26 | 0 | no-setter | no-setter
+- contract-a70cdb69-rotate-signer-before-migrating | 0xa70cdb69842c32dcc61357b61b7d0c7270a78689 | 0 | error | no-setter
+- contract-aea4fa94-rotate-signer-before-migrating | 0xaea4fa9451f527d5f36e65f833d88dbb56a0c264 | 0 | no-setter | no-setter
+- contract-b78509ea-rotate-signer-before-migrating | 0xb78509ea22143e0753054478d67e2d765903da82 | 0 | no-setter | no-setter
+- contract-b9c6d2fd-rotate-signer-before-migrating | 0xb9c6d2fd321a899de14e71ae8abeb0da0fef5f68 | 0 | no-setter | no-setter
+- contract-c1cdefc8-rotate-signer-before-migrating | 0xc1cdefc8833ab00cc73821a7e36fe2f3923e16c8 | 0 | no-setter | no-setter
+- contract-c7b7df03-rotate-signer-before-migrating | 0xc7b7df036b34fb562e625b00417bdd16155ae186 | 0 | no-setter | no-setter
+- contract-d7259ac2-rotate-signer-before-migrating | 0xd7259ac28bfbc26555a5cbafac117af20fe0233b | 0 | no-setter | no-setter
+- contract-e11bcc9f-rotate-signer-before-migrating | 0xe11bcc9fd55b3957d4a45280ff5d379929a9e9da | 0 | no-setter | no-setter
+- contract-f64688f1-rotate-signer-before-migrating | 0xf64688f1e79efe4742b4e19a58d1ab8700d66704 | 0 | no-setter | no-setter
+- cosmoarena-13209381-rotate-signer-before-migrating | 0x13209381c5cc899303fb26559022167cbdeb1797 | 0 | no-setter | no-setter
+- deathplanet-d783da69-rotate-signer-before-migrating | 0xd783da699790969988889b05cdcb4ee76d0f1250 | 0 | no-setter | no-setter
+- depositwithdrawvault-80146710-rotate-signer-before-migrating | 0x80146710089c5c709a045933731543838c3dfeaf | 0 | no-setter | no-setter
+- ecdsavalidator-9895a7b3-rotate-signer-before-migrating | 0x9895a7b30a9dfcfbb1cd8f41595d2ad15fdcc9c3 | 0 | no-setter | no-setter
+- eeseerewards-4968cc61-rotate-signer-before-migrating | 0x4968cc611e0ea633bfd8e42f860bc449c2993d75 | 0 | no-setter | no-setter
+- eip712coordinator-a612fca4-rotate-signer-before-migrating | 0xa612fca4652ef94ae3d0e0aefedb1932c5f1b61d | 0 | no-setter | no-setter
+- eip712typeddatasafemodule-846d961b-rotate-signer-before-migrating | 0x846d961b1627212e070e0ece95f2251e73b53239 | 0 | no-setter | no-setter
+- escrowbatch-0e42035d-rotate-signer-before-migrating | 0x0e42035d8778b89c87aa289a13e53470fa58e33d | 0 | no-setter | no-setter
+- eternalstorageproxy-bedbf2d0-rotate-signer-before-migrating | 0xbedbf2d05237af8595039760d14fec731c78ac62 | 0 | no-setter | no-setter
+- eternalstorageproxy-c071da49-rotate-signer-before-migrating | 0xc071da49b664fb8353d9554e09d8a2e010447a8c | 0 | no-setter | no-setter
+- foreignbridgeerctonative-6682d90e-rotate-signer-before-migrating | 0x6682d90e4d291056df976ec102e27d69210ef036 | 0 | no-setter | no-setter
+- foreignswap-12e54c74-rotate-signer-before-migrating | 0x12e54c7408ac4d8885070ed7b379fe615e71c2d1 | 0 | no-setter | no-setter
+- fullsigneduw-b259d026-rotate-signer-before-migrating | 0xb259d0267cdf1852714f6a3037551fd577170cf0 | 0 | no-setter | no-setter
+- gem721mint-36b98602-rotate-signer-before-migrating | 0x36b98602fc86dfd32d3bc79b402971380e492235 | 0 | no-setter | no-setter
+- helper-b7600dfe-rotate-signer-before-migrating | 0xb7600dfe45c64f31b49df345e0e4cd2a0cfb6d28 | 0 | no-setter | no-setter
+- indeliblegenerative-1050aead-rotate-signer-before-migrating | 0x1050aeada3f1dcd585c75d4a6ba51afb1a1d2830 | 0 | no-setter | no-setter
+- janitorsnft-21485993-rotate-signer-before-migrating | 0x21485993acfb771113eb7f436fa8f21bbe86282f | 0 | no-setter | no-setter
+- kmsgeneration-f102cc9a-rotate-signer-before-migrating | 0xf102cc9a9d2174630c394f5b7b7d63104e348daa | 0 | no-setter | no-setter
+- kosmyk-cash-bfc19b28-rotate-signer-before-migrating | 0xbfc19b281549e8c191e3f03de3cbc1ab5e7bd84f | 0 | no-setter | no-setter
+- liquiditypoolstablecoin-a8d2c9c9-rotate-signer-before-migrating | 0xa8d2c9c9453e61e3ca961512403d388dee0a3672 | 0 | no-setter | no-setter
+- loadarcadecups-d033bd0c-rotate-signer-before-migrating | 0xd033bd0ca003016611866509064a5bc8c8f1dae1 | 0 | no-setter | no-setter
+- loyaltycard-5828af42-rotate-signer-before-migrating | 0x5828af4270f29479c934e6d5eef2ee05b583f4cf | 0 | no-setter | no-setter
+- marketplace-62e1f5b7-rotate-signer-before-migrating | 0x62e1f5b76addff5d3b3f00c4b3bf83be5fa9a937 | 0 | no-setter | no-setter
+- mevbot-beefbabe-rotate-signer-before-migrating | 0xbeefbabeea323f07c59926295205d3b7a17e8638 | 0 | no-setter | no-setter
+- mintedtokencappedcrowdsale-5dc14eb6-rotate-signer-before-migrating | 0x5dc14eb6679293d26a3013952d9192187920c21e | 0 | no-setter | no-setter
+- movernft1v2-0769747d-rotate-signer-before-migrating | 0x0769747d4cac06bc2320e0bb1efb31d53fa0aaa1 | 0 | no-setter | no-setter
+- mystikonft-4d1bf08f-rotate-signer-before-migrating | 0x4d1bf08fda1defa9d4d1668d84ef708aabef3197 | 0 | no-setter | no-setter
+- n2merc1155-72e9b2f7-rotate-signer-before-migrating | 0x72e9b2f7844ea1066090bde25f4805e3235f5e6f | 0 | no-setter | no-setter
+- nexushub-0a415a04-rotate-signer-before-migrating | 0x0a415a04823ffa5437b3bc7f7546333ebcc9610b | 0 | no-setter | no-setter
+- nutsdaonftminter-09ed21e7-rotate-signer-before-migrating | 0x09ed21e7580eb6162cf51aa521732b1b734b8f5b | 0 | no-setter | no-setter
+- offchainresolver-508f2eae-rotate-signer-before-migrating | 0x508f2eae915b6f0a798af88b65f91163393d908f | 0 | no-setter | no-setter
+- otcloans-ae640ed5-rotate-signer-before-migrating | 0xae640ed5a9ab33efe7f15c84cfa3a03bd918c499 | 0 | no-setter | no-setter
+- oxideportal-4a29c4b0-rotate-signer-before-migrating | 0x4a29c4b0ed569621f0b38aa2ef7633a950207bdf | 0 | no-setter | no-setter
+- paymentprocessor-9a1d00be-rotate-signer-before-migrating | 0x9a1d00bed7cd04bcda516d721a596eb22aac6834 | 0 | no-setter | no-setter
+- propammethereumfront-48c6efab-rotate-signer-before-migrating | 0x48c6efab497eec8501483ceb23b6623f626d8371 | 0 | no-setter | no-setter
+- propammethereumfront-72bcf593-rotate-signer-before-migrating | 0x72bcf59370f5404b392b71fb737464eda4e3f3ab | 0 | no-setter | no-setter
+- protocolconfig-26811da5-rotate-signer-before-migrating | 0x26811da5bb417abb9b52de90931955ef25fb28b0 | 0 | no-setter | no-setter
+- proxy-00000000-rotate-signer-before-migrating | 0x000000000004598d17aad017bf0734a364c5588b | 0 | no-setter | no-setter
+- relay-5a2eb0cd-rotate-signer-before-migrating | 0x5a2eb0cdb4aa8253924a488a77edfd24bb64407f | 0 | no-setter | no-setter
+- rollup-603bb2c0-rotate-signer-before-migrating | 0x603bb2c05d474794ea97805e8de69bccfb3bca12 | 0 | no-setter | no-setter
+- rollup-91ff8bbd-rotate-signer-before-migrating | 0x91ff8bbd8ebb07893010d50a48a1609e5ebd8e34 | 0 | no-setter | no-setter
+- rollup-e37a2663-rotate-signer-before-migrating | 0xe37a2663cc9c119ba41572c40fab0bbb23a5402f | 0 | no-setter | no-setter
+- romiddleescrow-3f8ecd78-rotate-signer-before-migrating | 0x3f8ecd78ef874edf838c6ee3af7362974e5cc4b1 | 0 | no-setter | no-setter
+- saleprogram-1ce5c9ad-rotate-signer-before-migrating | 0x1ce5c9ad99000409e686218176ea4b49d7d6bc50 | 0 | no-setter | no-setter
+- securitizeonramp-c793b331-rotate-signer-before-migrating | 0xc793b33120e5b74b601b00af8fe2d30167ceb923 | 0 | no-setter | no-setter
+- signedzone-000056f7-rotate-signer-before-migrating | 0x000056f7000000ece9003ca63978907a00ffd100 | 0 | no-setter | no-setter
+- slashingproposer-8a36b8f2-rotate-signer-before-migrating | 0x8a36b8f2ca71d8d8bd98e03ebf8b4d0939daf0ba | 0 | no-setter | no-setter
+- slashingproposer-a2ff1bf7-rotate-signer-before-migrating | 0xa2ff1bf784d6b1d7ba1bfd67c3538b85f9f85295 | 0 | no-setter | no-setter
+- spaceport-e1e8f7c0-rotate-signer-before-migrating | 0xe1e8f7c0f15e8d5f9f09023695368981b27d7357 | 0 | no-setter | no-setter
+- swap-c115114b-rotate-signer-before-migrating | 0xc115114b90d9ce90197860d4bfa21f4a47392990 | 0 | no-setter | no-setter
+- tallyslashingproposer-7a318c3d-rotate-signer-before-migrating | 0x7a318c3daa9f21f8fc8238c65755eb0394fbf189 | 0 | no-setter | no-setter
+- thresholdsigningmultisig-1b189b5c-rotate-signer-before-migrating | 0x1b189b5c7b6316839f3cad2576197424ca580743 | 0 | no-setter | no-setter
+- thresholdsigningmultisig-520abdf3-rotate-signer-before-migrating | 0x520abdf324eac526a66c7a53a172efc998f0a3a8 | 0 | no-setter | no-setter
+- universe-ee70131a-rotate-signer-before-migrating | 0xee70131a58354a7449a46d65c025a8767109b94d | 0 | no-setter | no-setter
+- valueethusd-d1e6aae6-rotate-signer-before-migrating | 0xd1e6aae6c1d4c050c0763591150c5a90295c2fbe | 0 | no-setter | no-setter
+- vault-21ad2240-rotate-signer-before-migrating | 0x21ad2240a4f8e5ca93ee0783dce1cfc8e7d01abd | 0 | no-setter | no-setter
+- vortexbridge-a740fc61-rotate-signer-before-migrating | 0xa740fc6150a1288a5ef23d2f1e1ca6fa4e3ebe17 | 0 | no-setter | no-setter
+
+## 5 other (run needed arguments or signer code; signature-like revert; possible own wallet): 11
+
+- maskhumanv2-6d77496b-rotate-signer-before-migrating | 0x6d77496b7c143d183157e8b979e47a0a0180e86b | 953 | own-wallet?:setSignerAddress | ok-sigcode | setSignerAddress(address) | 0x32f4b63a46c1d12ad82cabc778d75abf9889821a
+- erc1155normal-3249dfc8-rotate-signer-before-migrating | 0x3249dfc80841c136ce5dc9c1b0d511f628b72b27 | 1 | args+sigcode | args | setPhaseCondition(uint256,bytes,bytes) | 0x1944c091f3889eac7e0d9a36fd57d5f893ef777c
+- contract-1ad8acbd-rotate-signer-before-migrating | 0x1ad8acbdb3670c72645b54a7df55dcf70bce057a | 0 | args+sigcode | args | out(bytes16,address,uint256,uint256,address,bytes,bytes[]) | 0xd0b149352e4bd7c956362f39e4a8373ea43812e1
+- contract-b607faf1-rotate-signer-before-migrating | 0xb607faf1ed5cc566fc1d705497b14dec71fc72cf | 0 | args+sigcode | args | setRenderer(address,bytes) | 0x7f5a0a6847fd0fa05c13cbc02f435047b429e37c
+- ecdsacertificateverifier-d0930ee9-rotate-signer-before-migrating | 0xd0930ee96d07de4f9d493c259232222e46b6ec25 | 0 | args+sigcode | args | registerKey(address,(address,uint32),bytes,bytes) | 0x8b9566ada63b64d1e1dcf1418b43fd1433b72444
+- governanceadmin-661e14a4-rotate-signer-before-migrating | 0x661e14a43173191d65951fbf7285749f416cbc8c | 0 | own-wallet?:setValidatorContract | ok-sigcode | grantRole(bytes32,address) | 0x2da02ac5f19ae362a4121718d990e655eb628d96
+- idoservice-65af3f7b-rotate-signer-before-migrating | 0x65af3f7b0a2b68d6696cd7e81977d8b48273429a | 0 | args+sigcode | args | setPhaseCondition(bytes,bytes) | 0xbd44e4086b4356718bd1b0f887c90bd6b35b3ab1
+- l1pool-234f7b25-rotate-signer-before-migrating | 0x234f7b256c1a05dd6fd1340addf565c6404a2a3e | 0 | args, signature-like revert | args | updateSigners(address[]) | 0x22c89137525b593dd2a18434348b550ffa5984fe
+- liquoricesettlement-43dcd658-rotate-signer-before-migrating | 0x43dcd6586e6209ee7235a21bdc4aa301e5bc44e8 | 0 | args+sigcode | args | settleSingle(address,(string,uint256,address,address,address,address,uint256,uint256,uint256,uint256,address),(uint8,uin | 0x3ededaa6eea9c17e1a01b2a824e9bcaa102b7ad1
+- pool-contract-18491abd-rotate-signer-before-migrating | 0x18491abd1a2cd498a85a241944787f14e9f73f79 | 0 | args+sigcode | args | acceptOffer(bytes,uint256,bytes) | 0x62552b70b59c37b180fb613d7079c562da6dcff9
+- tellordatabridge-ffa3393b-rotate-signer-before-migrating | 0xffa3393be1e4b442fff6cd0df0794b0031e9cf65 | 0 | args+sigcode | args | guardianResetValidatorSet(uint256,uint256,bytes32) | 0x39e419ba25196794b595b2a595ea8e527ddc9856
