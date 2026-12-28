@@ -6,7 +6,7 @@ from eth_utils import keccak
 from eth_abi import encode
 OUT=sys.argv[1]; IDS=sys.argv[2] if len(sys.argv)>2 else None; ELOCK=threading.Lock()
 U='http://127.0.0.1:8645'; FX='/tmp/wt6053/fixed/'; SRC='/tmp/rotsrc/'; os.makedirs(SRC,exist_ok=True)
-NEW='0x'+'5a'*19+'11'; ST='0x'+'77'*19+'13'; KEY=os.environ.get('ETHERSCAN_API_KEY','')
+NEW='0x'+'5a'*19+'11'; ST='0x'+'77'*19+'13'; KEY=os.environ.get('SRC_API_KEY','')
 DEAD={'0x'+'0'*40,'0x'+'0'*36+'dead','0x'+'0'*39+'1','0x'+'dead'*10}
 def post(url,body):
     r=urllib.request.Request(url,json.dumps(body).encode(),{'Content-Type':'application/json'}); return json.load(urllib.request.urlopen(r,timeout=60))
@@ -76,14 +76,14 @@ def web(url):
             time.sleep(5*(k+1))
         except Exception: time.sleep(5*(k+1))
     raise Down('web')
-ES=lambda q:f'https://api.routescan.io/v2/network/mainnet/evm/1/etherscan/api?{q}'
+ES=lambda q:os.environ['SRC_API_URL']+'?'+q
 def es(q):
     for k in range(5):
         with ELOCK: x=web(ES(q)); time.sleep(0.35)
         if x is None: return None
         if isinstance(x.get('result'),str) and re.search('rate limit|invalid api',x['result'],re.I): time.sleep(2*(k+1)); continue
         return x.get('result')
-    raise Down('etherscan')
+    raise Down('source api')
 def src(a):
     p=SRC+a+'.gz'
     if os.path.exists(p): return json.load(gzip.open(p))
@@ -102,7 +102,7 @@ def src(a):
                 except Exception: abi=[]
                 d=dict(s=S,abi=abi); json.dump(d,gzip.open(p,'wt')); return d
         except Exception: pass
-    d=web(f'https://sourcify.dev/server/v2/contract/1/{a}?fields=sources,abi')
+    d=web(os.environ['SRC_V2_URL'].format(a=a))
     if d and d.get('sources'): d=dict(s={k:v['content'] for k,v in d['sources'].items()},abi=d.get('abi') or [])
     else:
         r=es(f'module=contract&action=getsourcecode&address={a}'); x=r[0] if isinstance(r,list) and r else {}
