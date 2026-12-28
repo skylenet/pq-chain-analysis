@@ -5,7 +5,7 @@ from concurrent.futures import ThreadPoolExecutor
 from eth_utils import keccak
 from eth_abi import encode
 OUT=sys.argv[1]; IDS=sys.argv[2] if len(sys.argv)>2 else None; ELOCK=threading.Lock()
-U='http://127.0.0.1:8645'; FX='/tmp/wt6053/fixed/'; SRC='/tmp/rotsrc/'; os.makedirs(SRC,exist_ok=True)
+U=os.environ['ETH_RPC_URL']; FX='/tmp/wt6053/fixed/'; SRC='/tmp/rotsrc/'; os.makedirs(SRC,exist_ok=True)
 NEW='0x'+'5a'*19+'11'; ST='0x'+'77'*19+'13'; KEY=os.environ.get('SRC_API_KEY','')
 DEAD={'0x'+'0'*40,'0x'+'0'*36+'dead','0x'+'0'*39+'1','0x'+'dead'*10}
 def post(url,body):
