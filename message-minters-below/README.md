@@ -19,3 +19,9 @@ Not run: other routes, a pause by the team, and a sale of the tokens.
 - HERA and EMP, tokens on LayerZero's first endpoint that take messages through ReceiveUln301: the test keys sign the packet's header and payload in the verifiers' place, and the route's executor commits it. The message states its amount in the token's shared units, so a first message of one unit shows what one unit mints there; the last message asks for the whole supply. The same packet with one verifier missing is refused.
 
 All five pass.
+
+## The third batch (`run-3.txt`)
+
+`MintersBelow3.t.sol` runs the first batch's test on eleven more LayerZero v2 contracts, each from the route of its last delivery. Ten mint as many tokens as their token had at the block, and all eleven refuse the message one verifier short. SBC's adapter `0xb9d852a3` does not mint: its token refuses it because the adapter no longer holds the token's minter role.
+
+All eleven pass.
