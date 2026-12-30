@@ -25,3 +25,7 @@ All five pass.
 `MintersBelow3.t.sol` runs the first batch's test on eleven more LayerZero v2 contracts, each from the route of its last delivery. Ten mint as many tokens as their token had at the block, and all eleven refuse the message one verifier short. SBC's adapter `0xb9d852a3` does not mint: its token refuses it because the adapter no longer holds the token's minter role.
 
 All eleven pass.
+
+## SBC with its minter role granted again (`run-4.txt`)
+
+`MintersBelow4.t.sol` has SBC's token admin `0xb180f980` grant the token's minter role back to the adapter `0xb9d852a3`, which lost it at block 26,608,597. Then it runs the first batch's test. The forged message mints as many SBC as exist, and the message one verifier short is refused.

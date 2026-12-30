@@ -1,0 +1,27 @@
+## SBC 0xb9d852a3f9b3a82e243faab0272604102a111e1a, its token's admin grants the minter role again, then a message from LayerZero chain id 30168
+[PASS] test_b9d852a3() (gas: 1761485)
+Logs:
+  token admin granted the minter role again: 0xb180F98037A63A3dCa66b6B4DdbF250265b65110
+  supply, whole tokens: 524107
+  held, whole tokens: 0
+  required: 2
+  optional needed: 0
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+  one verifier short: refused
+  held, whole tokens: 0
+  required: 2
+  optional needed: 0
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+    DVN forged: 0xD56e4eAb23cb81f43168F9F45211Eb027b9aC7cc
+      quorum: 2
+  signer keys forged: 2
+  every verifier forged from keys: 1
+  forger got, whole tokens: 524107
+  RAW GOT: 524107843861000000000000
+  supply grew, raw: 524107843861000000000000
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 9.56s (7.06s CPU time)
+
+Ran 1 test suite in 9.57s (9.56s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
