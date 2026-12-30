@@ -16,6 +16,6 @@ Not run: other routes, a pause by the team, and a sale of the tokens.
 
 - Veda's LayerZero teller of liquidBeraETH: its message is one word, the share amount shifted 160 bits and the receiver. The forged message asks for as many shares as exist.
 - xSolvBTC's LayerZero adapter `0x94dabd84`, which has no sender on any chain: the test has its owner set one for chain 30377 again, then forges as above. A second test shows that without that step no sender is set.
-- HERA and EMP, tokens on LayerZero's first endpoint that take messages through ReceiveUln301: the test keys sign the packet's header and payload in the verifiers' place, and the route's executor commits it. The same packet with one verifier missing is refused.
+- HERA and EMP, tokens on LayerZero's first endpoint that take messages through ReceiveUln301: the test keys sign the packet's header and payload in the verifiers' place, and the route's executor commits it. The message states its amount in the token's shared units, so a first message of one unit shows what one unit mints there; the last message asks for the whole supply. The same packet with one verifier missing is refused.
 
 All five pass.

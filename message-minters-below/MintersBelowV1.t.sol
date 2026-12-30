@@ -48,14 +48,14 @@ interface Vt { function vault() external view returns (address); }
 contract MintersBelowV1 is Lz {
     E1 constant EP1 = E1(0x66A71Dcef29A0fFBDBE3c6a460a3B5BC225Cd675); address constant U301 = 0x245B6e8FFE9ea5Fc301e32d16F66bD4C2123eEfC;
     struct Pk { bytes hd; bytes32 g; bytes m; bytes32 ph; }
-    function pkt(address app, uint16 cid, uint256 want) internal view returns (Pk memory k) {
+    function pkt(address app, uint16 cid, uint64 sd) internal view returns (Pk memory k) {
         bytes memory path = V1(app).trustedRemoteLookup(cid); require(path.length == 40, "no trusted remote");
-        uint64 n = EP1.getInboundNonce(cid, path) + 1; uint256 rate = 10 ** (uint256(T(app).decimals()) - V1(app).sharedDecimals());
-        k.m = abi.encodePacked(uint8(0), bytes32(uint256(uint160(ME))), uint64(want / rate)); k.g = keccak256(abi.encodePacked("pq", app, n));
+        uint64 n = EP1.getInboundNonce(cid, path) + 1;
+        k.m = abi.encodePacked(uint8(0), bytes32(uint256(uint160(ME))), sd); k.g = keccak256(abi.encodePacked("pq", app, n));
         k.hd = abi.encodePacked(uint8(1), n, uint32(cid), bytes32(uint256(uint160(bytes20(path)))), uint32(101), bytes32(uint256(uint160(app))));
         k.ph = keccak256(abi.encodePacked(k.g, k.m)); }
-    function v1(address app, uint16 cid, uint256 want, bool short_) internal returns (uint256) {
-        Pk memory k = pkt(app, cid, want); Ul memory u = U1(U301).getUlnConfig(app, cid); address[] memory c = chosen(u);
+    function v1(address app, uint16 cid, uint64 sd, bool short_) internal returns (uint256) {
+        Pk memory k = pkt(app, cid, sd); Ul memory u = U1(U301).getUlnConfig(app, cid); address[] memory c = chosen(u);
         emit log_named_uint("required", u.r.length); emit log_named_uint("optional needed", u.ot); keys = 0;
         for (uint256 i; i < c.length - (short_ ? 1 : 0); i++) require(forgeDvn(c[i], U301, k.hd, k.ph), "not a DVN");
         return commit(app, cid, k, short_); }
@@ -65,7 +65,10 @@ contract MintersBelowV1 is Lz {
         if (short_) { require(!ok, "one verifier short passed"); emit log("one verifier short: refused"); return 0; }
         if (!ok) { emit log_named_bytes("commit refused", e); return 0; }
         uint256 got = t.balanceOf(ME) - b; emit log_named_uint("forger got, whole tokens", got / 10 ** t.decimals()); return got; }
-    function goV1(address app, uint16 cid) internal { T t = T(app); uint256 s = t.totalSupply(); emit log_named_uint("supply, whole tokens", s / 10 ** t.decimals()); v1(app, cid, 1e18, true); uint256 g = v1(app, cid, s, false); emit log_named_uint("RAW GOT", g); emit log_named_uint("supply grew, raw", t.totalSupply() - s); require(g > 0, "nothing minted"); }
+    // The message states an amount in the token's shared decimals; a first message of one unit shows what one unit mints here.
+    function goV1(address app, uint16 cid) internal { T t = T(app); uint256 s = t.totalSupply(); emit log_named_uint("supply, whole tokens", s / 10 ** t.decimals());
+        v1(app, cid, 1, true); uint256 unit = v1(app, cid, 1, false); emit log_named_uint("one shared unit mints, raw", unit); require(unit > 0, "nothing minted");
+        uint256 s1 = t.totalSupply(); uint256 g = v1(app, cid, uint64(s / unit), false); emit log_named_uint("RAW GOT", g); emit log_named_uint("supply grew, raw", t.totalSupply() - s1); require(g > 0, "nothing minted"); }
     function test_a2c2c937() public { goV1(0xA2c2C937333165d4c5f2dC5f31a43E1239FeCfeB, 151); }
     function test_39d5313c() public { goV1(0x39D5313C3750140E5042887413bA8AA6145a9bd2, 184); }
 }
