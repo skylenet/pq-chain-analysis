@@ -283,7 +283,13 @@ sources:
   date: 2026-12-15
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2c54d-9923-7368-a5bb-fd11998505f2, DeepSeek"
+  date: 2026-12-30
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Paused at 26,699,415 and 26,740,000; seven plain keys hold pause role 2, only the 4-of-7 Safe holds unpause role 3; CREATE2 account addresses are known before creation, so a pause can strand funds."
+  claims: "febc5daafae1fd541a130ae252e1e14cbe391d1e2128a65f48d92d926d8077f5"
 related:
 - ics26router-3af13430-proof-signatures
 - sp1ics07tendermint-4bb8a05d-proof-signatures
