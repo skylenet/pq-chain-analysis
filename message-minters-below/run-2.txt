@@ -1,0 +1,103 @@
+## xSolvBTC 0x94dabd84cd36c4d364fcdd5cdabf41e73dbc99e6, its owner sets a sender for LayerZero chain id 30377 again, then a message from it
+[PASS] test_94dabd84() (gas: 1636892)
+Logs:
+  owner set a peer for chain 30377 again
+  supply, whole tokens: 15
+  held, whole tokens: 0
+  required: 2
+  optional needed: 0
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+  one verifier short: refused
+  held, whole tokens: 0
+  required: 2
+  optional needed: 0
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+    DVN forged: 0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5
+      quorum: 1
+  signer keys forged: 1
+  every verifier forged from keys: 1
+  forger got, whole tokens: 15
+  RAW GOT: 15506312040000000000
+  supply grew, raw: 15506312040000000000
+
+## xSolvBTC 0x94dabd84cd36c4d364fcdd5cdabf41e73dbc99e6, as it is: no sender for chain id 30377
+[PASS] test_94dabd84_closed() (gas: 14940)
+Logs:
+  without the owner's step, no peer: no message is accepted
+
+## liquidBeraETH 0xd445c65e4821dbd4ed0114ecdf6325c69fad7653, message from LayerZero chain id 30362
+[PASS] test_d445c65e() (gas: 1374252)
+Logs:
+  supply, whole tokens: 589
+  required: 2
+  optional needed: 0
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+  one verifier short: refused
+  required: 2
+  optional needed: 0
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+    DVN forged: 0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5
+      quorum: 1
+  signer keys forged: 1
+  every verifier forged from keys: 1
+  forger got, whole tokens: 589
+  RAW GOT: 589599817261243440696
+  supply grew, raw: 589599817261243440696
+
+## EMP 0x39d5313c3750140e5042887413ba8aa6145a9bd2, message from LayerZero v1 chain id 184
+[PASS] test_39d5313c() (gas: 2325155)
+Logs:
+  supply, whole tokens: 261708
+  required: 4
+  optional needed: 0
+    DVN forged: 0x380275805876Ff19055EA900CDb2B46a94ecF20D
+      quorum: 2
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+    DVN forged: 0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd
+      quorum: 1
+  one verifier short: refused
+  required: 4
+  optional needed: 0
+    DVN forged: 0x380275805876Ff19055EA900CDb2B46a94ecF20D
+      quorum: 2
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+    DVN forged: 0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd
+      quorum: 1
+    DVN forged: 0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5
+      quorum: 1
+  forger got, whole tokens: 2617
+  RAW GOT: 2617085212115400000000
+  supply grew, raw: 2617085212115400000000
+
+## HERA 0xa2c2c937333165d4c5f2dc5f31a43e1239fecfeb, message from LayerZero v1 chain id 151
+[PASS] test_a2c2c937() (gas: 2249051)
+Logs:
+  supply, whole tokens: 582980
+  required: 4
+  optional needed: 0
+    DVN forged: 0x380275805876Ff19055EA900CDb2B46a94ecF20D
+      quorum: 2
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+    DVN forged: 0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd
+      quorum: 1
+  one verifier short: refused
+  required: 4
+  optional needed: 0
+    DVN forged: 0x380275805876Ff19055EA900CDb2B46a94ecF20D
+      quorum: 2
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+    DVN forged: 0xa4fE5A5B9A846458a70Cd0748228aED3bF65c2cd
+      quorum: 1
+    DVN forged: 0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5
+      quorum: 1
+  forger got, whole tokens: 582980
+  RAW GOT: 582980028917020000000000
+  supply grew, raw: 582980028917020000000000

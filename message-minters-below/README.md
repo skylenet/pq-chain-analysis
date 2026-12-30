@@ -9,3 +9,13 @@ All 12 mint the whole supply once more, and all 12 refuse the message one verifi
 "signer keys forged" counts only the keys set up in that step: a test that used a verifier before does not count it again. Add up the `quorum` lines instead.
 
 Not run: other routes, a pause by the team, and a sale of the tokens.
+
+## The second batch (`run-2.txt`)
+
+`MintersBelow2.t.sol` and `MintersBelowV1.t.sol` build on the same harness:
+
+- Veda's LayerZero teller of liquidBeraETH: its message is one word, the share amount shifted 160 bits and the receiver. The forged message asks for as many shares as exist.
+- xSolvBTC's LayerZero adapter `0x94dabd84`, which has no sender on any chain: the test has its owner set one for chain 30377 again, then forges as above. A second test shows that without that step no sender is set.
+- HERA and EMP, tokens on LayerZero's first endpoint that take messages through ReceiveUln301: the test keys sign the packet's header and payload in the verifiers' place, and the route's executor commits it. The same packet with one verifier missing is refused.
+
+All five pass.
