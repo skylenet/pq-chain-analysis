@@ -39,3 +39,13 @@ All eleven pass.
 - CADC's adapter `0x07104f96` has the zero value as its peer for Base, and another account cannot set one. The second test has its admin `0x3f09aa24` set a peer again. The forged message then mints 74.98 CADC, all of the minter allowance the token has left for the adapter.
 
 All three refuse the message one verifier short. All four tests pass.
+
+## The fifth batch, LayerZero v1 (`run-6.txt`)
+
+`MintersBelow6.t.sol` runs the LayerZero v1 test of `MintersBelowV1.t.sol` on five more contracts. It takes the packet builder apart so that the message and the token whose balance is read can differ.
+
+- mPendleOFT `0x83e817e1`, DMT `0x0b7f0e51` and TLOS `0x193f4a4a` are OFT v2 tokens. A message from Arbitrum mints as many tokens as exist once more.
+- UNA `0x0b6f3ea2` is an OFT of the first version, capped at 1,000,000,000. Its message is `abi.encode(uint16 0, bytes to, uint256 amount)` in the token's own decimals. A message one token over the room under the cap mints nothing, and one for the room mints 238,868,835 UNA.
+- XVS's bridge `0x888e3176` mints XVS `0xd3cc9d8f` within a limit in USD per message and per day for BNB Chain, priced by its oracle. A message just over the per-message limit mints nothing. Ten messages at the limit mint 45,179 XVS each, and the eleventh mints nothing.
+
+All five refuse the message one verifier short. All five tests pass.
