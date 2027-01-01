@@ -1,0 +1,2 @@
+[{"id":"sygma-mpc","card":"bridge-4d878e8f-signer-key","block":26700000,"to":"0x4d878e8fb90178588cda4cf1dccdc9a6d2757089","sig":"_MPCAddress()","expect":"ok","note":"the MPC address"},
+ {"id":"sygma-access","card":"bridge-4d878e8f-signer-key","block":26700000,"to":"0x4d878e8fb90178588cda4cf1dccdc9a6d2757089","sig":"_accessControl()","expect":"any","note":"the access control contract"}]

@@ -1,0 +1,522 @@
+[
+{
+"id": "9284205b-q-setTxNonce",
+"card": "gnosissafe-9284205b",
+"block": 26738500,
+"to": "0xa1eb95d7f36b20b3965c3ccd524dd0e6de05269a",
+"from": "0xbdf6f43ee3adfa4b7bb21d940a6455f7ddb59cca",
+"sig": "setTxNonce(uint256)",
+"args": [
+1
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "9284205b-q-setTxCooldown",
+"card": "gnosissafe-9284205b",
+"block": 26738500,
+"to": "0xa1eb95d7f36b20b3965c3ccd524dd0e6de05269a",
+"from": "0xbdf6f43ee3adfa4b7bb21d940a6455f7ddb59cca",
+"sig": "setTxCooldown(uint256)",
+"args": [
+0
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "9284205b-q-transferOwnership",
+"card": "gnosissafe-9284205b",
+"block": 26738500,
+"to": "0xa1eb95d7f36b20b3965c3ccd524dd0e6de05269a",
+"from": "0xbdf6f43ee3adfa4b7bb21d940a6455f7ddb59cca",
+"sig": "transferOwnership(address)",
+"args": [
+"0xbdf6f43ee3adfa4b7bb21d940a6455f7ddb59cca"
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "9284205b-q-setTxExpiration",
+"card": "gnosissafe-9284205b",
+"block": 26738500,
+"to": "0xa1eb95d7f36b20b3965c3ccd524dd0e6de05269a",
+"from": "0xbdf6f43ee3adfa4b7bb21d940a6455f7ddb59cca",
+"sig": "setTxExpiration(uint256)",
+"args": [
+60
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "9284205b-owner-cooldown",
+"card": "gnosissafe-9284205b",
+"block": 26738500,
+"to": "0xa1eb95d7f36b20b3965c3ccd524dd0e6de05269a",
+"from": "0x9284205bb73efd293e310b12a37788114a7724a9",
+"sig": "setTxCooldown(uint256)",
+"args": [
+2419200
+],
+"expect": "ok",
+"note": "the Safe passes the same owner check"
+},
+{
+"id": "c367f7e8-q-setTxNonce",
+"card": "safe-c367f7e8",
+"block": 26738500,
+"to": "0x686713194286381d586b0c66aa55a638065a45d4",
+"from": "0xcab0abba8db20c209f8b4d9c3e6cdfa07073a369",
+"sig": "setTxNonce(uint256)",
+"args": [
+1
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "c367f7e8-q-setTxCooldown",
+"card": "safe-c367f7e8",
+"block": 26738500,
+"to": "0x686713194286381d586b0c66aa55a638065a45d4",
+"from": "0xcab0abba8db20c209f8b4d9c3e6cdfa07073a369",
+"sig": "setTxCooldown(uint256)",
+"args": [
+0
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "c367f7e8-q-transferOwnership",
+"card": "safe-c367f7e8",
+"block": 26738500,
+"to": "0x686713194286381d586b0c66aa55a638065a45d4",
+"from": "0xcab0abba8db20c209f8b4d9c3e6cdfa07073a369",
+"sig": "transferOwnership(address)",
+"args": [
+"0xcab0abba8db20c209f8b4d9c3e6cdfa07073a369"
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "c367f7e8-q-setTxExpiration",
+"card": "safe-c367f7e8",
+"block": 26738500,
+"to": "0x686713194286381d586b0c66aa55a638065a45d4",
+"from": "0xcab0abba8db20c209f8b4d9c3e6cdfa07073a369",
+"sig": "setTxExpiration(uint256)",
+"args": [
+60
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "c367f7e8-owner-cooldown",
+"card": "safe-c367f7e8",
+"block": 26738500,
+"to": "0x686713194286381d586b0c66aa55a638065a45d4",
+"from": "0xc367f7e88a5684a7712c29282fb41765281df68f",
+"sig": "setTxCooldown(uint256)",
+"args": [
+259200
+],
+"expect": "ok",
+"note": "the Safe passes the same owner check"
+},
+{
+"id": "3a583b2f-q-setTxNonce",
+"card": "gnosissafe-3a583b2f",
+"block": 26738500,
+"to": "0x1efa8c5c18799f13f19a9628b2ac01ffb3c3d12d",
+"from": "0x108e438029c34bcb245238fb16ef7f591baba89a",
+"sig": "setTxNonce(uint256)",
+"args": [
+1
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "3a583b2f-q-setTxCooldown",
+"card": "gnosissafe-3a583b2f",
+"block": 26738500,
+"to": "0x1efa8c5c18799f13f19a9628b2ac01ffb3c3d12d",
+"from": "0x108e438029c34bcb245238fb16ef7f591baba89a",
+"sig": "setTxCooldown(uint256)",
+"args": [
+0
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "3a583b2f-q-transferOwnership",
+"card": "gnosissafe-3a583b2f",
+"block": 26738500,
+"to": "0x1efa8c5c18799f13f19a9628b2ac01ffb3c3d12d",
+"from": "0x108e438029c34bcb245238fb16ef7f591baba89a",
+"sig": "transferOwnership(address)",
+"args": [
+"0x108e438029c34bcb245238fb16ef7f591baba89a"
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "3a583b2f-q-setTxExpiration",
+"card": "gnosissafe-3a583b2f",
+"block": 26738500,
+"to": "0x1efa8c5c18799f13f19a9628b2ac01ffb3c3d12d",
+"from": "0x108e438029c34bcb245238fb16ef7f591baba89a",
+"sig": "setTxExpiration(uint256)",
+"args": [
+60
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "3a583b2f-owner-cooldown",
+"card": "gnosissafe-3a583b2f",
+"block": 26738500,
+"to": "0x1efa8c5c18799f13f19a9628b2ac01ffb3c3d12d",
+"from": "0x3a583b2f552c8eb81e6fc1baa04362930e716232",
+"sig": "setTxCooldown(uint256)",
+"args": [
+4838400
+],
+"expect": "ok",
+"note": "the Safe passes the same owner check"
+},
+{
+"id": "506109c8-q-setTxNonce",
+"card": "gnosissafe-506109c8",
+"block": 26738500,
+"to": "0xde034cad2f21be4bac3cd9000c94ea1a312184db",
+"from": "0x9e8449a4a9d14a98f2e1507d104216086962928b",
+"sig": "setTxNonce(uint256)",
+"args": [
+1
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "506109c8-q-setTxCooldown",
+"card": "gnosissafe-506109c8",
+"block": 26738500,
+"to": "0xde034cad2f21be4bac3cd9000c94ea1a312184db",
+"from": "0x9e8449a4a9d14a98f2e1507d104216086962928b",
+"sig": "setTxCooldown(uint256)",
+"args": [
+0
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "506109c8-q-transferOwnership",
+"card": "gnosissafe-506109c8",
+"block": 26738500,
+"to": "0xde034cad2f21be4bac3cd9000c94ea1a312184db",
+"from": "0x9e8449a4a9d14a98f2e1507d104216086962928b",
+"sig": "transferOwnership(address)",
+"args": [
+"0x9e8449a4a9d14a98f2e1507d104216086962928b"
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "506109c8-q-setTxExpiration",
+"card": "gnosissafe-506109c8",
+"block": 26738500,
+"to": "0xde034cad2f21be4bac3cd9000c94ea1a312184db",
+"from": "0x9e8449a4a9d14a98f2e1507d104216086962928b",
+"sig": "setTxExpiration(uint256)",
+"args": [
+60
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "506109c8-owner-cooldown",
+"card": "gnosissafe-506109c8",
+"block": 26738500,
+"to": "0xde034cad2f21be4bac3cd9000c94ea1a312184db",
+"from": "0x506109c8c43b1838a466f37dc3f57019fa0537ca",
+"sig": "setTxCooldown(uint256)",
+"args": [
+4838400
+],
+"expect": "ok",
+"note": "the Safe passes the same owner check"
+},
+{
+"id": "03d49699-q-setTxNonce",
+"card": "safe-03d49699",
+"block": 26738500,
+"to": "0xe1828e83b0910b1bb9662e7d07a1081f47712ca6",
+"from": "0x18133ccd5f5b090d775668fa05b2996c180da7c6",
+"sig": "setTxNonce(uint256)",
+"args": [
+1
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "03d49699-q-setTxCooldown",
+"card": "safe-03d49699",
+"block": 26738500,
+"to": "0xe1828e83b0910b1bb9662e7d07a1081f47712ca6",
+"from": "0x18133ccd5f5b090d775668fa05b2996c180da7c6",
+"sig": "setTxCooldown(uint256)",
+"args": [
+0
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "03d49699-q-transferOwnership",
+"card": "safe-03d49699",
+"block": 26738500,
+"to": "0xe1828e83b0910b1bb9662e7d07a1081f47712ca6",
+"from": "0x18133ccd5f5b090d775668fa05b2996c180da7c6",
+"sig": "transferOwnership(address)",
+"args": [
+"0x18133ccd5f5b090d775668fa05b2996c180da7c6"
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "03d49699-q-setTxExpiration",
+"card": "safe-03d49699",
+"block": 26738500,
+"to": "0xe1828e83b0910b1bb9662e7d07a1081f47712ca6",
+"from": "0x18133ccd5f5b090d775668fa05b2996c180da7c6",
+"sig": "setTxExpiration(uint256)",
+"args": [
+60
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "03d49699-owner-cooldown",
+"card": "safe-03d49699",
+"block": 26738500,
+"to": "0xe1828e83b0910b1bb9662e7d07a1081f47712ca6",
+"from": "0x03d4969997a6f6cf8b8695c33087aa175a8463d6",
+"sig": "setTxCooldown(uint256)",
+"args": [
+4838400
+],
+"expect": "ok",
+"note": "the Safe passes the same owner check"
+},
+{
+"id": "8d3b0d58-q-setTxNonce",
+"card": "safe-8d3b0d58",
+"block": 26738500,
+"to": "0x615822a3f89959b7291974650a318987a6328032",
+"from": "0x09085809fb3e4b58a83a187adfd91a2eff3fa41d",
+"sig": "setTxNonce(uint256)",
+"args": [
+1
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "8d3b0d58-q-setTxCooldown",
+"card": "safe-8d3b0d58",
+"block": 26738500,
+"to": "0x615822a3f89959b7291974650a318987a6328032",
+"from": "0x09085809fb3e4b58a83a187adfd91a2eff3fa41d",
+"sig": "setTxCooldown(uint256)",
+"args": [
+0
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "8d3b0d58-q-transferOwnership",
+"card": "safe-8d3b0d58",
+"block": 26738500,
+"to": "0x615822a3f89959b7291974650a318987a6328032",
+"from": "0x09085809fb3e4b58a83a187adfd91a2eff3fa41d",
+"sig": "transferOwnership(address)",
+"args": [
+"0x09085809fb3e4b58a83a187adfd91a2eff3fa41d"
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "8d3b0d58-q-setTxExpiration",
+"card": "safe-8d3b0d58",
+"block": 26738500,
+"to": "0x615822a3f89959b7291974650a318987a6328032",
+"from": "0x09085809fb3e4b58a83a187adfd91a2eff3fa41d",
+"sig": "setTxExpiration(uint256)",
+"args": [
+60
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "8d3b0d58-owner-cooldown",
+"card": "safe-8d3b0d58",
+"block": 26738500,
+"to": "0x615822a3f89959b7291974650a318987a6328032",
+"from": "0x8d3b0d586b0bc51d94dabc5ac47973444d727413",
+"sig": "setTxCooldown(uint256)",
+"args": [
+2419200
+],
+"expect": "ok",
+"note": "the Safe passes the same owner check"
+},
+{
+"id": "94b4f73c-q-setTxNonce",
+"card": "safe-94b4f73c",
+"block": 26738500,
+"to": "0x3d5d734f5cc2d516b87c6be69698c4812163bd26",
+"from": "0x7da740d237575470b19284ec013fb5ea1f680f00",
+"sig": "setTxNonce(uint256)",
+"args": [
+1
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "94b4f73c-q-setTxCooldown",
+"card": "safe-94b4f73c",
+"block": 26738500,
+"to": "0x3d5d734f5cc2d516b87c6be69698c4812163bd26",
+"from": "0x7da740d237575470b19284ec013fb5ea1f680f00",
+"sig": "setTxCooldown(uint256)",
+"args": [
+0
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "94b4f73c-q-transferOwnership",
+"card": "safe-94b4f73c",
+"block": 26738500,
+"to": "0x3d5d734f5cc2d516b87c6be69698c4812163bd26",
+"from": "0x7da740d237575470b19284ec013fb5ea1f680f00",
+"sig": "transferOwnership(address)",
+"args": [
+"0x7da740d237575470b19284ec013fb5ea1f680f00"
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "94b4f73c-q-setTxExpiration",
+"card": "safe-94b4f73c",
+"block": 26738500,
+"to": "0x3d5d734f5cc2d516b87c6be69698c4812163bd26",
+"from": "0x7da740d237575470b19284ec013fb5ea1f680f00",
+"sig": "setTxExpiration(uint256)",
+"args": [
+60
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "94b4f73c-owner-cooldown",
+"card": "safe-94b4f73c",
+"block": 26738500,
+"to": "0x3d5d734f5cc2d516b87c6be69698c4812163bd26",
+"from": "0x94b4f73c243dd07de627ad22c279cb6cad1f722b",
+"sig": "setTxCooldown(uint256)",
+"args": [
+172800
+],
+"expect": "ok",
+"note": "the Safe passes the same owner check"
+},
+{
+"id": "b3897eb4-q-setTxNonce",
+"card": "safe-b3897eb4",
+"block": 26738500,
+"to": "0xf4b08651a1e66307e71dccfc7bbd8e535c09c038",
+"from": "0x42be00ea202f3e7e8176e298f021e57d0a2f80b2",
+"sig": "setTxNonce(uint256)",
+"args": [
+1
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "b3897eb4-q-setTxCooldown",
+"card": "safe-b3897eb4",
+"block": 26738500,
+"to": "0xf4b08651a1e66307e71dccfc7bbd8e535c09c038",
+"from": "0x42be00ea202f3e7e8176e298f021e57d0a2f80b2",
+"sig": "setTxCooldown(uint256)",
+"args": [
+0
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "b3897eb4-q-transferOwnership",
+"card": "safe-b3897eb4",
+"block": 26738500,
+"to": "0xf4b08651a1e66307e71dccfc7bbd8e535c09c038",
+"from": "0x42be00ea202f3e7e8176e298f021e57d0a2f80b2",
+"sig": "transferOwnership(address)",
+"args": [
+"0x42be00ea202f3e7e8176e298f021e57d0a2f80b2"
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "b3897eb4-q-setTxExpiration",
+"card": "safe-b3897eb4",
+"block": 26738500,
+"to": "0xf4b08651a1e66307e71dccfc7bbd8e535c09c038",
+"from": "0x42be00ea202f3e7e8176e298f021e57d0a2f80b2",
+"sig": "setTxExpiration(uint256)",
+"args": [
+60
+],
+"expect": "revert",
+"note": "the queuing key tries to stop the owners' skip"
+},
+{
+"id": "b3897eb4-owner-cooldown",
+"card": "safe-b3897eb4",
+"block": 26738500,
+"to": "0xf4b08651a1e66307e71dccfc7bbd8e535c09c038",
+"from": "0xb3897eb4c1d10db64c4bf67192dfec3eca9828e0",
+"sig": "setTxCooldown(uint256)",
+"args": [
+4838400
+],
+"expect": "ok",
+"note": "the Safe passes the same owner check"
+}
+]

@@ -1,0 +1,320 @@
+[
+{
+"id": "tplus-0x5108fc-SET_SECURITY_COUNCIL",
+"card": "contract-5108fcbd",
+"block": 26590000,
+"to": "0x5108fcbdd62b56d6b383ed9145b9594c0539d23e",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0xf0d9ef498af77267705b5f2361b9765e91388ba1e6909e52b08317a8e934ebad"
+],
+"expect": "ok",
+"note": "delay bounds of SET_SECURITY_COUNCIL"
+},
+{
+"id": "tplus-0x5108fc-SET_COMMITTEE_THRESHOLD",
+"card": "contract-5108fcbd",
+"block": 26590000,
+"to": "0x5108fcbdd62b56d6b383ed9145b9594c0539d23e",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0xdc0bf5d3ff3ad8caba3e77c61d9d6747253a222c8aff51e474dfd4bfa540eae2"
+],
+"expect": "ok",
+"note": "delay bounds of SET_COMMITTEE_THRESHOLD"
+},
+{
+"id": "tplus-0x5108fc-KEY_ROTATION",
+"card": "contract-5108fcbd",
+"block": 26590000,
+"to": "0x5108fcbdd62b56d6b383ed9145b9594c0539d23e",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0x29f46449b52c81ae18bb913434c59c4689421dcc9c7ccd0d0c531390a3029f81"
+],
+"expect": "ok",
+"note": "delay bounds of KEY_ROTATION"
+},
+{
+"id": "tplus-0x5108fc-ADD_OPERATOR",
+"card": "contract-5108fcbd",
+"block": 26590000,
+"to": "0x5108fcbdd62b56d6b383ed9145b9594c0539d23e",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0x8823e6ac6697656fd234af71983fc5fa9f6f5e6feea928de07b97a77b35afbd2"
+],
+"expect": "ok",
+"note": "delay bounds of ADD_OPERATOR"
+},
+{
+"id": "tplus-0x5108fc-REMOVE_OPERATOR",
+"card": "contract-5108fcbd",
+"block": 26590000,
+"to": "0x5108fcbdd62b56d6b383ed9145b9594c0539d23e",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0x9ad23dfbead39f687f745705126aa1c091867cc513895b9ee5869a2441d0a35c"
+],
+"expect": "ok",
+"note": "delay bounds of REMOVE_OPERATOR"
+},
+{
+"id": "tplus-0x5108fc-ROTATE_OPERATOR",
+"card": "contract-5108fcbd",
+"block": 26590000,
+"to": "0x5108fcbdd62b56d6b383ed9145b9594c0539d23e",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0x26e2f56784cff9b42266ead00c0f505815ed291cca30cad550b759f872be9137"
+],
+"expect": "ok",
+"note": "delay bounds of ROTATE_OPERATOR"
+},
+{
+"id": "tplus-0x5108fc-council",
+"card": "contract-5108fcbd",
+"block": 26590000,
+"to": "0x5108fcbdd62b56d6b383ed9145b9594c0539d23e",
+"sig": "getSecurityCouncil()",
+"expect": "ok",
+"note": "council members and threshold"
+},
+{
+"id": "tplus-0x5108fc-committee",
+"card": "contract-5108fcbd",
+"block": 26590000,
+"to": "0x5108fcbdd62b56d6b383ed9145b9594c0539d23e",
+"sig": "getCommitteeConfig()",
+"expect": "ok",
+"note": "committee"
+},
+{
+"id": "tplus-0x8d4a4a-SET_SECURITY_COUNCIL",
+"card": "measurementprofileregistry-c25556d1",
+"block": 26590000,
+"to": "0x8d4a4a0a1046fd6689cf92e344ad679b96fd2f95",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0xf0d9ef498af77267705b5f2361b9765e91388ba1e6909e52b08317a8e934ebad"
+],
+"expect": "ok",
+"note": "delay bounds of SET_SECURITY_COUNCIL"
+},
+{
+"id": "tplus-0x8d4a4a-SET_COMMITTEE_THRESHOLD",
+"card": "measurementprofileregistry-c25556d1",
+"block": 26590000,
+"to": "0x8d4a4a0a1046fd6689cf92e344ad679b96fd2f95",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0xdc0bf5d3ff3ad8caba3e77c61d9d6747253a222c8aff51e474dfd4bfa540eae2"
+],
+"expect": "ok",
+"note": "delay bounds of SET_COMMITTEE_THRESHOLD"
+},
+{
+"id": "tplus-0x8d4a4a-KEY_ROTATION",
+"card": "measurementprofileregistry-c25556d1",
+"block": 26590000,
+"to": "0x8d4a4a0a1046fd6689cf92e344ad679b96fd2f95",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0x29f46449b52c81ae18bb913434c59c4689421dcc9c7ccd0d0c531390a3029f81"
+],
+"expect": "ok",
+"note": "delay bounds of KEY_ROTATION"
+},
+{
+"id": "tplus-0x8d4a4a-ADD_OPERATOR",
+"card": "measurementprofileregistry-c25556d1",
+"block": 26590000,
+"to": "0x8d4a4a0a1046fd6689cf92e344ad679b96fd2f95",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0x8823e6ac6697656fd234af71983fc5fa9f6f5e6feea928de07b97a77b35afbd2"
+],
+"expect": "ok",
+"note": "delay bounds of ADD_OPERATOR"
+},
+{
+"id": "tplus-0x8d4a4a-REMOVE_OPERATOR",
+"card": "measurementprofileregistry-c25556d1",
+"block": 26590000,
+"to": "0x8d4a4a0a1046fd6689cf92e344ad679b96fd2f95",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0x9ad23dfbead39f687f745705126aa1c091867cc513895b9ee5869a2441d0a35c"
+],
+"expect": "ok",
+"note": "delay bounds of REMOVE_OPERATOR"
+},
+{
+"id": "tplus-0x8d4a4a-ROTATE_OPERATOR",
+"card": "measurementprofileregistry-c25556d1",
+"block": 26590000,
+"to": "0x8d4a4a0a1046fd6689cf92e344ad679b96fd2f95",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0x26e2f56784cff9b42266ead00c0f505815ed291cca30cad550b759f872be9137"
+],
+"expect": "ok",
+"note": "delay bounds of ROTATE_OPERATOR"
+},
+{
+"id": "tplus-0x8d4a4a-council",
+"card": "measurementprofileregistry-c25556d1",
+"block": 26590000,
+"to": "0x8d4a4a0a1046fd6689cf92e344ad679b96fd2f95",
+"sig": "getSecurityCouncil()",
+"expect": "ok",
+"note": "council members and threshold"
+},
+{
+"id": "tplus-0x8d4a4a-committee",
+"card": "measurementprofileregistry-c25556d1",
+"block": 26590000,
+"to": "0x8d4a4a0a1046fd6689cf92e344ad679b96fd2f95",
+"sig": "getCommitteeConfig()",
+"expect": "ok",
+"note": "committee"
+},
+{
+"id": "tplus-0x4a4fe2-SET_SECURITY_COUNCIL",
+"card": "contract-4a4fe24f",
+"block": 26700000,
+"to": "0x4a4fe24fa148a78d534edb4332c6e88f8ec9ab20",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0xf0d9ef498af77267705b5f2361b9765e91388ba1e6909e52b08317a8e934ebad"
+],
+"expect": "ok",
+"note": "delay bounds of SET_SECURITY_COUNCIL"
+},
+{
+"id": "tplus-0x4a4fe2-SET_COMMITTEE_THRESHOLD",
+"card": "contract-4a4fe24f",
+"block": 26700000,
+"to": "0x4a4fe24fa148a78d534edb4332c6e88f8ec9ab20",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0xdc0bf5d3ff3ad8caba3e77c61d9d6747253a222c8aff51e474dfd4bfa540eae2"
+],
+"expect": "ok",
+"note": "delay bounds of SET_COMMITTEE_THRESHOLD"
+},
+{
+"id": "tplus-0x4a4fe2-KEY_ROTATION",
+"card": "contract-4a4fe24f",
+"block": 26700000,
+"to": "0x4a4fe24fa148a78d534edb4332c6e88f8ec9ab20",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0x29f46449b52c81ae18bb913434c59c4689421dcc9c7ccd0d0c531390a3029f81"
+],
+"expect": "ok",
+"note": "delay bounds of KEY_ROTATION"
+},
+{
+"id": "tplus-0x4a4fe2-ADD_OPERATOR",
+"card": "contract-4a4fe24f",
+"block": 26700000,
+"to": "0x4a4fe24fa148a78d534edb4332c6e88f8ec9ab20",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0x8823e6ac6697656fd234af71983fc5fa9f6f5e6feea928de07b97a77b35afbd2"
+],
+"expect": "ok",
+"note": "delay bounds of ADD_OPERATOR"
+},
+{
+"id": "tplus-0x4a4fe2-REMOVE_OPERATOR",
+"card": "contract-4a4fe24f",
+"block": 26700000,
+"to": "0x4a4fe24fa148a78d534edb4332c6e88f8ec9ab20",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0x9ad23dfbead39f687f745705126aa1c091867cc513895b9ee5869a2441d0a35c"
+],
+"expect": "ok",
+"note": "delay bounds of REMOVE_OPERATOR"
+},
+{
+"id": "tplus-0x4a4fe2-ROTATE_OPERATOR",
+"card": "contract-4a4fe24f",
+"block": 26700000,
+"to": "0x4a4fe24fa148a78d534edb4332c6e88f8ec9ab20",
+"sig": "delayBounds(bytes32)",
+"args": [
+"0x26e2f56784cff9b42266ead00c0f505815ed291cca30cad550b759f872be9137"
+],
+"expect": "ok",
+"note": "delay bounds of ROTATE_OPERATOR"
+},
+{
+"id": "tplus-0x4a4fe2-council",
+"card": "contract-4a4fe24f",
+"block": 26700000,
+"to": "0x4a4fe24fa148a78d534edb4332c6e88f8ec9ab20",
+"sig": "getSecurityCouncil()",
+"expect": "ok",
+"note": "council members and threshold"
+},
+{
+"id": "tplus-0x4a4fe2-committee",
+"card": "contract-4a4fe24f",
+"block": 26700000,
+"to": "0x4a4fe24fa148a78d534edb4332c6e88f8ec9ab20",
+"sig": "getCommitteeConfig()",
+"expect": "ok",
+"note": "committee"
+},
+{
+"id": "tplus-riskmember-op-0x569f75",
+"card": "registry-bf2326fa",
+"block": 26590000,
+"to": "0x8d4a4a0a1046fd6689cf92e344ad679b96fd2f95",
+"sig": "isOperator(address)",
+"args": [
+"0x569f75fd60920867f27b6a61d77f3dd83ea1babe"
+],
+"expect": "ok",
+"note": "is a risk council member an operator of the credential manager"
+},
+{
+"id": "tplus-riskmember-op-0x5a036f",
+"card": "registry-bf2326fa",
+"block": 26590000,
+"to": "0x8d4a4a0a1046fd6689cf92e344ad679b96fd2f95",
+"sig": "isOperator(address)",
+"args": [
+"0x5a036ff893f9937623a36aa9cd902af4625fe83a"
+],
+"expect": "ok",
+"note": "is a risk council member an operator of the credential manager"
+},
+{
+"id": "tplus-riskmember-op-0x6d6481",
+"card": "registry-bf2326fa",
+"block": 26590000,
+"to": "0x8d4a4a0a1046fd6689cf92e344ad679b96fd2f95",
+"sig": "isOperator(address)",
+"args": [
+"0x6d6481b2aabccf07f8e4419379ce260499a31b40"
+],
+"expect": "ok",
+"note": "is a risk council member an operator of the credential manager"
+},
+{
+"id": "tplus-riskmember-op-0x3f8782",
+"card": "registry-bf2326fa",
+"block": 26590000,
+"to": "0x8d4a4a0a1046fd6689cf92e344ad679b96fd2f95",
+"sig": "isOperator(address)",
+"args": [
+"0x3f87820e0edfe03902ea87574fd4c613037604e3"
+],
+"expect": "ok",
+"note": "is a risk council member an operator of the credential manager"
+}
+]

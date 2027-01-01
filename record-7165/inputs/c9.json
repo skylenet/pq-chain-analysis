@@ -1,0 +1,430 @@
+[
+{
+"id": "c9-3afdc9bc-revoke",
+"card": "cometwithextendedassetlist-3afdc9bc-oracle-committee-price",
+"block": 26738500,
+"to": "0xefed08b791423c7d7937507cf840e86a7ddc11c1",
+"from": "0x8baccca3e83843555867b3865d7689d099406567",
+"sig": "revokeRole(bytes32,address)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+"0xbbf3f1421d886e9b2c5d716b5192ac998af2012c"
+],
+"expect": "revert",
+"note": "the ordering Safe tries to take the other canceller's role away at once"
+},
+{
+"id": "c9-3afdc9bc-still",
+"card": "cometwithextendedassetlist-3afdc9bc-oracle-committee-price",
+"block": 26738500,
+"to": "0xefed08b791423c7d7937507cf840e86a7ddc11c1",
+"sig": "hasRole(bytes32,address)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+"0xbbf3f1421d886e9b2c5d716b5192ac998af2012c"
+],
+"expect": "ok",
+"note": "the other canceller holds the role"
+},
+{
+"id": "c9-3afdc9bc-admin",
+"card": "cometwithextendedassetlist-3afdc9bc-oracle-committee-price",
+"block": 26738500,
+"to": "0xefed08b791423c7d7937507cf840e86a7ddc11c1",
+"sig": "getRoleAdmin(bytes32)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783"
+],
+"expect": "ok",
+"note": "who administers the canceller role"
+},
+{
+"id": "c9-a17581a9-revoke",
+"card": "cometwithextendedassetlist-a17581a9-oracle-committee-price",
+"block": 26738500,
+"to": "0xefed08b791423c7d7937507cf840e86a7ddc11c1",
+"from": "0x8baccca3e83843555867b3865d7689d099406567",
+"sig": "revokeRole(bytes32,address)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+"0xbbf3f1421d886e9b2c5d716b5192ac998af2012c"
+],
+"expect": "revert",
+"note": "the ordering Safe tries to take the other canceller's role away at once"
+},
+{
+"id": "c9-a17581a9-still",
+"card": "cometwithextendedassetlist-a17581a9-oracle-committee-price",
+"block": 26738500,
+"to": "0xefed08b791423c7d7937507cf840e86a7ddc11c1",
+"sig": "hasRole(bytes32,address)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+"0xbbf3f1421d886e9b2c5d716b5192ac998af2012c"
+],
+"expect": "ok",
+"note": "the other canceller holds the role"
+},
+{
+"id": "c9-a17581a9-admin",
+"card": "cometwithextendedassetlist-a17581a9-oracle-committee-price",
+"block": 26738500,
+"to": "0xefed08b791423c7d7937507cf840e86a7ddc11c1",
+"sig": "getRoleAdmin(bytes32)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783"
+],
+"expect": "ok",
+"note": "who administers the canceller role"
+},
+{
+"id": "c9-c3d688b6-revoke",
+"card": "cometwithextendedassetlist-c3d688b6-oracle-committee-price",
+"block": 26738500,
+"to": "0xefed08b791423c7d7937507cf840e86a7ddc11c1",
+"from": "0x8baccca3e83843555867b3865d7689d099406567",
+"sig": "revokeRole(bytes32,address)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+"0xbbf3f1421d886e9b2c5d716b5192ac998af2012c"
+],
+"expect": "revert",
+"note": "the ordering Safe tries to take the other canceller's role away at once"
+},
+{
+"id": "c9-c3d688b6-still",
+"card": "cometwithextendedassetlist-c3d688b6-oracle-committee-price",
+"block": 26738500,
+"to": "0xefed08b791423c7d7937507cf840e86a7ddc11c1",
+"sig": "hasRole(bytes32,address)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+"0xbbf3f1421d886e9b2c5d716b5192ac998af2012c"
+],
+"expect": "ok",
+"note": "the other canceller holds the role"
+},
+{
+"id": "c9-c3d688b6-admin",
+"card": "cometwithextendedassetlist-c3d688b6-oracle-committee-price",
+"block": 26738500,
+"to": "0xefed08b791423c7d7937507cf840e86a7ddc11c1",
+"sig": "getRoleAdmin(bytes32)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783"
+],
+"expect": "ok",
+"note": "who administers the canceller role"
+},
+{
+"id": "c9-cd2e-second-revoke",
+"card": "etherfioftadapterupgradeable-cd2eb13d-dvn-escrow",
+"block": 26588000,
+"to": "0x9f26d4c958fd811a1f59b01b86be7dffc9d20761",
+"from": "0xcdd57d11476c22d265722f68390b036f3da48c21",
+"sig": "revokeRole(bytes32,address)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+"0x055a8b2b65d0ab4e0c17a0168d032464b7e97bdf"
+],
+"expect": "revert",
+"note": "the ordering Safe tries to take the other canceller's role away at once"
+},
+{
+"id": "c9-cd2e-second-still",
+"card": "etherfioftadapterupgradeable-cd2eb13d-dvn-escrow",
+"block": 26588000,
+"to": "0x9f26d4c958fd811a1f59b01b86be7dffc9d20761",
+"sig": "hasRole(bytes32,address)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+"0x055a8b2b65d0ab4e0c17a0168d032464b7e97bdf"
+],
+"expect": "ok",
+"note": "the other canceller holds the role"
+},
+{
+"id": "c9-cd2e-second-admin",
+"card": "etherfioftadapterupgradeable-cd2eb13d-dvn-escrow",
+"block": 26588000,
+"to": "0x9f26d4c958fd811a1f59b01b86be7dffc9d20761",
+"sig": "getRoleAdmin(bytes32)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783"
+],
+"expect": "ok",
+"note": "who administers the canceller role"
+},
+{
+"id": "c9-cd2e-third-revoke",
+"card": "etherfioftadapterupgradeable-cd2eb13d-dvn-escrow",
+"block": 26588000,
+"to": "0xcd425f44758a08baab3c4908f3e3de5776e45d7a",
+"from": "0x2aca71020de61bb532008049e1bd41e451ae8adc",
+"sig": "revokeRole(bytes32,address)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+"0x055a8b2b65d0ab4e0c17a0168d032464b7e97bdf"
+],
+"expect": "revert",
+"note": "the ordering Safe tries to take the other canceller's role away at once"
+},
+{
+"id": "c9-cd2e-third-still",
+"card": "etherfioftadapterupgradeable-cd2eb13d-dvn-escrow",
+"block": 26588000,
+"to": "0xcd425f44758a08baab3c4908f3e3de5776e45d7a",
+"sig": "hasRole(bytes32,address)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+"0x055a8b2b65d0ab4e0c17a0168d032464b7e97bdf"
+],
+"expect": "ok",
+"note": "the other canceller holds the role"
+},
+{
+"id": "c9-cd2e-third-admin",
+"card": "etherfioftadapterupgradeable-cd2eb13d-dvn-escrow",
+"block": 26588000,
+"to": "0xcd425f44758a08baab3c4908f3e3de5776e45d7a",
+"sig": "getRoleAdmin(bytes32)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783"
+],
+"expect": "ok",
+"note": "who administers the canceller role"
+},
+{
+"id": "c9-3088-revoke",
+"card": "liquiditypool-308861a4-validator-approval-key",
+"block": 26740000,
+"to": "0x9f26d4c958fd811a1f59b01b86be7dffc9d20761",
+"from": "0xcdd57d11476c22d265722f68390b036f3da48c21",
+"sig": "revokeRole(bytes32,address)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+"0x055a8b2b65d0ab4e0c17a0168d032464b7e97bdf"
+],
+"expect": "revert",
+"note": "the ordering Safe tries to take the other canceller's role away at once"
+},
+{
+"id": "c9-3088-still",
+"card": "liquiditypool-308861a4-validator-approval-key",
+"block": 26740000,
+"to": "0x9f26d4c958fd811a1f59b01b86be7dffc9d20761",
+"sig": "hasRole(bytes32,address)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783",
+"0x055a8b2b65d0ab4e0c17a0168d032464b7e97bdf"
+],
+"expect": "ok",
+"note": "the other canceller holds the role"
+},
+{
+"id": "c9-3088-admin",
+"card": "liquiditypool-308861a4-validator-approval-key",
+"block": 26740000,
+"to": "0x9f26d4c958fd811a1f59b01b86be7dffc9d20761",
+"sig": "getRoleAdmin(bytes32)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783"
+],
+"expect": "ok",
+"note": "who administers the canceller role"
+},
+{
+"id": "c9-37ca-cancellers",
+"card": "burnwithfromminttokenpool-37cad86f-ccip-commit-signers",
+"block": 26700000,
+"to": "0x69ddea332723cf5407151aaf68b9b076557fca93",
+"sig": "getRoleMemberCount(bytes32)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783"
+],
+"expect": "any",
+"note": "how many accounts may cancel (enumerable timelocks only)"
+},
+{
+"id": "c9-f00b-cancellers",
+"card": "burnwithfromminttokenpool-f00b3b06-ccip-commit-signers",
+"block": 26700000,
+"to": "0x69ddea332723cf5407151aaf68b9b076557fca93",
+"sig": "getRoleMemberCount(bytes32)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783"
+],
+"expect": "any",
+"note": "how many accounts may cancel (enumerable timelocks only)"
+},
+{
+"id": "c9-dbe0-cancellers",
+"card": "lockreleasetokenpool-dbe041df-ccip-commit-signers",
+"block": 26700000,
+"to": "0x69ddea332723cf5407151aaf68b9b076557fca93",
+"sig": "getRoleMemberCount(bytes32)",
+"args": [
+"0xfd643c72710c63c0180259aba6b2d05451e3591a24e58b62239378085726f783"
+],
+"expect": "any",
+"note": "how many accounts may cancel (enumerable timelocks only)"
+},
+{
+"id": "c9-e3cb-0xc62ce6-unpauseAll-",
+"card": "staking-e3cbd06d-validator-keys",
+"block": 26740000,
+"to": "0x29ab878aed032e2e2c86ff4a9a9b05e3276cf1f8",
+"from": "0xc62ce6fdff7b1374971a5f6f04f4aabc464e1447",
+"sig": "unpauseAll()",
+"args": [],
+"expect": "revert",
+"note": "a forged service key tries to lift or take away the pause"
+},
+{
+"id": "c9-e3cb-0xc62ce6-grantRole-0xc62ce6",
+"card": "staking-e3cbd06d-validator-keys",
+"block": 26740000,
+"to": "0x29ab878aed032e2e2c86ff4a9a9b05e3276cf1f8",
+"from": "0xc62ce6fdff7b1374971a5f6f04f4aabc464e1447",
+"sig": "grantRole(bytes32,address)",
+"args": [
+"0x427da25fe773164f88948d3e215c94b6554e2ed5e5f203a821c9f2f6131cf75a",
+"0xc62ce6fdff7b1374971a5f6f04f4aabc464e1447"
+],
+"expect": "revert",
+"note": "a forged service key tries to lift or take away the pause"
+},
+{
+"id": "c9-e3cb-0xc62ce6-revokeRole-0x96fa4e",
+"card": "staking-e3cbd06d-validator-keys",
+"block": 26740000,
+"to": "0x29ab878aed032e2e2c86ff4a9a9b05e3276cf1f8",
+"from": "0xc62ce6fdff7b1374971a5f6f04f4aabc464e1447",
+"sig": "revokeRole(bytes32,address)",
+"args": [
+"0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
+"0x96fa4e22a56c4a7dbcb09eaacd0f2becd80e24ae"
+],
+"expect": "revert",
+"note": "a forged service key tries to lift or take away the pause"
+},
+{
+"id": "c9-e3cb-0xc62ce6-revokeRole-0x432abc",
+"card": "staking-e3cbd06d-validator-keys",
+"block": 26740000,
+"to": "0x29ab878aed032e2e2c86ff4a9a9b05e3276cf1f8",
+"from": "0xc62ce6fdff7b1374971a5f6f04f4aabc464e1447",
+"sig": "revokeRole(bytes32,address)",
+"args": [
+"0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
+"0x432abccb04ddd86db9aa91fa3e03fb566270c9ff"
+],
+"expect": "revert",
+"note": "a forged service key tries to lift or take away the pause"
+},
+{
+"id": "c9-e3cb-0xc62ce6-has-0x65d7a2",
+"card": "staking-e3cbd06d-validator-keys",
+"block": 26740000,
+"to": "0x29ab878aed032e2e2c86ff4a9a9b05e3276cf1f8",
+"sig": "hasRole(bytes32,address)",
+"args": [
+"0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
+"0xc62ce6fdff7b1374971a5f6f04f4aabc464e1447"
+],
+"expect": "ok",
+"note": "does a forged service key hold a pause role"
+},
+{
+"id": "c9-e3cb-0xc62ce6-has-0x427da2",
+"card": "staking-e3cbd06d-validator-keys",
+"block": 26740000,
+"to": "0x29ab878aed032e2e2c86ff4a9a9b05e3276cf1f8",
+"sig": "hasRole(bytes32,address)",
+"args": [
+"0x427da25fe773164f88948d3e215c94b6554e2ed5e5f203a821c9f2f6131cf75a",
+"0xc62ce6fdff7b1374971a5f6f04f4aabc464e1447"
+],
+"expect": "ok",
+"note": "does a forged service key hold a pause role"
+},
+{
+"id": "c9-e3cb-0x0ec6a4-unpauseAll-",
+"card": "staking-e3cbd06d-validator-keys",
+"block": 26740000,
+"to": "0x29ab878aed032e2e2c86ff4a9a9b05e3276cf1f8",
+"from": "0x0ec6a4ed8bea13f939a9cb7bbe1871cee2b12046",
+"sig": "unpauseAll()",
+"args": [],
+"expect": "revert",
+"note": "a forged service key tries to lift or take away the pause"
+},
+{
+"id": "c9-e3cb-0x0ec6a4-grantRole-0x0ec6a4",
+"card": "staking-e3cbd06d-validator-keys",
+"block": 26740000,
+"to": "0x29ab878aed032e2e2c86ff4a9a9b05e3276cf1f8",
+"from": "0x0ec6a4ed8bea13f939a9cb7bbe1871cee2b12046",
+"sig": "grantRole(bytes32,address)",
+"args": [
+"0x427da25fe773164f88948d3e215c94b6554e2ed5e5f203a821c9f2f6131cf75a",
+"0x0ec6a4ed8bea13f939a9cb7bbe1871cee2b12046"
+],
+"expect": "revert",
+"note": "a forged service key tries to lift or take away the pause"
+},
+{
+"id": "c9-e3cb-0x0ec6a4-revokeRole-0x96fa4e",
+"card": "staking-e3cbd06d-validator-keys",
+"block": 26740000,
+"to": "0x29ab878aed032e2e2c86ff4a9a9b05e3276cf1f8",
+"from": "0x0ec6a4ed8bea13f939a9cb7bbe1871cee2b12046",
+"sig": "revokeRole(bytes32,address)",
+"args": [
+"0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
+"0x96fa4e22a56c4a7dbcb09eaacd0f2becd80e24ae"
+],
+"expect": "revert",
+"note": "a forged service key tries to lift or take away the pause"
+},
+{
+"id": "c9-e3cb-0x0ec6a4-revokeRole-0x432abc",
+"card": "staking-e3cbd06d-validator-keys",
+"block": 26740000,
+"to": "0x29ab878aed032e2e2c86ff4a9a9b05e3276cf1f8",
+"from": "0x0ec6a4ed8bea13f939a9cb7bbe1871cee2b12046",
+"sig": "revokeRole(bytes32,address)",
+"args": [
+"0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
+"0x432abccb04ddd86db9aa91fa3e03fb566270c9ff"
+],
+"expect": "revert",
+"note": "a forged service key tries to lift or take away the pause"
+},
+{
+"id": "c9-e3cb-0x0ec6a4-has-0x65d7a2",
+"card": "staking-e3cbd06d-validator-keys",
+"block": 26740000,
+"to": "0x29ab878aed032e2e2c86ff4a9a9b05e3276cf1f8",
+"sig": "hasRole(bytes32,address)",
+"args": [
+"0x65d7a28e3265b37a6474929f336521b332c1681b933f6cb9f3376673440d862a",
+"0x0ec6a4ed8bea13f939a9cb7bbe1871cee2b12046"
+],
+"expect": "ok",
+"note": "does a forged service key hold a pause role"
+},
+{
+"id": "c9-e3cb-0x0ec6a4-has-0x427da2",
+"card": "staking-e3cbd06d-validator-keys",
+"block": 26740000,
+"to": "0x29ab878aed032e2e2c86ff4a9a9b05e3276cf1f8",
+"sig": "hasRole(bytes32,address)",
+"args": [
+"0x427da25fe773164f88948d3e215c94b6554e2ed5e5f203a821c9f2f6131cf75a",
+"0x0ec6a4ed8bea13f939a9cb7bbe1871cee2b12046"
+],
+"expect": "ok",
+"note": "does a forged service key hold a pause role"
+}
+]

@@ -1,0 +1,1071 @@
+[
+ {
+  "card": "contract-31981405-zkgarden-groth16-verifier",
+  "block": 26438999,
+  "contract": "0x319814051b9520ddd58a8269362f1e283866441a",
+  "impl": "0x32504034b3622d1459e9d5d55d93c2439ac17ea1",
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-b9feaf34-withdrawal-signer",
+  "block": 26732540,
+  "contract": "0xb9feaf34577b898cf5e48ad5d4b211b72e857b23",
+  "impl": "0x0b8626ca7fa6befbe493cffb1eda528741fdef64",
+  "attackers": [
+   "0xf45d0520e8593be50a43c29916be40e43d2078a1"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-ed69f444-unidentified-ed69f444-snark-verifier",
+  "block": 26438999,
+  "contract": "0xed69f44448f597f55b3a9f1ad5bf61feee54c14c",
+  "impl": "0x93d20f8b2798392db91b7cf9ebc111fe2e596378",
+  "attackers": [
+   "0xdb8455a49c0e9251c2eba2bfc3cd2cb26938484c"
+  ],
+  "reads": []
+ },
+ {
+  "card": "currencyconvertor-8e8bd01b-trusted-forwarder-ecdsa-only",
+  "block": 26438999,
+  "contract": "0x8e8bd01b5a9eb272cc3892a2e40e64a716aa2a40",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "distributor-96c67b14-distributor-signer",
+  "block": 26438999,
+  "contract": "0x96c67b143000a60d9162f25c29fa0cf5b8d0e5af",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": [
+   {
+    "sig": "signer()"
+   }
+  ]
+ },
+ {
+  "card": "lockbox-963ad432-guardian-signatures",
+  "block": 26700000,
+  "contract": "0x963ad4326420ef293ebde641454bcd1938fc7510",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "enearproxy-150c79c8-near-validator-signatures",
+  "block": 26590000,
+  "contract": "0x150c79c8a70b1d528e95e200c6ca5ed0421c44f7",
+  "impl": "0x801f5ff0266c065bf855dd2b344ef2d5ad2c323d",
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "ethen-f4c27b8b-signed-orders",
+  "block": 26732540,
+  "contract": "0xf4c27b8b002389864ac214cb13bfeef4cc5c4e8d",
+  "impl": null,
+  "attackers": [
+   "0xf2c24291897fbe28fed3c65cf6cf5a1c1b4e484e"
+  ],
+  "reads": []
+ },
+ {
+  "card": "nativerouter-a42c9f74-rfq-signer",
+  "block": 26438999,
+  "contract": "0xa42c9f74ac8cb3d957ec1bd1c96b9ccecc1950aa",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": [
+   {
+    "sig": "owner()"
+   },
+   {
+    "sig": "signers(address)",
+    "args": [
+     "0x3f1dc467a002504030c0402e1b544a447be9d1e1"
+    ],
+    "note": "is this owner of the owner Safe a router signer"
+   },
+   {
+    "sig": "signers(address)",
+    "args": [
+     "0x6044eef7179034319e2c8636ea885b37cbfa9aba"
+    ],
+    "note": "is this owner of the owner Safe a router signer"
+   },
+   {
+    "sig": "signers(address)",
+    "args": [
+     "0xb3e1859e64a0001f7812017652f7ca0087398621"
+    ],
+    "note": "is this owner of the owner Safe a router signer"
+   },
+   {
+    "sig": "signers(address)",
+    "args": [
+     "0x861c373ea4e04b1736e2aeadf68cd42fc0af28ee"
+    ],
+    "note": "is this owner of the owner Safe a router signer"
+   },
+   {
+    "sig": "signers(address)",
+    "args": [
+     "0x011c99220db1b61d535e4615710cacf158f9911f"
+    ],
+    "note": "is this owner of the owner Safe a router signer"
+   },
+   {
+    "sig": "signers(address)",
+    "args": [
+     "0x83fc28e6962e41e38f7854308eff827e3f6b906b"
+    ],
+    "note": "is this owner of the owner Safe a router signer"
+   }
+  ]
+ },
+ {
+  "card": "nativerouter-0f9f2366-rfq-signer",
+  "block": 26438999,
+  "contract": "0x0f9f2366c6157f2acd3c2bfa45cd9031c152d2cf",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": [
+   {
+    "sig": "owner()"
+   },
+   {
+    "sig": "signers(address)",
+    "args": [
+     "0x3f1dc467a002504030c0402e1b544a447be9d1e1"
+    ],
+    "note": "is this owner of the owner Safe a router signer"
+   },
+   {
+    "sig": "signers(address)",
+    "args": [
+     "0x6044eef7179034319e2c8636ea885b37cbfa9aba"
+    ],
+    "note": "is this owner of the owner Safe a router signer"
+   },
+   {
+    "sig": "signers(address)",
+    "args": [
+     "0xb3e1859e64a0001f7812017652f7ca0087398621"
+    ],
+    "note": "is this owner of the owner Safe a router signer"
+   },
+   {
+    "sig": "signers(address)",
+    "args": [
+     "0x861c373ea4e04b1736e2aeadf68cd42fc0af28ee"
+    ],
+    "note": "is this owner of the owner Safe a router signer"
+   },
+   {
+    "sig": "signers(address)",
+    "args": [
+     "0x011c99220db1b61d535e4615710cacf158f9911f"
+    ],
+    "note": "is this owner of the owner Safe a router signer"
+   },
+   {
+    "sig": "signers(address)",
+    "args": [
+     "0x83fc28e6962e41e38f7854308eff827e3f6b906b"
+    ],
+    "note": "is this owner of the owner Safe a router signer"
+   }
+  ]
+ },
+ {
+  "card": "prdctrbridge-7a47cf8f-signer-quorum",
+  "block": 26700000,
+  "contract": "0x7a47cf8fa87bd6c7733c9b25d24bfdb8cd8e2228",
+  "impl": "0xb0517f1fd9e439d5119e0fae1053c8b882ec36bf",
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": [
+   {
+    "sig": "owner()"
+   }
+  ]
+ },
+ {
+  "card": "slotieethbscbridge-af323b01-signer-key",
+  "block": 26600000,
+  "contract": "0xaf323b01ed02e45478b9abce1f45f0e393182047",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": [
+   {
+    "sig": "signer()"
+   },
+   {
+    "sig": "owner()"
+   }
+  ]
+ },
+ {
+  "card": "sotokenbridge-1af9d26f-guardian-signatures",
+  "block": 26700000,
+  "contract": "0x1af9d26f3ef9c6d0e8d787376af8da41e0e66d9d",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "tallyverifier-40d3fc5a-sp1-proof",
+  "block": 26588000,
+  "contract": "0x40d3fc5a049626f4e4f102d49e58a50ed0fc9867",
+  "impl": null,
+  "attackers": [
+   "0xb265ea1b2d7a7a85bf7d60244922da384687a2cb"
+  ],
+  "reads": []
+ },
+ {
+  "card": "tallyverifier-11f40d8c-sp1-proof",
+  "block": 26588000,
+  "contract": "0x11f40d8c061c10661577d47eccefb5a153ce0190",
+  "impl": null,
+  "attackers": [
+   "0xb265ea1b2d7a7a85bf7d60244922da384687a2cb",
+   "0x8899d7f5d4237cedd58edf59a4e4cc9e4e9819ba"
+  ],
+  "reads": []
+ },
+ {
+  "card": "aggregationrouterv6-11111112-lop-order-sig-scheme-select",
+  "block": 26438999,
+  "contract": "0x111111125421ca6dc452d289314280a0f8842a65",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "aori-0736bdc9-order-sig-ecdsa-only",
+  "block": 26438999,
+  "contract": "0x0736bdc975af0675b9a045384efed91360d25479",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "avnbridge-f05df39f-signer-quorum",
+  "block": 26700000,
+  "contract": "0xf05df39f745a240fb133cc4a11e42467fab10f1f",
+  "impl": "0x38872faddaf13876bfc60152d69f15f2bab85f36",
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "bkbridgerouter-22ce84a7-bitget-bridge-router-signer",
+  "block": 26438999,
+  "contract": "0x22ce84a7f86662b78e49c6ec9e51d60fdde7b70a",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": [
+   {
+    "sig": "signer()"
+   }
+  ]
+ },
+ {
+  "card": "btxescrow-cef18daf-fixed-signer",
+  "block": 26438999,
+  "contract": "0xcef18daf0bb0cb1ce90a68e63d513403bb70d7be",
+  "impl": null,
+  "attackers": [
+   "0x0ef8e3bcbaccee8b8b8ef898e9c51543c1eca1ab"
+  ],
+  "reads": []
+ },
+ {
+  "card": "btxescrow-ffbce895-fixed-signer",
+  "block": 26684592,
+  "contract": "0xffbce895b401163e5937fb0fdb78082869f3c4c7",
+  "impl": null,
+  "attackers": [
+   "0x0ef8e3bcbaccee8b8b8ef898e9c51543c1eca1ab"
+  ],
+  "reads": []
+ },
+ {
+  "card": "ccippeer-55a67cf0-ccip-commit-signers",
+  "block": 26740000,
+  "contract": "0x55a67cf07b8a9a09fb6d565279287cfe4ab60edc",
+  "impl": "0xd498e4aee5585ff8099158e641c025a761acc656",
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": [
+   {
+    "to": "0x9251fd3d79522bb2243a58fff1db43e25a495aab",
+    "sig": "getThreshold()",
+    "expect": "any",
+    "note": "is the pause-lifter a Safe"
+   },
+   {
+    "to": "0x9251fd3d79522bb2243a58fff1db43e25a495aab",
+    "sig": "owner()",
+    "expect": "any",
+    "note": "or an owned contract"
+   }
+  ]
+ },
+ {
+  "card": "contract-4074ab30-guardian-signatures",
+  "block": 26700000,
+  "contract": "0x4074ab30ec58f97bbb65dc16de42efeb9eba3b62",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-f4830e4f-guardian-signatures",
+  "block": 26700000,
+  "contract": "0xf4830e4f739c8eb04efdbf346bae5c82163da83f",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-43f3c246-rfq-signer",
+  "block": 26740000,
+  "contract": "0x43f3c2464359f30025fa0374a0f080a7e24aafa8",
+  "impl": null,
+  "attackers": [
+   "0x8bd4a0c911e065d747ef522f0c7338afa8a25c3b"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-4d55f76c-forgeable-trade-signature",
+  "block": 26700000,
+  "contract": "0x4d55f76ce2dbbae7b48661bef9bd144ce0c9091b",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-bffd7974-signer-quorum",
+  "block": 26700000,
+  "contract": "0xbffd79740f9dbb1db94f53bc4c7f8e6ae67b2678",
+  "impl": null,
+  "attackers": [
+   "0x389c95530a6a663c12e221298e35deee1cf1731b",
+   "0x541417de330b4fc54b7fa6076b13bbe9f324fed7",
+   "0x384b26a5415750ef2940cafa5577efb6430f0141"
+  ],
+  "reads": [
+   {
+    "to": "0xfde0790a0e0ebcc816657746d4220fabdbe92cb9",
+    "sig": "signers()",
+    "expect": "any",
+    "note": "the admin contract's signers, against the validators"
+   }
+  ]
+ },
+ {
+  "card": "contract-c3dace2f-okx-wallet-link-groth16",
+  "block": 26438999,
+  "contract": "0x3175dd6cf68f98837eaff53ae8e30fd877679baa",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "deviumbridgevault-9066a2ab-validator-signatures",
+  "block": 26600000,
+  "contract": "0x9066a2abe2c7f2fc698b9b95f378ae0af02206ff",
+  "impl": null,
+  "attackers": [
+   "0x389c95530a6a663c12e221298e35deee1cf1731b",
+   "0x541417de330b4fc54b7fa6076b13bbe9f324fed7",
+   "0x384b26a5415750ef2940cafa5577efb6430f0141"
+  ],
+  "reads": []
+ },
+ {
+  "card": "etherdelta-8d12a197-order-signature",
+  "block": 26438999,
+  "contract": "0x8d12a197cb00d4747a1fe03395095ce2a5cc6819",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "multichaincciptellerwithmultiassetsupport-41ab5d83-ccip-share-mint",
+  "block": 26738500,
+  "contract": "0x41ab5d8387e60e30aaccf11357c306f6d875a6f7",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "osm-81fe72b5-oracle-committee-price",
+  "block": 26620000,
+  "contract": "0x81fe72b5a8d1a857d176c3e7d5bd2679a9b85763",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "pstocksbridge-da964c45-validator-signatures",
+  "block": 26600000,
+  "contract": "0xda964c450c94b2920d0e0321d77056ef36f9667e",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": [
+   {
+    "sig": "isValidator(address)",
+    "args": [
+     "0x315f93b9037ccfbbc5f35d92e930f6560713e9df"
+    ],
+    "note": "is the owner a validator"
+   }
+  ]
+ },
+ {
+  "card": "qubitsbridge-71c1020a-attester-signatures",
+  "block": 26600000,
+  "contract": "0x71c1020abf460342a3d5b6a96c719b95d1dfee40",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": [
+   {
+    "sig": "isAttester(address)",
+    "args": [
+     "0x5cc95f47da9606bdd023adaf821b72262bf98942"
+    ],
+    "note": "is the owner an attester"
+   }
+  ]
+ },
+ {
+  "card": "resolver-7411f667-fill-signer",
+  "block": 26732540,
+  "contract": "0x7411f667ceb2c7049f38c2b4dd78a9ec3f757cbe",
+  "impl": null,
+  "attackers": [
+   "0x6034a515bea3505e56cb8c0d062fb119df58762c"
+  ],
+  "reads": []
+ },
+ {
+  "card": "splsplgatewayv3-49f743c2-signer-key",
+  "block": 26700000,
+  "contract": "0x49f743c2d3ba45fadf2768ba30844d0ecd548bc6",
+  "impl": null,
+  "attackers": [
+   "0xaf1d50904a05ebe26ecb17333161be2971eb4a69"
+  ],
+  "reads": [
+   {
+    "sig": "owner()"
+   }
+  ]
+ },
+ {
+  "card": "spotvault-2e7df4fa-sp1-proof-release",
+  "block": 26641000,
+  "contract": "0x7c743d79c9c595ce332314503d84cbbb4e85fa63",
+  "impl": null,
+  "attackers": [
+   "0x000000c88c2c8a7f8317783f2268eb2b9b41257e"
+  ],
+  "reads": []
+ },
+ {
+  "card": "staking-8a4b4c2a-signer-quorum",
+  "block": 26700000,
+  "contract": "0x8a4b4c2acadeaa7206df96f00052e41d74a015ce",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": [
+   {
+    "sig": "signerVals(address)",
+    "args": [
+     "0xf380166f8490f24af32bf47d1aa217fba62b6575"
+    ],
+    "expect": "any",
+    "note": "is the owner a validator's signer"
+   }
+  ]
+ },
+ {
+  "card": "tokennetwork-2f263082-signature-rechecked",
+  "block": 26438999,
+  "contract": "0x2f2630825e4244efff4369d262e4f46a3467d04a",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "uniport20bridge-0aa622a5-signer-signatures",
+  "block": 26600000,
+  "contract": "0x0aa622a534fe7ea17b59193777c16fe219853aa0",
+  "impl": null,
+  "attackers": [
+   "0x26b88977be3f5bbe1471522b2d8d24eb988541e5",
+   "0x6cec7333029e1c2c23dccbc4322c703d4aaed591"
+  ],
+  "reads": [
+   {
+    "sig": "owner()"
+   }
+  ]
+ },
+ {
+  "card": "lightclient-34b5378d-proof-verifier",
+  "block": 26588000,
+  "contract": "0x41ea857c32c8cb42eefa00af67862ecff4eb795a",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "lightclient-aa1383ee-proof-verifier",
+  "block": 26588000,
+  "contract": "0x41ea857c32c8cb42eefa00af67862ecff4eb795a",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "depositvault-f4bd3f93-guardian-signatures",
+  "block": 26700000,
+  "contract": "0xf4bd3f93cc1acc9ca6a1e18000089c65ecbf4cb7",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "tellordatabridge-ffa3393b-signer-quorum",
+  "block": 26700000,
+  "contract": "0x6ec401744008f4b018ed9a36f76e6629799ee50e",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "teeverifier-1fba0c57-tee-signer-keys",
+  "block": 26598000,
+  "contract": "0x49048044d57e1c92a77f79988d21fa8faf74e97e",
+  "impl": null,
+  "attackers": [
+   "0xc1366fabe614d42d367a1ece61821238a1d31cf5"
+  ],
+  "reads": [
+   {
+    "to": "0x7bb41c3008b3f03fe483b28b8db90e19cf07595c",
+    "sig": "isOwner(address)",
+    "args": [
+     "0xc1366fabe614d42d367a1ece61821238a1d31cf5"
+    ],
+    "note": "is the proposer an owner of the guardian Safe"
+   }
+  ]
+ },
+ {
+  "card": "legiontokendistributor-1883a4c5-distributor-claim-signer",
+  "block": 26647000,
+  "contract": "0x1883a4c5c73caefafe0e6a9d07b54d6d8a9200e6",
+  "impl": null,
+  "attackers": [
+   "0x18eafffa3238251e5cdd1293e61218849fd64916"
+  ],
+  "reads": []
+ },
+ {
+  "card": "legiontokendistributor-2d3d95f3-distributor-claim-signer",
+  "block": 26647000,
+  "contract": "0x2d3d95f37900999f76177af44ec68519acd64d71",
+  "impl": null,
+  "attackers": [
+   "0x18eafffa3238251e5cdd1293e61218849fd64916"
+  ],
+  "reads": []
+ },
+ {
+  "card": "legiontokendistributor-434c5622-distributor-claim-signer",
+  "block": 26647000,
+  "contract": "0x434c5622ccd1ae6b6d25e207e25a7c387865191b",
+  "impl": null,
+  "attackers": [
+   "0x18eafffa3238251e5cdd1293e61218849fd64916"
+  ],
+  "reads": []
+ },
+ {
+  "card": "legiontokendistributor-ed3148df-distributor-claim-signer",
+  "block": 26647000,
+  "contract": "0xed3148dfcb8b0181e3debb8e95fe280e1979578d",
+  "impl": null,
+  "attackers": [
+   "0x18eafffa3238251e5cdd1293e61218849fd64916"
+  ],
+  "reads": []
+ },
+ {
+  "card": "legiontokendistributor-f4ba771a-distributor-claim-signer",
+  "block": 26647000,
+  "contract": "0xf4ba771ac24d4d54ebfb44ba512125aa6ae6c2ac",
+  "impl": null,
+  "attackers": [
+   "0x18eafffa3238251e5cdd1293e61218849fd64916"
+  ],
+  "reads": []
+ },
+ {
+  "card": "legiontokendistributor-f9b03154-distributor-claim-signer",
+  "block": 26647000,
+  "contract": "0xf9b03154d08b8e184eba5b5573b79d77346cd95e",
+  "impl": null,
+  "attackers": [
+   "0x18eafffa3238251e5cdd1293e61218849fd64916"
+  ],
+  "reads": []
+ },
+ {
+  "card": "legiontokendistributor-1883a4c5-distributor-claim-signer",
+  "block": 26647000,
+  "contract": "0x58ddd0816120cab3e646dd57b9722b016552aed7",
+  "impl": null,
+  "attackers": [
+   "0x18eafffa3238251e5cdd1293e61218849fd64916"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-1c0c8cda-guardian-signatures",
+  "block": 26700000,
+  "contract": "0x1c0c8cda49eaf0304791a7258d95089b4543e6fc",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-1c0c8cda-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0x1c0c8cda49eaf0304791a7258d95089b4543e6fc",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-43e5c369-guardian-signatures",
+  "block": 26700000,
+  "contract": "0x43e5c369163395b9da8ba855f8fbc2edd25cecc2",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-43e5c369-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0x43e5c369163395b9da8ba855f8fbc2edd25cecc2",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-853046a4-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0x853046a47ef8abc462887815db30836c295dbf18",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-853046a4-guardian-signatures",
+  "block": 26700000,
+  "contract": "0x853046a47ef8abc462887815db30836c295dbf18",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-8b782997-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0x8b782997b28e00ed8379ae8b27d4e4ddfc43967e",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-8b782997-guardian-signatures",
+  "block": 26700000,
+  "contract": "0x8b782997b28e00ed8379ae8b27d4e4ddfc43967e",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-a4ef5efb-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0xa4ef5efb2f42edc4f7f5f3ab5557455db55e2464",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-a4ef5efb-guardian-signatures",
+  "block": 26700000,
+  "contract": "0xa4ef5efb2f42edc4f7f5f3ab5557455db55e2464",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-d89e8408-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0xd89e840877019d6476fc9032c93b71e583efdf88",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-d89e8408-guardian-signatures",
+  "block": 26700000,
+  "contract": "0xd89e840877019d6476fc9032c93b71e583efdf88",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-ee15eef1-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0xee15eef1019879183300e90d29eb73e4de041cb3",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-ee15eef1-guardian-signatures",
+  "block": 26700000,
+  "contract": "0xee15eef1019879183300e90d29eb73e4de041cb3",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-f38c7154-guardian-signatures",
+  "block": 26700000,
+  "contract": "0xf38c71547af666f92595219631b6329d0fd663a4",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-f38c7154-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0xf38c71547af666f92595219631b6329d0fd663a4",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-fcdaa9fd-guardian-signatures",
+  "block": 26700000,
+  "contract": "0xfcdaa9fdda483747baf0d0c08796d7a51f2787d5",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "contract-fcdaa9fd-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0xfcdaa9fdda483747baf0d0c08796d7a51f2787d5",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "mayancircle-f18f9234-signer-quorum",
+  "block": 26700000,
+  "contract": "0xf18f923480dc144326e6c65d4f3d47aa459bb41c",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "mayancircle-87f74e14-guardian-signatures",
+  "block": 26700000,
+  "contract": "0x87f74e140e835e2807467dda72a4ac5a2c74f67a",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "mayancircle-26cafc45-guardian-signatures",
+  "block": 26700000,
+  "contract": "0x26cafc452a1cf2f0eb56b028f9edc88201fdaed3",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "mayancircle-875d6d37-signer-quorum",
+  "block": 26700000,
+  "contract": "0x875d6d37ec55c8cf220b9e5080717549d8aa8eca",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "mayancircle-6731eb1c-guardian-signatures",
+  "block": 26700000,
+  "contract": "0x6731eb1cfbb75c59e639587c19539fedcbf3f65c",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "swiftsource-4bf9de6c-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0x4bf9de6ca9597ed3ae581fac2f9b02a2e6702622",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "swiftsource-4bf9de6c-guardian-signatures",
+  "block": 26700000,
+  "contract": "0x4bf9de6ca9597ed3ae581fac2f9b02a2e6702622",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "swiftsource-57a6f5cd-guardian-signatures",
+  "block": 26700000,
+  "contract": "0x57a6f5cd80de31c83c7e927db299ed24ae2d4714",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "swiftsource-5bd484dd-signer-quorum",
+  "block": 26700000,
+  "contract": "0x5bd484dde8db2f79782edbc76f0c3c405d1ff350",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "swiftsource-40ffe85a-guardian-signatures",
+  "block": 26590000,
+  "contract": "0x40ffe85a28dc9993541449464d7529a922142960",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "swiftsource-95a479e2-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0x95a479e230f91968e97b12013868bf7b165dea62",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "swiftsource-df1ded35-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0xdf1ded3553eb4cb46771c4d4a4bbf95e46018f9f",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "swiftsource-df1ded35-guardian-signatures",
+  "block": 26700000,
+  "contract": "0xdf1ded3553eb4cb46771c4d4a4bbf95e46018f9f",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "swiftsource-95a479e2-guardian-signatures",
+  "block": 26700000,
+  "contract": "0x95a479e230f91968e97b12013868bf7b165dea62",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "swiftsource-5bd484dd-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0x5bd484dde8db2f79782edbc76f0c3c405d1ff350",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "swiftsource-40ffe85a-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0x40ffe85a28dc9993541449464d7529a922142960",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "swiftsource-c05fb021-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0xc05fb021704d4709c8c058da691fdf4070574685",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "swiftsource-c05fb021-guardian-signatures",
+  "block": 26700000,
+  "contract": "0xc05fb021704d4709c8c058da691fdf4070574685",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ },
+ {
+  "card": "swiftsource-57a6f5cd-rotate-signer-before-migrating",
+  "block": 26660000,
+  "contract": "0x57a6f5cd80de31c83c7e927db299ed24ae2d4714",
+  "impl": null,
+  "attackers": [
+   "0x7165000000000000000000000000000000007165"
+  ],
+  "reads": []
+ }
+]

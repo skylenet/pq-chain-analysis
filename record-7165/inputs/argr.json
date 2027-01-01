@@ -1,0 +1,203 @@
+[
+{
+"id": "argent-0x0eef9ff2-guardians",
+"card": "proxy-0eef9ff2-guardian-recovery",
+"block": 26588000,
+"to": "0x44da3a8051ba88eab0440db3779cab9d679ae76f",
+"sig": "getGuardians(address)",
+"args": [
+"0x0eef9ff29a845403dc29ed4501ccffe406a16728"
+],
+"expect": "ok"
+},
+{
+"id": "argent-0x0eef9ff2-locked",
+"card": "proxy-0eef9ff2-guardian-recovery",
+"block": 26588000,
+"to": "0x9d58779365b067d5d3fcc6e92d237acd06f1e6a1",
+"sig": "isLocked(address)",
+"args": [
+"0x0eef9ff29a845403dc29ed4501ccffe406a16728"
+],
+"expect": "ok"
+},
+{
+"id": "argent-0x15cbeb60-guardians",
+"card": "proxy-15cbeb60-guardian-recovery",
+"block": 26588000,
+"to": "0x44da3a8051ba88eab0440db3779cab9d679ae76f",
+"sig": "getGuardians(address)",
+"args": [
+"0x15cbeb60385208b96a020ec51930aeac87c27ee9"
+],
+"expect": "ok"
+},
+{
+"id": "argent-0x15cbeb60-locked",
+"card": "proxy-15cbeb60-guardian-recovery",
+"block": 26588000,
+"to": "0x9d58779365b067d5d3fcc6e92d237acd06f1e6a1",
+"sig": "isLocked(address)",
+"args": [
+"0x15cbeb60385208b96a020ec51930aeac87c27ee9"
+],
+"expect": "ok"
+},
+{
+"id": "argent-0x584eaaab-guardians",
+"card": "proxy-584eaaab-guardian-recovery",
+"block": 26588000,
+"to": "0x44da3a8051ba88eab0440db3779cab9d679ae76f",
+"sig": "getGuardians(address)",
+"args": [
+"0x584eaaabf2e13f5542b03548021a292b8f5da423"
+],
+"expect": "ok"
+},
+{
+"id": "argent-0x584eaaab-locked",
+"card": "proxy-584eaaab-guardian-recovery",
+"block": 26588000,
+"to": "0x9d58779365b067d5d3fcc6e92d237acd06f1e6a1",
+"sig": "isLocked(address)",
+"args": [
+"0x584eaaabf2e13f5542b03548021a292b8f5da423"
+],
+"expect": "ok"
+},
+{
+"id": "argent-0x7307adab-guardians",
+"card": "proxy-7307adab-guardian-recovery",
+"block": 26588000,
+"to": "0x44da3a8051ba88eab0440db3779cab9d679ae76f",
+"sig": "getGuardians(address)",
+"args": [
+"0x7307adab9570df1eea17114f7122d1b33a8dade1"
+],
+"expect": "ok"
+},
+{
+"id": "argent-0x7307adab-locked",
+"card": "proxy-7307adab-guardian-recovery",
+"block": 26588000,
+"to": "0x9d58779365b067d5d3fcc6e92d237acd06f1e6a1",
+"sig": "isLocked(address)",
+"args": [
+"0x7307adab9570df1eea17114f7122d1b33a8dade1"
+],
+"expect": "ok"
+},
+{
+"id": "argent-0xa600c477-guardians",
+"card": "proxy-a600c477-guardian-recovery",
+"block": 26588000,
+"to": "0x44da3a8051ba88eab0440db3779cab9d679ae76f",
+"sig": "getGuardians(address)",
+"args": [
+"0xa600c4778e32cadaadb82c8382443bbc769aef77"
+],
+"expect": "ok"
+},
+{
+"id": "argent-0xa600c477-locked",
+"card": "proxy-a600c477-guardian-recovery",
+"block": 26588000,
+"to": "0x9d58779365b067d5d3fcc6e92d237acd06f1e6a1",
+"sig": "isLocked(address)",
+"args": [
+"0xa600c4778e32cadaadb82c8382443bbc769aef77"
+],
+"expect": "ok"
+},
+{
+"id": "argent-reqsig-lock",
+"card": "proxy-0eef9ff2-guardian-recovery",
+"block": 26588000,
+"to": "0x9d58779365b067d5d3fcc6e92d237acd06f1e6a1",
+"sig": "getRequiredSignatures(address,bytes)",
+"args": [
+"0x0eef9ff29a845403dc29ed4501ccffe406a16728",
+"0xf435f5a7"
+],
+"expect": "ok",
+"note": "signatures the module requires for lock(address)"
+},
+{
+"id": "argent-reqsig-unlock",
+"card": "proxy-0eef9ff2-guardian-recovery",
+"block": 26588000,
+"to": "0x9d58779365b067d5d3fcc6e92d237acd06f1e6a1",
+"sig": "getRequiredSignatures(address,bytes)",
+"args": [
+"0x0eef9ff29a845403dc29ed4501ccffe406a16728",
+"0x2f6c493c"
+],
+"expect": "ok",
+"note": "signatures the module requires for unlock(address)"
+},
+{
+"id": "argent-reqsig-executeRecovery",
+"card": "proxy-0eef9ff2-guardian-recovery",
+"block": 26588000,
+"to": "0x9d58779365b067d5d3fcc6e92d237acd06f1e6a1",
+"sig": "getRequiredSignatures(address,bytes)",
+"args": [
+"0x0eef9ff29a845403dc29ed4501ccffe406a16728",
+"0xb0ba4da0"
+],
+"expect": "ok",
+"note": "signatures the module requires for executeRecovery(address,address)"
+},
+{
+"id": "argent-reqsig-cancelRecovery",
+"card": "proxy-0eef9ff2-guardian-recovery",
+"block": 26588000,
+"to": "0x9d58779365b067d5d3fcc6e92d237acd06f1e6a1",
+"sig": "getRequiredSignatures(address,bytes)",
+"args": [
+"0x0eef9ff29a845403dc29ed4501ccffe406a16728",
+"0xc90db447"
+],
+"expect": "ok",
+"note": "signatures the module requires for cancelRecovery(address)"
+},
+{
+"id": "argent-reqsig-revokeGuardian",
+"card": "proxy-0eef9ff2-guardian-recovery",
+"block": 26588000,
+"to": "0x9d58779365b067d5d3fcc6e92d237acd06f1e6a1",
+"sig": "getRequiredSignatures(address,bytes)",
+"args": [
+"0x0eef9ff29a845403dc29ed4501ccffe406a16728",
+"0x1d97d8cc"
+],
+"expect": "ok",
+"note": "signatures the module requires for revokeGuardian(address,address)"
+},
+{
+"id": "argent-reqsig-multiCall",
+"card": "proxy-0eef9ff2-guardian-recovery",
+"block": 26588000,
+"to": "0x9d58779365b067d5d3fcc6e92d237acd06f1e6a1",
+"sig": "getRequiredSignatures(address,bytes)",
+"args": [
+"0x0eef9ff29a845403dc29ed4501ccffe406a16728",
+"0xa5efb235"
+],
+"expect": "ok",
+"note": "signatures the module requires for multiCall(address,(address,uint256,bytes)[])"
+},
+{
+"id": "argent-reqsig-transferOwnership",
+"card": "proxy-0eef9ff2-guardian-recovery",
+"block": 26588000,
+"to": "0x9d58779365b067d5d3fcc6e92d237acd06f1e6a1",
+"sig": "getRequiredSignatures(address,bytes)",
+"args": [
+"0x0eef9ff29a845403dc29ed4501ccffe406a16728",
+"0x6d435421"
+],
+"expect": "ok",
+"note": "signatures the module requires for transferOwnership(address,address)"
+}
+]
