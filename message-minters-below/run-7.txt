@@ -1,0 +1,27 @@
+## eXRD's router 0x94a766ebdfbbff21428b6c504be7405e74c02774, message from Hyperlane domain 8453 (Base)
+[PASS] test_94a766eb() (gas: 1004517)
+Logs:
+  supply, whole tokens: 894649144
+  validators: 5
+  threshold: 3
+  delivery refused
+  one key short: refused
+  validators: 5
+  threshold: 3
+  forger got, whole tokens: 894649144
+  RAW GOT: 894649144398451509597378095
+  supply now, whole tokens: 1789298288
+
+## LYX 0xc210b2cb65ed3484892167f5e05f7ab496ab0598, message from Hyperlane domain 42 (LUKSO)
+[PASS] test_c210b2cb() (gas: 797082)
+Logs:
+  supply, whole tokens: 1227018
+  validators: 3
+  threshold: 2
+  delivery refused
+  one key short: refused
+  validators: 3
+  threshold: 2
+  forger got, whole tokens: 1227018
+  RAW GOT: 1227018283407354849257537
+  supply now, whole tokens: 2454036

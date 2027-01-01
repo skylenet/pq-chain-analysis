@@ -1,0 +1,16 @@
+## LOOPIN's NTT manager 0x6be6cc3825f29ebbd014487b30512984b2c0cdf3, as it is at the block (paused)
+[PASS] test_6be6cc38_paused() (gas: 434644)
+Logs:
+  guardian keys replaced: 13
+  paused at the block: a forged message is refused
+
+## LOOPIN's NTT manager 0x6be6cc3825f29ebbd014487b30512984b2c0cdf3, message from Wormhole chain 1 (Solana), once its owner unpauses it
+[PASS] test_6be6cc38_unpaused() (gas: 968482)
+Logs:
+  supply, whole tokens: 3649151
+  the owner unpauses the manager
+  guardian keys replaced: 13
+  12 signatures: refused
+  paid at once, whole tokens: 0
+  RAW GOT after a day: 3649151130455120000000000
+  supply now, whole tokens: 7298302

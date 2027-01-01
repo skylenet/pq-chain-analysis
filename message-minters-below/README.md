@@ -49,3 +49,19 @@ All three refuse the message one verifier short. All four tests pass.
 - XVS's bridge `0x888e3176` mints XVS `0xd3cc9d8f` within a limit in USD per message and per day for BNB Chain, priced by its oracle. A message just over the per-message limit mints nothing. Ten messages at the limit mint 45,179 XVS each, and the eleventh mints nothing.
 
 All five refuse the message one verifier short. All five tests pass.
+
+## The fifth batch, Hyperlane (`run-7.txt`)
+
+`MintersBelow7.t.sol` forges a Hyperlane transfer to two routers that use the Mailbox's default security module. That module needs both a pause switch, which is not paused, and a module chosen by origin, which takes either of two multisigs. The test replaces the addresses of the first validators of the message-id multisig in its code with test keys, in the same order, signs the message's checkpoint, and calls `Mailbox.process`.
+
+- eXRD's router `0x94a766eb` (HypFiatToken) mints eXRD `0x6468e79a`. From Base, 3 of 5 validators: three test keys mint 894,649,144 eXRD, as many as exist.
+- LYX `0xc210b2cb` (HypERC20Pausable) mints itself. From LUKSO, 2 of 3 validators: two test keys mint 1,227,018 LYX, as many as exist.
+
+Both refuse the message with one key fewer.
+
+## The fifth batch, NTT (`run-8.txt`)
+
+`MintersBelow8.t.sol` replaces the first 13 of the 19 keys of Wormhole's guardian set 8 in the core bridge's storage with test keys, and sends LOOPIN's transceiver `0x42e3ec58` a message from its Solana peer for the whole supply.
+
+- At the block the manager `0x6be6cc38` is paused, and the message is refused.
+- The second test has the owner `0x4f479378` unpause it. 12 signatures are refused. With 13 the transfer exceeds the inbound limit of 1 LOOPIN a day, so it is queued; a day later `completeInboundQueuedTransfer` pays 3,649,151 LOOPIN, as many as exist.
