@@ -1,0 +1,72 @@
+## contract-4d9d888e-signer-quorum, 0x4d9d888e934c35663756220bdb75fe51505fffdc, block 26,752,100
+Ran 11 tests for test/SignerQuorumBridge.t.sol:SignerQuorumBridge
+[PASS] test_halted() (gas: 132754)
+Logs:
+  halted, paid: 0
+  halted: refused
+
+[PASS] test_noSignerChange() (gas: 108052)
+Logs:
+  initializeBridge again from its deployer, ok: 0
+  initializeBridge from another account, ok: 0
+  halt from a non-signer, ok: 0
+  initializeBridge and halt from outside: refused
+
+[PASS] test_oneKeyTwice() (gas: 143342)
+Logs:
+  one key twice, paid: 0
+  one key's signature twice: refused
+
+[PASS] test_oneSignatureChanged() (gas: 149812)
+Logs:
+  one signature changed, paid: 0
+  one signature changed: refused
+
+[PASS] test_overLimit() (gas: 136025)
+Logs:
+  more than held, paid: 0
+  more than the balance: refused
+  100,000 USDC + 1 in one release: refused
+
+[PASS] test_paysOut() (gas: 241799)
+Logs:
+  held before, USDC raw: 17664630580
+  forger got, USDC raw: 17664630580
+  bridge left, USDC raw: 0
+
+[PASS] test_realSigners() (gas: 145041)
+Logs:
+  test keys with the real signers, paid: 0
+  test keys against the real signers: refused
+
+[PASS] test_replay() (gas: 255444)
+Logs:
+  first release: paid
+  same id again, paid: 0
+  same id again: refused
+
+[PASS] test_signers() (gas: 96888)
+Logs:
+  signer: 0x1C3eaC6F7f8BDE59c205c658F062a2faBA4Bf109
+    has code: 0
+  signer: 0x62A24366a7bF19830eBf49c4a4227A9776D75F79
+    has code: 0
+  signer: 0x7025695eAdacB18D390829a5c0CE0194483dDA6C
+    has code: 0
+  signers: 3
+  signatures needed: 2
+  held, USDC raw: 17664630580
+
+[PASS] test_swapped() (gas: 149979)
+Logs:
+  signatures out of order, paid: 0
+  signatures out of ascending order: refused
+
+[PASS] test_thirdKeyNotSigner() (gas: 152347)
+Logs:
+  one signer and one non-signer, paid: 0
+  one signer with one non-signer: refused
+
+Suite result: ok. 11 passed; 0 failed; 0 skipped; finished in 8.27s (5.34s CPU time)
+
+Ran 1 test suite in 8.28s (8.27s CPU time): 11 tests passed, 0 failed, 0 skipped (11 total tests)
