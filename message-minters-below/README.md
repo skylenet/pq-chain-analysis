@@ -29,3 +29,13 @@ All eleven pass.
 ## SBC with its minter role granted again (`run-4.txt`)
 
 `MintersBelow4.t.sol` has SBC's token admin `0xb180f980` grant the token's minter role back to the adapter `0xb9d852a3`, which lost it at block 26,608,597. Then it runs the first batch's test. The forged message mints as many SBC as exist, and the message one verifier short is refused.
+
+## The fifth batch (`run-5.txt`)
+
+`MintersBelow5.t.sol` runs the first batch's test on three more LayerZero v2 contracts, each from the route of its last delivery.
+
+- PANGEA `0x6434e57e` reports a fixed `totalSupply()`, so the test also logs `localSupply()`, the sum of the balances on Ethereum. The forged message mints 1,773,243,036 PANGEA, as many as the token reports, and `localSupply()` grows by that amount.
+- Hex Trust's USDX `0x7a486f80` mints 150,000 USDX, its whole supply, once more.
+- CADC's adapter `0x07104f96` has the zero value as its peer for Base, and another account cannot set one. The second test has its admin `0x3f09aa24` set a peer again. The forged message then mints 74.98 CADC, all of the minter allowance the token has left for the adapter.
+
+All three refuse the message one verifier short. All four tests pass.

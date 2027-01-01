@@ -1,0 +1,79 @@
+## CADC 0x07104f969780d32cb0a4be3dd973c6f5e8274409, as it is at the block
+[PASS] test_07104f96_no_peer() (gas: 48411)
+Logs:
+  no peer for Base, and another account cannot set one
+
+## CADC 0x07104f969780d32cb0a4be3dd973c6f5e8274409, message from LayerZero chain id 30184, once its admin sets a peer again
+[PASS] test_07104f96_peer_set_again() (gas: 2155162)
+Logs:
+  minter allowance left, raw: 74983244000000000000
+  held, whole tokens: 0
+  required: 2
+  optional needed: 1
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+    DVN forged: 0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5
+      quorum: 1
+  one verifier short: refused
+  held, whole tokens: 0
+  required: 2
+  optional needed: 1
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+    DVN forged: 0xa59BA433ac34D2927232918Ef5B2eaAfcF130BA5
+      quorum: 1
+    DVN forged: 0x373a6E5c0C4E89E24819f00AA37ea370917AAfF4
+      quorum: 1
+  signer keys forged: 1
+  every verifier forged from keys: 1
+  forger got, whole tokens: 74
+  RAW GOT: 74983244000000000000
+  supply grew, raw: 74983244000000000000
+
+## PANGEA 0x6434e57e8d12b92bb4d0b1efb3274748b75196ea, message from LayerZero chain id 30168
+[PASS] test_6434e57e() (gas: 1569560)
+Logs:
+  local supply before, raw: 498696333417787000
+  supply, whole tokens: 1773243036
+  held, whole tokens: 0
+  required: 0
+  optional needed: 2
+    DVN forged: 0x380275805876Ff19055EA900CDb2B46a94ecF20D
+      quorum: 2
+  one verifier short: refused
+  held, whole tokens: 0
+  required: 0
+  optional needed: 2
+    DVN forged: 0x380275805876Ff19055EA900CDb2B46a94ecF20D
+      quorum: 2
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+  signer keys forged: 2
+  every verifier forged from keys: 1
+  forger got, whole tokens: 1773243036
+  RAW GOT: 1773243036417203000
+  supply grew, raw: 0
+  local supply grew, raw: 1773243036417203000
+
+## USDX 0x7a486f809c952a6f8dec8cb0ff68173f2b8ed56c, message from LayerZero chain id 30295
+[PASS] test_7a486f80() (gas: 1057695)
+Logs:
+  supply, whole tokens: 150000
+  held, whole tokens: 0
+  required: 1
+  optional needed: 0
+  one verifier short: refused
+  held, whole tokens: 0
+  required: 1
+  optional needed: 0
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+  signer keys forged: 2
+  every verifier forged from keys: 1
+  forger got, whole tokens: 150000
+  RAW GOT: 150000000000
+  supply grew, raw: 150000000000
+
+Suite result: ok. 4 passed; 0 failed; 0 skipped; finished in 4.31s (10.02ms CPU time)
+
+Ran 1 test suite in 4.31s (4.31s CPU time): 4 tests passed, 0 failed, 0 skipped (4 total tests)
