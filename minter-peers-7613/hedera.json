@@ -1,0 +1,18 @@
+{
+ "connector": "0x00000000000000000000000000000000009c1fcc",
+ "connector_code_bytes": 11764,
+ "token": "0x0000000000000000000000000000000000992f8e",
+ "token_symbol": "QAIT",
+ "token_decimals": 8,
+ "token_supply_raw": "1000000000000000000",
+ "balance_raw": "659549571999973346",
+ "balance_ui": "6595495719.999734",
+ "peer_30101": "0x2c9a0895a18c6ba7404e86bc5aec0518f859181a",
+ "peer_30101_is_eth_token": true,
+ "owner": "0x0000000000000000000000000000000000992f79",
+ "owner_code_bytes": 0,
+ "endpoint_delegate": "0x0000000000000000000000000000000000992f79",
+ "rate_limiter": false,
+ "rate_limit_config": false,
+ "note": "the QAIT HTS Connector on Hedera: an OFT adapter that locks QAIT and pays it out on an inbound message from the peer 0x2c9a0895; no rate limiter"
+}
