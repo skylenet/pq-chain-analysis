@@ -1,0 +1,389 @@
+{
+ "baseoft": {
+  "30184": {
+   "peer": "0xe14849afe32626d45c4ef9379bf14dc4b1166c59",
+   "token": "0xe14849afe32626d45c4ef9379bf14dc4b1166c59",
+   "self": true,
+   "code_len": 12328,
+   "symbol": "SOPHIA",
+   "decimals": 18,
+   "total_supply": 3900000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30255": {
+   "peer": "0x2eb21db64587a1dbce7334413f01c0ddb394ceaf",
+   "token": "0x4dbcc239b265295500d2fe2d0900629bdcbbd0fb",
+   "self": false,
+   "code_len": 10815,
+   "symbol": "SOPHIA",
+   "decimals": 18,
+   "total_supply": 100000000000000000000000000,
+   "peer_balance": 4301000000000000,
+   "local_supply": null
+  }
+ },
+ "cdcsol": {
+  "30168": {
+   "chain": "solana",
+   "chainType": "solana",
+   "peer": "0xec65d0e007e57488420924b3224689a0edb268c3"
+  },
+  "30359": {
+   "peer": "0xa5fad32b0cd62a5d211c556399ff51d09891f54f",
+   "token": "0xa5fad32b0cd62a5d211c556399ff51d09891f54f",
+   "self": true,
+   "code_len": 12493,
+   "symbol": "CDCSOL",
+   "decimals": 9,
+   "total_supply": 2999999809000,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ },
+ "heliocoin": {
+  "30102": {
+   "peer": "0xf08796ebaae828a0131ddcc90488064c77dca749",
+   "token": "0xf08796ebaae828a0131ddcc90488064c77dca749",
+   "self": true,
+   "code_len": 11035,
+   "symbol": "HELIO",
+   "decimals": 18,
+   "total_supply": 243767171743499000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30184": {
+   "peer": "0xf08796ebaae828a0131ddcc90488064c77dca749",
+   "token": "0xf08796ebaae828a0131ddcc90488064c77dca749",
+   "self": true,
+   "code_len": 11035,
+   "symbol": "HELIO",
+   "decimals": 18,
+   "total_supply": 249689565172611000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30416": {
+   "peer": "0xf08796ebaae828a0131ddcc90488064c77dca749",
+   "token": "0xf08796ebaae828a0131ddcc90488064c77dca749",
+   "self": true,
+   "code_len": 11035,
+   "symbol": "HELIO",
+   "decimals": 18,
+   "total_supply": 257856904832678000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ },
+ "lsd": {
+  "30102": {
+   "peer": "0xe18d27ec06dfa5f46dc1f97f367bc583e258af7e",
+   "token": "0xcd1b51b87a8a7137d6421ba5a976225187a26777",
+   "self": false,
+   "code_len": 19168,
+   "symbol": "LSD",
+   "decimals": 18,
+   "total_supply": 210000000000000000000000000,
+   "peer_balance": 1100000000000000000,
+   "local_supply": null
+  },
+  "30184": {
+   "peer": "0x7e5ed3c8b3b58e963a2c1871aa950cad1b357d7b",
+   "token": "0x7e5ed3c8b3b58e963a2c1871aa950cad1b357d7b",
+   "self": true,
+   "code_len": 24048,
+   "symbol": "LSD",
+   "decimals": 18,
+   "total_supply": 1100000000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ },
+ "mellowoft-57a013ac": {
+  "30321": {
+   "error": "no public RPC answered"
+  }
+ },
+ "mellowoft-f85932ac": {
+  "30255": {
+   "peer": "0x24e6d68a553ba3146e10cdb06e9db996cea2bbba",
+   "token": "0xfc00000000000000000000000000000000000002",
+   "self": false,
+   "code_len": 11243,
+   "symbol": "WFRAX",
+   "decimals": 18,
+   "total_supply": 37944328094016571891913235,
+   "peer_balance": 85563811000000000000,
+   "local_supply": null
+  }
+ },
+ "midaslzmintburnoftadapter": {
+  "30390": {
+   "peer": "0x01859189cf84b01efc545bbf2ca1e130cee134ad",
+   "token": "0x6cf55183ea297ba200cf88419bba156eba2ed206",
+   "self": false,
+   "code_len": 13682,
+   "symbol": "mROX",
+   "decimals": 18,
+   "total_supply": 4905781325314686300241898,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ },
+ "novacrossassit": {
+  "30102": {
+   "peer": "0xb081f7e880ccd4988fe415b7d79fdf03972328b8",
+   "token": "0xb081f7e880ccd4988fe415b7d79fdf03972328b8",
+   "self": true,
+   "code_len": 12602,
+   "symbol": "BYTE",
+   "decimals": 18,
+   "total_supply": 999993865339956000000000000,
+   "peer_balance": 3436015613430000000000000,
+   "local_supply": null
+  },
+  "30184": {
+   "peer": "0xb081f7e880ccd4988fe415b7d79fdf03972328b8",
+   "token": "0xb081f7e880ccd4988fe415b7d79fdf03972328b8",
+   "self": true,
+   "code_len": 12539,
+   "symbol": "BYTE",
+   "decimals": 18,
+   "total_supply": 6134660044000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ },
+ "oftburnmint": {
+  "30168": {
+   "chain": "solana",
+   "chainType": "solana",
+   "peer": "0x3b9b7c5daca76514deaadc51733ad858334f6253"
+  },
+  "30322": {
+   "peer": "0xbcd43a419dbcd62cc97eeaee63f33dc20ebad12a",
+   "token": "0xaa0ccf4b735c7802a35fe9ea0b6acb16c7f58ef2",
+   "self": false,
+   "code_len": 834,
+   "symbol": "USDX",
+   "decimals": 6,
+   "total_supply": 10035000,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ },
+ "pharosoft": {
+  "30102": {
+   "peer": "0xed11b975352072379416d307ec26cb90917163b2",
+   "token": "0xed11b975352072379416d307ec26cb90917163b2",
+   "self": true,
+   "code_len": 19256,
+   "symbol": "PHTEST",
+   "decimals": 18,
+   "total_supply": 999999191254830735774880603,
+   "peer_balance": 0,
+   "local_supply": 249999889073257735774880603
+  },
+  "30184": {
+   "peer": "0xed11b975352072379416d307ec26cb90917163b2",
+   "token": "0xed11b975352072379416d307ec26cb90917163b2",
+   "self": true,
+   "code_len": 19256,
+   "symbol": "PHTEST",
+   "decimals": 18,
+   "total_supply": 999999191254831000000000000,
+   "peer_balance": 0,
+   "local_supply": 249999999999997000000000000
+  },
+  "30416": {
+   "peer": "0xed11b975352072379416d307ec26cb90917163b2",
+   "token": "0xed11b975352072379416d307ec26cb90917163b2",
+   "self": true,
+   "code_len": 19256,
+   "symbol": "PHTEST",
+   "decimals": 18,
+   "total_supply": 999999191254830502544833679,
+   "peer_balance": 0,
+   "local_supply": 249999651090787502544833679
+  }
+ },
+ "stonebtclayerzeroadapter": {
+  "30102": {
+   "peer": "0x2b1d947f995cdad9ee38aed2096c75fcbb47ec8d",
+   "token": "0x3421981450758e341f2b91397bb7b76a556cb20b",
+   "self": false,
+   "code_len": 12392,
+   "symbol": "SSBTC",
+   "decimals": 18,
+   "total_supply": 1256829185330379,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30214": {
+   "peer": "0x061b9977d71c9d88830a8b9a828f100769504692",
+   "token": "0xc082a0b539a87782131a90cddcfb85c465c23544",
+   "self": false,
+   "code_len": 12392,
+   "symbol": "SSBTC",
+   "decimals": 18,
+   "total_supply": 346000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ },
+ "tipstokenoft": {
+  "30102": {
+   "peer": "0x8f038951a86040cef6e7a1af6e4fd0e5b265ed3b",
+   "token": "0x6edab3e1f4ad3c970e28050e617a87560437f5d5",
+   "self": false,
+   "code_len": 18221,
+   "symbol": "TPTP",
+   "decimals": 18,
+   "total_supply": 1000000000000000000000000000,
+   "peer_balance": 2000000000000000000,
+   "local_supply": null
+  },
+  "30109": {
+   "peer": "0x3de772e9304c00181c0ca28a57f21e8ad9bb231f",
+   "token": "0x3de772e9304c00181c0ca28a57f21e8ad9bb231f",
+   "self": true,
+   "code_len": 21274,
+   "symbol": "TPTP",
+   "decimals": 18,
+   "total_supply": 2000000000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ },
+ "undead": {
+  "30102": {
+   "peer": "0x349e08c9ef98ba3e1398c19a469bc6942f64a32f",
+   "token": "0x349e08c9ef98ba3e1398c19a469bc6942f64a32f",
+   "self": true,
+   "code_len": 20946,
+   "symbol": "uDEAD",
+   "decimals": 18,
+   "total_supply": 12000000000000000000000000,
+   "peer_balance": 64628308509071457733091,
+   "local_supply": null
+  },
+  "30110": {
+   "peer": "0x349e08c9ef98ba3e1398c19a469bc6942f64a32f",
+   "token": "0x349e08c9ef98ba3e1398c19a469bc6942f64a32f",
+   "self": true,
+   "code_len": 20946,
+   "symbol": "uDEAD",
+   "decimals": 18,
+   "total_supply": 16000000500000000000000000,
+   "peer_balance": 39604168415864978902930,
+   "local_supply": null
+  },
+  "30111": {
+   "peer": "0x349e08c9ef98ba3e1398c19a469bc6942f64a32f",
+   "token": "0x349e08c9ef98ba3e1398c19a469bc6942f64a32f",
+   "self": true,
+   "code_len": 20946,
+   "symbol": "uDEAD",
+   "decimals": 18,
+   "total_supply": 3999996000000000000000000,
+   "peer_balance": 39604078762306610407853,
+   "local_supply": null
+  },
+  "30184": {
+   "peer": "0x349e08c9ef98ba3e1398c19a469bc6942f64a32f",
+   "token": "0x349e08c9ef98ba3e1398c19a469bc6942f64a32f",
+   "self": true,
+   "code_len": 20946,
+   "symbol": "uDEAD",
+   "decimals": 18,
+   "total_supply": 51765844160793246487467231,
+   "peer_balance": 7816452847620377493197,
+   "local_supply": null
+  }
+ },
+ "xombol": {
+  "30102": {
+   "peer": "0xc064a35898d69f2c84d0094c603985ba1490a52b",
+   "token": "0xc064a35898d69f2c84d0094c603985ba1490a52b",
+   "self": true,
+   "code_len": 12493,
+   "symbol": "XOM",
+   "decimals": 18,
+   "total_supply": 16358147000000000000000000,
+   "peer_balance": 26200000000000000000000,
+   "local_supply": null
+  },
+  "30106": {
+   "peer": "0xc064a35898d69f2c84d0094c603985ba1490a52b",
+   "token": "0xc064a35898d69f2c84d0094c603985ba1490a52b",
+   "self": true,
+   "code_len": 12493,
+   "symbol": "XOM",
+   "decimals": 18,
+   "total_supply": 56969000000000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30109": {
+   "peer": "0xc064a35898d69f2c84d0094c603985ba1490a52b",
+   "token": "0xc064a35898d69f2c84d0094c603985ba1490a52b",
+   "self": true,
+   "code_len": 12493,
+   "symbol": "XOM",
+   "decimals": 18,
+   "total_supply": 4593000000000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30110": {
+   "peer": "0xc064a35898d69f2c84d0094c603985ba1490a52b",
+   "token": "0xc064a35898d69f2c84d0094c603985ba1490a52b",
+   "self": true,
+   "code_len": 12493,
+   "symbol": "XOM",
+   "decimals": 18,
+   "total_supply": 559011000000000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30111": {
+   "peer": "0xc064a35898d69f2c84d0094c603985ba1490a52b",
+   "token": "0xc064a35898d69f2c84d0094c603985ba1490a52b",
+   "self": true,
+   "code_len": 12493,
+   "symbol": "XOM",
+   "decimals": 18,
+   "total_supply": 172577000000000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30168": {
+   "chain": "solana",
+   "chainType": "solana",
+   "peer": "0x28fff117d378fb3d283d5f4731c50beeaf373fb6"
+  },
+  "30184": {
+   "peer": "0xc064a35898d69f2c84d0094c603985ba1490a52b",
+   "token": "0xc064a35898d69f2c84d0094c603985ba1490a52b",
+   "self": true,
+   "code_len": 12493,
+   "symbol": "XOM",
+   "decimals": 18,
+   "total_supply": 25460823000000000000000000,
+   "peer_balance": 20400000000000000000000,
+   "local_supply": null
+  },
+  "30332": {
+   "peer": "0xc064a35898d69f2c84d0094c603985ba1490a52b",
+   "token": "0xc064a35898d69f2c84d0094c603985ba1490a52b",
+   "self": true,
+   "code_len": 12493,
+   "symbol": "XOM",
+   "decimals": 18,
+   "total_supply": 16197667000000000000000000,
+   "peer_balance": 101200000000000000000000,
+   "local_supply": null
+  }
+ }
+}

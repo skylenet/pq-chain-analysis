@@ -1,0 +1,6 @@
+BaseOFT eid 30255 slot 5 supply 0.000201 out [(0.004301, 0.000165460060490186, 'SENT'), (0.00018, 0.000165460060490186, 'SENT')]
+CDCSOL eid 30168 slot 5 supply 0.000107 out [(2999.999916, 0.000721203913327849, 'SENT'), (9.6e-05, 0.000721203913327849, 'SENT')]
+LSD eid 30102 slot 5 supply 0.0 out [(1.1, 0.000991014408536314, 'SENT')]
+MellowOFT (rsM-BTC) eid 30321 slot 5 supply 0.045808 out [(0.045808, 'quote', "{'code': 3, 'message': 'execution reverted', 'data': '0xc3baa0b70000000000000000000000000000000000000000000000"), (0.041227, 'quote', "{'code': 3, 'message': 'execution reverted', 'data': '0xc3baa0b70000000000000000000000000000000000000000000000")]
+MellowOFT (rstFRAX) eid 30255 slot 5 supply 85.563811 out [(85.563811, 0.000165460088581471, 'SENT'), (77.007429, 0.000165460088581471, 'SENT')]
+TipsTokenOFT eid 30102 slot 5 supply 0.0 out [(2.0, 0.000992429541703905, 'SENT')]
