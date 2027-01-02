@@ -1,0 +1,35 @@
+block 26740000
+factory 0x75831a60b2fbe664e558e75d07cec63dedcd01d9 deployer 0xebfec8a9ea678432587856c9d0612c98e82257f2
+== SYNC 0xf1d50fc071eef0861084c4fba86cdf8424a965aa
+  delegate 0x0000000000000000000000000000000000000000 code bytes 0
+  owner no owner() answer
+  bytecode bytes 8773 DELEGATECALL ops 0 SELFDESTRUCT ops 0
+  endpoint setConfig from delegate 0x0000000000000000000000000000000000000000 -> 0x
+  endpoint setConfig from other 0x1111111111111111111111111111111111111111 -> reverted 0xc4c52593
+== LockstepToken 0x5f9314ff28817500bf3c556f372766e7919dc8f6
+  delegate 0x000000000000000000000000000000000000dead code bytes 0
+  owner 0x75831a60b2fbe664e558e75d07cec63dedcd01d9
+  owner code bytes 24225
+  bytecode bytes 13332 DELEGATECALL ops 0 SELFDESTRUCT ops 0
+  selector present setDelegate(address) direct
+  selector present setEnforcedOptions((uint32,uint16,bytes)[]) direct
+  selector present setPeer(uint32,bytes32) direct
+  selector present transferOwnership(address) direct
+  endpoint setConfig from delegate 0x000000000000000000000000000000000000dead -> 0x
+  endpoint setConfig from other 0x1111111111111111111111111111111111111111 -> reverted 0xc4c52593
+== factory 0x75831a60b2fbe664e558e75d07cec63dedcd01d9
+  owner 0x17de200ac6b555fe9faf8482c9b1be8f950b96f7
+  pendingOwner 0x0000000000000000000000000000000000000000
+  owner code bytes 0 owner nonce 35
+  deployer 0xebfec8a9ea678432587856c9d0612c98e82257f2
+  selector present setDelegate(address) direct
+  selector present setEnforcedOptions((uint32,uint16,bytes)[]) shifted
+  selector present transferOwnership(address) direct
+== deployer 0xebfec8a9ea678432587856c9d0612c98e82257f2 bytes 22611
+  selector present setConfig(address,address,(uint32,uint32,bytes)[]) shifted
+  selector present setSendLibrary(address,uint32,address) shifted
+  selector present setReceiveLibrary(address,uint32,address,uint256) direct
+  selector present setDelegate(address) direct
+  selector present setEnforcedOptions((uint32,uint16,bytes)[]) direct
+  selector present setPeer(uint32,bytes32) direct
+  selector present transferOwnership(address) direct

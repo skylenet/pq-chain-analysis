@@ -1,0 +1,6 @@
+== closed SYNC OFT program EtsL4MN2pjTiYdg8NhBXgHhe7mf9ZrQRwiUtFMwQ4AEF
+slot 489005953 err {'InstructionError': [0, 'UnsupportedProgramId']} fee 5000
+logs ['Program EtsL4MN2pjTiYdg8NhBXgHhe7mf9ZrQRwiUtFMwQ4AEF invoke [1]', 'Program is not cached', 'Program EtsL4MN2pjTiYdg8NhBXgHhe7mf9ZrQRwiUtFMwQ4AEF failed: Unsupported program id']
+== endpoint program (control) 76y77prsiCMvXMjuoZ5VRrhG5qYBrUMYTE5WgHqgjEn6
+slot 489005953 err {'InstructionError': [0, {'Custom': 101}]} fee 5000
+logs ['Program 76y77prsiCMvXMjuoZ5VRrhG5qYBrUMYTE5WgHqgjEn6 invoke [1]', 'Program log: AnchorError occurred. Error Code: InstructionFallbackNotFound. Error Number: 101. Error Message: Fallback functions are not supported.', 'Program 76y77prsiCMvXMjuoZ5VRrhG5qYBrUMYTE5WgHqgjEn6 consumed 1834 of 200000 compute units', 'Program 76y77prsiCMvXMjuoZ5VRrhG5qYBrUMYTE5WgHqgjEn6 failed: custom program error: 0x65']
