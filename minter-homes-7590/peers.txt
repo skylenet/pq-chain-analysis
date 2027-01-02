@@ -1,0 +1,45 @@
+## ct-e3d89986
+  eid 30102 bsc: peer 0xe3d89986cfedd75b428ff318a64afc4bd26d5308 burn-and-mint; token() is itself; peers(30101) 0x000000000000000000000000e3d89986cfedd75b428ff318a64afc4bd26d5308; self balance 0
+## hardoft-63fe3eb2
+  eid 30102 bsc: peer 0x0f1e2c34f688d68af730cbd0b79bb4b5519e00e0 burn-and-mint; token() is itself; peers(30101) 0x00000000000000000000000063fe3eb27e98da740ee24ab5cc1a17ebd20fec1c; self balance 0
+  eid 30177 kava: peer 0xadc565c6bc2dcc268abdd4408ac156e0d00fcb62 adapter; token() 0x25e9171c98fc1924fa9415cf50750274f0664764 (HARD, 6 decimals); escrow 1032.817113 (1032817113)
+  eid 30420 tron: peer 0xe1c8869751fef3aa3500c208fbc01b2b25737be1 burn-and-mint; token() is itself; peers(30101) 0x0000000000000000000000000f1e2c34f688d68af730cbd0b79bb4b5519e00e0; self balance 0
+## mellowoft-1e6b0ff8
+  eid 30321 lisk: peer 0xcdf0b12ef7716f3848f98d77dd842bfbdcf6b857 adapter; token() 0xac485391eb2d7d88253a7f1ef18c37f4242d1a24 (LSK, 18 decimals); escrow 290.575267 (290575267000000000000)
+## memeticoft-d8e24640
+  eid 30184 base: peer 0xd8e24640a0b4a9af643fa7a9890e9ef3de0d5677 burn-and-mint; token() is itself; peers(30101) 0x000000000000000000000000d8e24640a0b4a9af643fa7a9890e9ef3de0d5677; self balance 0
+  eid 30339 ink: peer 0xac73938f66b119a7c8272552be836d06b668b53c burn-and-mint; token() is itself; peers(30101) 0x000000000000000000000000d8e24640a0b4a9af643fa7a9890e9ef3de0d5677; self balance 0
+  eid 30416 robinhood: peer 0x97ca7090551f07bf19aeb6f822fe5e32bd5235e2 adapter; token() 0xf70ed9d0b1d106cd68bd79753262cd500bf75163 (memetic, 18 decimals); escrow 723157108.724126 (723157108724126000000000000)
+## midaslzmintburnoftadapter-55b40c5e
+  eid 30367 hyperliquid: peer 0x5d6ffd092776ac02bbbcbf8eae8e62a75adb3e10 adapter; token() 0x94bf32bd7de56e80778530919292beff503ec9e6 (obeatUSD, 18 decimals); escrow 0.0 (0)
+## myoft-f7b4358d
+  eid 30184 base: peer 0xe223ba1e03b10ae9f930fcc0de59248a1d7d8c15 burn-and-mint; token() is itself; peers(30101) 0x000000000000000000000000f7b4358d2c6b05a1bb98c947a56df64b5d6e6754; self balance 0
+## ofttoken9seeded-c2908db3
+## pharosoft-200108fc
+  eid 30102 bsc: peer 0x200108fc3179fd7b8607f714a17139665472fc59 burn-and-mint; token() is itself; peers(30101) 0x000000000000000000000000200108fc3179fd7b8607f714a17139665472fc59; self balance 0
+  eid 30184 base: peer 0x200108fc3179fd7b8607f714a17139665472fc59 burn-and-mint; token() is itself; peers(30101) 0x000000000000000000000000200108fc3179fd7b8607f714a17139665472fc59; self balance 0
+  eid 30416 robinhood: peer 0x200108fc3179fd7b8607f714a17139665472fc59 burn-and-mint; token() is itself; peers(30101) 0x000000000000000000000000200108fc3179fd7b8607f714a17139665472fc59; self balance 0
+## s88-e9c2c9be
+  eid 30102 bsc: peer 0xe9c2c9be78ad0a06151295192549bf7789aa4114 burn-and-mint; token() is itself; peers(30101) 0x000000000000000000000000e9c2c9be78ad0a06151295192549bf7789aa4114; self balance 0
+  eid 30110 arbitrum: peer 0xe9c2c9be78ad0a06151295192549bf7789aa4114 burn-and-mint; token() is itself; peers(30101) 0x000000000000000000000000e9c2c9be78ad0a06151295192549bf7789aa4114; self balance 0
+  eid 30184 base: peer 0xe9c2c9be78ad0a06151295192549bf7789aa4114 burn-and-mint; token() is itself; peers(30101) 0x000000000000000000000000e9c2c9be78ad0a06151295192549bf7789aa4114; self balance 0
+  eid 30416 robinhood: peer 0xe9c2c9be78ad0a06151295192549bf7789aa4114 burn-and-mint; token() is itself; peers(30101) 0x000000000000000000000000e9c2c9be78ad0a06151295192549bf7789aa4114; self balance 0
+## sershtoken-cdc9ad7f
+  eid 30102 bsc: peer 0x5bee56794c80ba67b63175a6eae345549aa01852 adapter; token() 0x84affeef925cdce87f8a99b7b2e540da5140fc09 (SERSH, 18 decimals); escrow 100046.566515 (100046566515000000000000)
+  eid 30184 base: peer 0x52478bd333bf7b6a7547bb905a38ae5f3436d119 burn-and-mint; token() is itself; peers(30101) 0x000000000000000000000000cdc9ad7f29b1f40d8e4b6d90fd9596fbd3733155; self balance 0
+## shareoft-0c0104e3
+  eid 30110 arbitrum: peer 0xa06a65032b78106ea47d122387e40e1fbcba942d burn-and-mint; token() is itself; peers(30101) 0x0000000000000000000000000c0104e35a101de9af2e0cb307a15e1175580bd5; self balance 0
+  eid 30367 hyperliquid: peer 0xc92cdd68986c268a468a3cb11894b9ebbb8c3914 adapter; token() 0x97df58ce4489896f4ec7d16b59b64ad0a56243a8 (xBTC, 18 decimals); escrow 653.546063 (653546063000000000000)
+## silenciotestoft-c14c3513
+  eid 30184 base: peer 0xcf426bc4fb42fe4f32e1cae104abaff3e739b558 burn-and-mint; token() is itself; peers(30101) 0x000000000000000000000000c14c3513e0f1df5221a74fc831cbf474c950dcbe; self balance 0
+  eid 30302 peaq: peer 0x93621f4536ff0dc7455045c99d9c8cf5611b9a42 adapter; token() 0xbaf1c6d1128a124c539ca68bd7620ec5d0a2fc35 (SLCT, 18 decimals); escrow 10000.0 (10000000000000000000000)
+## yieldxyzoft-01e2bc28
+  eid 30184 base: peer 0x7e378850544863fde2e39eaf878957684a002073 adapter; token() 0xa0e430870c4604ccfc7b38ca7845b1ff653d0ff1 (mwETH, 18 decimals); escrow 0.0001 (100000000000000)
+## zgeth-oft-b6a3ad99
+## Solana peers (eid 30168)
+  hardoft-63fe3eb2: store DvBYD86RKtKeRi4Xmy88GEMov1gFqcQaiL68RzXAiH7j program 5Bu6CcAgMVQ7nmY2faDADpY1No3iBAXDmohAJeuiGzSW oft_type 0 token_mint 2cxr5BU6XVkDm7qaPFby5fBZaFDC1DyQvjjtb1Qkvnxp token_escrow FEMGnyMCmygJy2rJeiD4CJEtK93A3JAva1ScaqEq6ghN escrow 0 peer(30101) 0x00000000000000000000000063fe3eb27e98da740ee24ab5cc1a17ebd20fec1c paused False pauser 0 unpauser 0 upgrade_authority ?
+  myoft-f7b4358d: store 6kfKnGubFEyX2GA1yrLS2RRbD1CBRnzVxSGepXMiR266 program 9MXzxxBeSiTByU8UagAKBS1eyhauFiJgdczKCGrNXi26 oft_type 1 token_mint 6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN token_escrow 4pWceQdp1REUENpQFdUcyMZry8gCU5tSfvm7hYfPYFVT escrow 24238.676095 peer(30101) 0x000000000000000000000000f7b4358d2c6b05a1bb98c947a56df64b5d6e6754 paused False pauser 0 unpauser 0 upgrade_authority 6cANSjymQoDWDbkVtjHFAfc3xWuwPy4jj2r9NyZi1wHp
+  ofttoken9seeded-c2908db3: store 9aeaRHgETzGgd4c7i13eMte5ZMMceRi1n2Veegk3ZEJF program 46KaqgEC2gkZPQaZF1x71z8G2SiAGyezZ5aTu1dr4tYf oft_type 1 token_mint J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn token_escrow Hfv2kYo8qUJLJnJJdEg11VWP66tRHPh3CCwscFgXpXjr escrow 242.785097 peer(30101) 0x000000000000000000000000c2908db337aa16fb22b01bd4e8ff91460b23ff4b paused False pauser 0 unpauser 0 upgrade_authority 3q6mZWhxYCSBwjJNHA5v5SuGhjAsm1Qhy498AvNc6TgE
+  sershtoken-cdc9ad7f: store 4mNgW5kpp9dwoDovcmwcWehSBVUwjr1fXKoomNKoKuNT program B1EGqvSBbqNbafcWJyz4PkMTQ54uotkhsDjamgMo8AsP oft_type 0 token_mint J6fHShy1jPFDv3PBTV8E9mkHXcV2CLA6XYex28Wk4Jxu token_escrow 8Rv2TmUM1kjo6SbQCtvd1pWuvKBTzZEPsMvYp9qfemVy escrow 0 peer(30101) 0x000000000000000000000000cdc9ad7f29b1f40d8e4b6d90fd9596fbd3733155 paused False pauser 0 unpauser 0 upgrade_authority ?
+  silenciotestoft-c14c3513: store 3qU7MUDBgBVp5UpX8QDo8hEs7CWCp8wrBQPSrbWSoodZ program DiwhVvMHh3QSGqA8tYFVJSNzBxeJCFhPuRabjBnDYfvv oft_type 0 token_mint 2G3ZKbcdm78asFQpUPXHVag15qKotH2EBb6feoyrqf9t token_escrow DcwigAVV5GA25dGef6WX4uKs45JtLXCDTG1KYrRGudzT escrow 0 peer(30101) 0x000000000000000000000000c14c3513e0f1df5221a74fc831cbf474c950dcbe paused False pauser 0 unpauser 0 upgrade_authority ?
+  zgeth-oft-b6a3ad99: store 9NwhpmcGBHB4noXV3h3veEBfiLGDcQh2hsqzrhJpfQwZ program XS1q1Wgwfvu4RohwXHrCFJ3JsR2jYH9WZPp8e8nytbB oft_type None token_mint FKNfAwb8TmjYkj11V4NiTz4TgrLWTWgm2NRwAD9epump token_escrow DCcyPiWdkYc6TXx4WJc5Vk3DLB51AzNo3LcmbyeeqyeV escrow 4696.02297 peer(30101) 0x000000000000000000000000b6a3ad997d597e30eab9aeade4fb5ec8be44919c paused None pauser None unpauser None upgrade_authority ?

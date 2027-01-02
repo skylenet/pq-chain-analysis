@@ -1,0 +1,14 @@
+Market prices read on 2 January 2027 from DefiLlama's coins API (https://coins.llama.fi/prices/current/...), and liquidity from DexScreener (https://api.dexscreener.com/latest/dex/tokens/<address>). Not checked against any feed.
+
+base:0xa0e430870c4604ccfc7b38ca7845b1ff653d0ff1 mwETH  $1,566.15 (earlier read $1,584.20)   0.0001 mwETH = about $0.16
+solana:6p6xgHyF7AeE6TZkSmFsko444wqoP15icUSqi2jfGiPN TRUMP  $0.6848   24,238.676095 TRUMP = about $16,600; DexScreener pairs ~ $3.4M liquidity (meteora), $0.94M (orca), $0.44M (raydium)
+solana:J1toso1uCk3RLmjorhTtrVwY9HJ7X8V9yYac6Y7kGCPn jitoSOL  $75.21   242.785097 jitoSOL = about $18,300; DexScreener pairs ~ $2.7M (orca), $1.5M (meteora), $0.9M (raydium)
+coingecko:lisk LSK  $0.10548   290.575267 LSK = about $30.65; DexScreener pairs for 0xac485391eb2d7d88253a7f1ef18c37f4242d1a24: 0
+bsc:0x84affeef925cdce87f8a99b7b2e540da5140fc09 SERSH: no entry on DefiLlama; DexScreener pairs 0 -> no market price found
+kava:0x25e9171c98fc1924fa9415cf50750274f0664764 HARD: no entry on DefiLlama; DexScreener pairs 0 -> no market price found
+robinhood:0xf70ed9d0b1d106cd68bd79753262cd500bf75163 memetic: no entry on DefiLlama; DexScreener pairs 0 -> no market price found
+hyperliquid:0x97df58ce4489896f4ec7d16b59b64ad0a56243a8 xBTC: no entry on DefiLlama; DexScreener pairs 0 -> no market price found
+peaq:0xbaf1c6d1128a124c539ca68bd7620ec5d0a2fc35 SLCT: no entry on DefiLlama; DexScreener pairs 0 -> no market price found (the token names itself "Silencio Test")
+solana:FKNfAwb8TmjYkj11V4NiTz4TgrLWTWgm2NRwAD9epump TASSHUB: no entry on DefiLlama -> no market price found
+
+For the cards: none of the locked amounts can be shown above $1 million at a found market price, so value.basis stays held and value.usd stays $0 (no token here is priced in tools/tokens.json).
