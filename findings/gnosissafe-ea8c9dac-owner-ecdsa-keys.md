@@ -283,6 +283,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Sentence matches the row (0.9944/0.9944/0.9596 = 99.4, 99.4, 96.0%); untied 0.56%, 0.56% and 4.0%: mixed by the #7102 rule (some untied under one accounting) though not above 1% in all three."
   claims: "3cd453ce1d8f520d8a2f4e13ae31294aec0af5830981b7de214018535a77a0ec"
+- who: "skylenet:T-01a2d47c-4c64-7031-8c5e-deb099296610, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: All checks re-ran at block 26,738,500; value.usd includes the senPYUSDmain vault shares at convertToAssets, senRLUSDv2 vault shares at convertToAssets, and the rest of the claims are unchanged."
+  claims: "5284cfe933bb5006ac888851357f21f5e802f342d46176bc093352c7ad9c7d95"
 related: []
 ---
 

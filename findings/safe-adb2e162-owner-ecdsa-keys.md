@@ -241,6 +241,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Every check holds at block 26,738,500: two forged owner keys meet the 2-of-3 threshold, the owners can swap in signer contracts, and whose is operator from the corrected whole-life reading."
   claims: "786884963702a543a14b494d50a6fa99a384668b801d0b5209f5ae3c7a07f064"
+- who: "skylenet:T-01a2d47c-4c64-7031-8c5e-deb099296610, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: All checks re-ran at block 26,738,500; value.usd includes the steakUSDC vault shares at convertToAssets, and the rest of the claims are unchanged."
+  claims: "149436f34399fcbb9c45c7b6b43b14a990e396e1744155770a748b075688cb48"
 related: []
 ---
 

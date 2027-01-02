@@ -231,6 +231,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: One plain ECDSA owner, threshold 1, no module or guard; a test key moves aEthWETH. The owner paid 1,735 ETH in, more than the $2.0M held net of debt. MEDIUM."
   claims: "9a2a7c2d28e21fe46a336847de5799868e1c09d2dc49616c151927533fc76867"
+- who: "skylenet:T-01a2d47c-4c64-7031-8c5e-deb099296610, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: All checks re-ran at block 26,738,500; value.usd includes the Aave v3 deposit less its debt, and the rest of the claims are unchanged."
+  claims: "113ffd1366b2b6d98a22d819a7a78d5f901aa198b993755aef5d7494b3391e4f"
 related: []
 ---
 

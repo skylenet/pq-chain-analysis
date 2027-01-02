@@ -306,6 +306,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: two plain ECDSA owners, one signs, no module or guard; one test key moves 785 aEthWETH, refused without it; 27% came from an exchange-like account, so mixed"
   claims: "0b2c28fd7a998b695e357a6063e870fb978f3d0bbe8c778b24c611a5a94975b2"
+- who: "skylenet:T-01a2d47c-4c64-7031-8c5e-deb099296610, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: All checks re-ran at block 26,738,500; value.usd includes the Aave v3 deposit less its debt, and the rest of the claims are unchanged."
+  claims: "fd4af52434f123d312ad4b7b17a1d923a2e752fe03c4f6fc4a0100894ea9ec6e"
 related: []
 ---
 

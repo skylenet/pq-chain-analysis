@@ -287,6 +287,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: 2-of-3 Safe, three plain ECDSA owners; two test keys send all 1,662,492 spUSDT, refused with real owners and one key short; no module or guard; operator backed by owner and funder payments."
   claims: "f8bc3187c72a8616592acca6f7f6eea3eb4cd842da06a30f755c7ec829c1c672"
+- who: "skylenet:T-01a2d47c-4c64-7031-8c5e-deb099296610, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: All checks re-ran at block 26,738,500; value.usd includes the Aave v3 deposit, spUSDT vault shares at convertToAssets, and the rest of the claims are unchanged."
+  claims: "05c35cdfbdf6dc7cfdc3c547a36529dd47f36fb4a9cd1481c018cc00b2ebb4d5"
 related: []
 ---
 
