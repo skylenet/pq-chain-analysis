@@ -2,7 +2,7 @@
 id: gnosissafe-cba28b38-owner-ecdsa-keys
 format: 2
 title: "Six forged owner keys can mint MORPHO without limit and take the Safe's tokens"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Six forged owner keys give any order, minting too; its owners can swap in post-quantum signer contracts."
 category: quantum-exposure
@@ -226,6 +226,30 @@ checks:
   is: 12
   says: "this owner has sent transactions, so its public key is known"
   for: [notes]
+- id: owner-9-unsent
+  nonce: "0x69fcefde2b48503d675181448b3d4272128bca9c"
+  is: 0
+  says: "owner 9 has sent no transaction, so its public key is not on chain"
+  for: [notes]
+- id: owner-1-signers
+  call: "0xad0e1b385a6e2d5aa4c72f37dcdd4dafd63ced8f"
+  fn: "getOwners()(address[])"
+  is: ["0x4c4eec8acab0ce65076b82d84fca263fe41ba35f", "0xd757d6a02cd5af9aef163d7eb8034f75ac22b553"]
+  says: "the owner that is a Safe has two owners, neither of them an owner here"
+  for: [notes]
+- id: token-code
+  storage: "0x58d97b57bb95320f9a05dc918aef65434969c2b2"
+  slot: "0x360894a13ba1a3210667c828492db98dca3e2076cc3735a920a3ca505d382bbc"
+  is: "0x0000000000000000000000004364fd2371b6318159366abfa51f190df5c24852"
+  says: "MORPHO runs the code whose mint is cited"
+  for: [notes]
+- id: mint-code
+  source: "0x4364fd2371b6318159366abfa51f190df5c24852"
+  file: "src/MorphoTokenEthereum.sol"
+  lines: [33, 35]
+  has: "function mint(address to, uint256 amount) external onlyOwner {"
+  says: "the owner mints any amount: the function checks only the caller, with no cap"
+  for: [notes]
 - id: version
   call: "0xcba28b38103307ec8da98377fff9816c164f9afa"
   fn: "VERSION()(string)"
@@ -399,7 +423,13 @@ sources:
   by: ai-assisted
   verdict: reported
   rating: MEDIUM
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5ac-5df6-745c-addc-55cae3f229e9, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Every check and header fact re-reads as stated at block 26,740,000: a 6-of-10 Safe with nine code-less owners, eight with known keys, and a 1-of-2 Safe owner whose owners are not owners here, so six keys is the fewest. It owns MORPHO, whose mint checks only the caller, and a 10 billion mint passes from it and is refused for a stranger. No module or guard. value.usd is the ETH and USDT it holds, and whose: operator rests on an owner's 0.05 ETH."
+  claims: "c0e0df891236757bf222869529090c3f749e5da6a4bdcdc6c7c782010e90e8c9"
 related: [morpho-bbbbbbbb-authorization-signature]
 ---
 
@@ -427,11 +457,12 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - `whose` is about those $145. All its ETH, $45, came from an owner (0.05 ETH) and from an account that the Safe's creator funded (0.02); some was spent. The rest, 100 USDT, came from an account that pays out to many, and nothing on chain lets a payer ask for it back: `operator`. Whose the MORPHO are was not read.
 - **The tokens it can mint are not held and not counted.** Holders could lose up to the token's supply, 1.0 billion MORPHO, $1.46 billion at that price. That is a ceiling and not what an attacker gets.
 - No cap, no timelock and no second account on the path, and the Safe has no module and no guard.
-- Eight of the nine plain owners have sent transactions, so their public keys are known.
-- An owner that is itself a Safe isn't needed: nine plain keys are more than six.
+- Eight of the nine plain owners have sent transactions, so their public keys are known; the ninth, 0x69fcefde, has sent none (owner-9-unsent). Eight known keys are still more than six.
+- An owner that is itself a Safe isn't needed: nine plain keys are more than six. That Safe needs one of its two owners, neither of them an owner here, so it lowers nothing.
+- The mint checks only that the Safe calls it, with no cap (mint-code).
 - The Safe also owns Morpho Blue. Its owner sets fees, a fee's receiver and which rate models and limits may be used; it can't move deposits (read from the code, not run).
-- It also owns the bridge contract for MORPHO, which held 46,194 MORPHO (read).
 
 ### History
 
 - 2027-01-02: written from the run on the token it controls (#7194).
+- 2027-01-02: owner 9's nonce, the nested Safe's owners and the mint line read; the bridge line dropped, as it named no address (#7612).
