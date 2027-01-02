@@ -2,7 +2,7 @@
 id: safe-1b24eea1-owner-ecdsa-keys
 format: 2
 title: "Two forged owner keys can mint PIEVERSE without limit"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Two forged owner keys give any order, minting too; its owners can swap in post-quantum signer contracts."
 category: quantum-exposure
@@ -310,7 +310,13 @@ sources:
   by: ai-assisted
   verdict: reported
   rating: MEDIUM
-reviews: []
+reviews:
+- who: "CPerezz:census-01a28342-ConfirmA, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: 2-of-3 Safe of plain keys that have sent txs owns PIEVERSE; setMinter and syncSupplyAllChains pass from it, revert for a stranger; project pieverse has checks; value $0 matches the tool."
+  claims: "bbc4d64e1508db907f9aa18f4a2ae6cc5230cd37716d704eab992788613343ab"
 related: [pieverseoft-0e63b9c2-dvn-mint]
 ---
 

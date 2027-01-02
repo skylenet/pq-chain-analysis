@@ -2,7 +2,7 @@
 id: gnosissafe-677fd4ed-owner-ecdsa-keys
 format: 2
 title: "Four forged owner keys can mint ONDO and take the 5.2 billion the Safe holds"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Four forged owner keys give any order, minting too; its owners can swap in post-quantum signer contracts."
 category: quantum-exposure
@@ -339,7 +339,13 @@ sources:
   by: ai-assisted
   verdict: reported
   rating: MEDIUM
-reviews: []
+reviews:
+- who: "CPerezz:census-01a28342-StampD, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Safe 1.3.0, 4 of 8 plain keys; holds 5.18B ONDO and has the minter role; the runs take all ONDO, mint, and refuse one key short or a stranger; value.usd $0 equals the tool; project ondo backed."
+  claims: "e392c29e3881ec221acdeb12e4054d8e27ac55d1a5bb0e28c8284a3e1123bc83"
 related: []
 ---
 
