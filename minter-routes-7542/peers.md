@@ -4,7 +4,7 @@ Read on 2 January 2027 for the thirteen Pangea launch tokens of #7542 and WGC. T
 
 ## The Pangea launch tokens: Solana peers (eid 30168)
 
-Each Solana peer is an OFT store account owned by the OFT program `SNyKyiZYU4R54SF9sYLmjCaCUsa1sC6QouNAj3x3Zzf`. Its `PeerConfig` for eid 30101 (derived under that program with seeds `["Peer", store, 30101 big-endian]`) names the Ethereum token as `peer_address` and has no inbound or outbound rate limit. The admin of every store is the plain key `46orND2UWkrM1tDAVwUGTGJf96GerymaP4wVJXbir9Zo`; no pauser or unpauser is set and none is paused.
+Each Solana peer is an OFT store account owned by the OFT program `SNyKyiZYU4R54SF9sYLmjCaCUsa1sC6QouNAj3x3Zzf`. Its `PeerConfig` for eid 30101 (derived under that program with seeds `["Peer", store, 30101 big-endian]`) names the Ethereum token as `peer_address` and has no inbound or outbound rate limit. The admin of every store is `46orND2UWkrM1tDAVwUGTGJf96GerymaP4wVJXbir9Zo`, the launch splitter's AUTHORITY PDA (`PDA(["authority"], Hb5uTppRbNxc3RjVRqTWqfdU3E3GiZyGYKccxYf9tUej)`, bump 253), not a plain key; no pauser or unpauser is set and none is paused. The splitter's source has no instruction that pauses a store or sets a peer after launch; the OFT program `SNyKyiZYU4R54SF9sYLmjCaCUsa1sC6QouNAj3x3Zzf` has no upgrade authority; the splitter program's upgrade authority `848jBDi9bJWoDwxhLGXsX3aXjSmdxsawSN3Tb32DyNgL` is a plain key, so an upgrade could add an instruction that signs as AUTHORITY to pause or re-peer a store (corrected reading, #7568; `minter-homes/pangea-splitter-admin/README.md` in this fork).
 
 | Token | Store | Type | `tvl_ld` (raw) | `tvl_ld` | Escrow | Escrow balance | Mint |
 |---|---|---|---|---|---|---|---|
@@ -33,6 +33,7 @@ Four stores are Adapter and lock originals: BERBS (809,799,705.755185), PANGR (7
 - `getAccountInfo` (base64) on each store; fields at offsets from the 8-byte discriminator: `oft_type` u8, `ld2sd_rate` u64, `token_mint` 32, `token_escrow` 32, `endpoint_program` 32, `bump` u8, `tvl_ld` u64, `admin` 32, `default_fee_bps` u16, `paused` u8, `pauser` Option<32>, `unpauser` Option<32>.
 - `getTokenAccountBalance` on each `token_escrow`.
 - `getAccountInfo` (base64) on each PeerConfig account: `peer_address` 32, `enforced_options` (two length-prefixed vectors), `outbound_rate_limiter` and `inbound_rate_limiter` Option<RateLimiter>, `fee_bps` Option<u16>, `bump` u8.
+- The store admin and programs: `getAccountInfo(46orND2UWkrM1tDAVwUGTGJf96GerymaP4wVJXbir9Zo)` returns no account and the address is off the ed25519 curve; `PDA(["authority"], Hb5uTppRbNxc3RjVRqTWqfdU3E3GiZyGYKccxYf9tUej)` with bump 253 is that address; `getAccountInfo(Hb5uTppRbNxc3RjVRqTWqfdU3E3GiZyGYKccxYf9tUej)` has programdata `Gch8WKuoRqbzCF7piHLEdVk4iAt5EnuoWkf2NwU9NhBg`, whose byte 12 is 1 and bytes 13..45 are `848jBDi9bJWoDwxhLGXsX3aXjSmdxsawSN3Tb32DyNgL`; `getAccountInfo(SNyKyiZYU4R54SF9sYLmjCaCUsa1sC6QouNAj3x3Zzf)` has programdata `281hiRxxg8FQe9vKD2LPwfjcV3fPMC8a2tdzRYufcNXn`, whose byte 12 is 0.
 
 ## WGC: the five peers not read before
 
