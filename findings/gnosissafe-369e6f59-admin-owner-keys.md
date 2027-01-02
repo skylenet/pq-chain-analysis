@@ -330,7 +330,13 @@ checks:
   fn: "getThreshold()(uint256)"
   is: 3
   says: "it needs three signatures"
-  for: [notes]
+  for: [what, notes]
+- id: cancel-owners
+  call: "0xbe1685c81aa44ff9fb319dd389addd9374383e90"
+  fn: "getOwners()(address[])"
+  is: ["0x5b3523984cbb75dcd0161b157421fdacb49b9cd5", "0xfee49e47730bd20dfbd3fcf238ece622f8c4599c", "0x3a06e90e9862fbc548199c134edbc72b912cb6c6", "0x27ff193a6a1574a611e21c39fda636fa1d61ba30", "0xf0956ecc39ec6efc0ba1f4cb41a1342c3c0fd6da", "0x1bb548a5f9237f0efcb6919bbb698bc53a7bd3b8"]
+  says: "of these six owners"
+  for: [what, notes]
 - id: order-threshold
   call: "0x461854d84ee845f905e0ecf6c288ddeeb4a9533f"
   fn: "getThreshold()(uint256)"
@@ -710,6 +716,128 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/629508d0da32a444636dc166dd3f5d4b392243d6/multisig-power/fork/other-cancellers.txt"
   says: "on a fork, one order sets new code and takes the 9-of-13 Safe's role and its place as an owner; it can undo nothing then"
   for: [notes]
+- id: token-code-admin
+  storage: "0xec53bf9167f50cdeb3ae105f56099aaab9061f83"
+  slot: "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+  is: "0x0000000000000000000000008b9566ada63b64d1e1dcf1418b43fd1433b72444"
+  says: "this contract may replace the code of EIGEN"
+  for: [what, notes]
+- id: token-code-owner
+  call: "0x8b9566ada63b64d1e1dcf1418b43fd1433b72444"
+  fn: "owner()(address)"
+  is: "0x369e6f597e22eab55ffb173c6d9cd234bd699111"
+  says: "and the Safe owns that contract"
+  for: [what, notes]
+- id: token-code-name
+  call: "0xec53bf9167f50cdeb3ae105f56099aaab9061f83"
+  fn: "name()(string)"
+  is: "Eigen"
+  says: "the token's name"
+  for: [what, notes]
+- id: token-code-supply
+  call: "0xec53bf9167f50cdeb3ae105f56099aaab9061f83"
+  fn: "totalSupply()(uint256)"
+  is: 1877489464475097245519668696
+  at: 26740000
+  says: "how many EIGEN there are"
+  for: [notes]
+- id: token-code-run
+  ref: "https://github.com/ethereum/pq-chain-analysis/blob/c39599b59f80282f3c6f8a38dd689b0c9ccd0af9/token-controllers/code/run.txt"
+  says: "the run on a fork: new code gives the attacker 10 billion EIGEN; one key fewer does nothing"
+  for: [what, notes]
+- id: token-code-read
+  ref: "https://github.com/ethereum/pq-chain-analysis/blob/c39599b59f80282f3c6f8a38dd689b0c9ccd0af9/token-controllers/code/README.md"
+  says: "the supply, its price at the block's time, and the path"
+  for: [notes]
+- id: nine-key-1-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x0376a5b564706b64eeaad0128a167c0123843281b9870eedeb42baaf1f5b97ae000000000000000000000000000000000000000000000000000000000000001b95acd3f5b4d379590ba335f26d1b3c994c333233071724e5d640a1361386c372746c1844c7e1a5e6af3a4b167ee1eca12fe3f2b17c21f4fa15609e593d42d338"
+  is: "0x00000000000000000000000017919fac7024d5b770322e5cb81607d247654116"
+  says: "an owner's signature in a transaction the nine-key Safe ran, 0x4c7db2cd, shows its key"
+  for: [what, notes]
+- id: nine-key-2-sent
+  nonce: "0x34c37613e1680efd9e203c979658e1d058b4b2bc"
+  min: 1
+  says: "an owner of the nine-key Safe that has sent transactions, so its public key is known"
+  for: [what, notes]
+- id: nine-key-3-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x651e33d08af8f28de9887bb6f04d3dc7394beadbb21d4b74df6d482c5b818780000000000000000000000000000000000000000000000000000000000000001bf5e929b2607d17d06d06393509938fd4acae7172a26484d4294c8e053b7d8e8d2978aea656c40c49e5b0655e4131160c377efadaec1f3a00e484eb8595a5e4c4"
+  is: "0x00000000000000000000000072ff26d9517324eefa89a48b75c5df41132c4f54"
+  says: "an owner's signature in a transaction the nine-key Safe ran, 0x636dac38, shows its key"
+  for: [what, notes]
+- id: nine-key-5-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x000084a634b49261a83fc81e18b1d8e6c1aa35ab0bc61a2ecbd11d4306df074e000000000000000000000000000000000000000000000000000000000000001c8511aaadf78a4ca7a945181eb51f031789f76a0db51527e6da55c3fc23922fcd7b1b8432c7fc06fc751e3b07dffceda593dbb82a4b9e5dbf722447936aa92770"
+  is: "0x000000000000000000000000ed732deb32034e603beeeda84605dabb8933594b"
+  says: "an owner's signature in a transaction the nine-key Safe ran, 0x3d25de95, shows its key"
+  for: [what, notes]
+- id: nine-key-6-sent
+  nonce: "0x97b4a6e0471a7c5906ff1cc2a5970ed569b04815"
+  min: 1
+  says: "an owner of the nine-key Safe that has sent transactions, so its public key is known"
+  for: [what, notes]
+- id: nine-key-7-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x651e33d08af8f28de9887bb6f04d3dc7394beadbb21d4b74df6d482c5b818780000000000000000000000000000000000000000000000000000000000000001ca096c69c61e6e7c39a90a7a86de7e9243561a2ee5ee82d647049327871e99e97157a0ed4547d3a7c97605609de3730d953f3e61c731879393747ea46abda4f13"
+  is: "0x00000000000000000000000065c4799061c0d1e3e87addb65b02e92a558f842f"
+  says: "an owner's signature in a transaction the nine-key Safe ran, 0x636dac38, shows its key"
+  for: [what, notes]
+- id: nine-key-8-sent
+  nonce: "0xe37756beddc89e94a8d557fd5b95a4d2a57e9d60"
+  min: 1
+  says: "an owner of the nine-key Safe that has sent transactions, so its public key is known"
+  for: [what, notes]
+- id: nine-key-9-sent
+  nonce: "0x8ffcf07a59631f0578f3e84b51c48cf0deadcd95"
+  min: 1
+  says: "an owner of the nine-key Safe that has sent transactions, so its public key is known"
+  for: [what, notes]
+- id: nine-key-10-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x651e33d08af8f28de9887bb6f04d3dc7394beadbb21d4b74df6d482c5b818780000000000000000000000000000000000000000000000000000000000000001bed5e68e17a5de53e7c785cab5dc39913225a8a7c04d3ec7d79b64ed397821a460b6a8271b04f6421c1964c75bd998bcc3614611f08e6d4fce0bbfab31b493699"
+  is: "0x000000000000000000000000af4d94cd299211de542530399290877e2c85f061"
+  says: "an owner's signature in a transaction the nine-key Safe ran, 0x636dac38, shows its key"
+  for: [what, notes]
+- id: nine-key-11-sent
+  nonce: "0xe8f09a9d42aea0a3b393ad06f25cf512ea51707e"
+  min: 1
+  says: "an owner of the nine-key Safe that has sent transactions, so its public key is known"
+  for: [what, notes]
+- id: nine-key-12-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x651e33d08af8f28de9887bb6f04d3dc7394beadbb21d4b74df6d482c5b818780000000000000000000000000000000000000000000000000000000000000001b3d7d52e2c5ab6f3f9fce35fecd65fa6a95b7f8c7e50e79a0d810a52fe9429d3f5a6cff25c960461592d5a1531d4ad2ecd1dad01cf59235781b11ef6d3d79b0fa"
+  is: "0x0000000000000000000000006a662c5ddce0b76bd081b8a4ec3a4f8a671b0b1f"
+  says: "an owner's signature in a transaction the nine-key Safe ran, 0x636dac38, shows its key"
+  for: [what, notes]
+- id: nine-key-13-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x56c2153261d64a5a7f2b27ffaf126ab072307d902cdb430dfb0fcc85217419a7000000000000000000000000000000000000000000000000000000000000001c5be367b0bbb4658fdd207e48583289fd87bc3926ab18134a7ed89f01f7e7a0c05e28251a82a07701a63d19a67b5aee5fa33fbde269e47ed33c9bba947fac7723"
+  is: "0x00000000000000000000000033e816008e7bc7798a73d0eaa640cc24f34d1626"
+  says: "an owner's signature in a transaction the nine-key Safe ran, 0x4c7db2cd, shows its key"
+  for: [what, notes]
+- id: three-key-1-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x5ef1674f1d97bd883a3929a8332d413c09baae5207db6b6755d02f72beb73e8a000000000000000000000000000000000000000000000000000000000000001c705b63c648b41d347a2893fe49ef70f29a26b2176f66c7abc120138ba264ef2e1bb65e8c654dbf0b4278e0df953cc53f4d76ae99cdbe532bddd8fb66d44ff5fc"
+  is: "0x000000000000000000000000ae4aba6838d4622af1ad024eb351ea4d4fde22b3"
+  says: "an owner's signature in a transaction the three-key Safe ran, 0xf5cdad33, shows its key"
+  for: [what, notes]
+- id: three-key-2-sent
+  nonce: "0x9229c290f60f303884073f28eb8e81f9b82506d5"
+  min: 1
+  says: "an owner of the three-key Safe that has sent transactions, so its public key is known"
+  for: [what, notes]
+- id: three-key-4-sent
+  nonce: "0xc5280e368648b0e192b355c7d8330593ba7af700"
+  min: 1
+  says: "an owner of the three-key Safe that has sent transactions, so its public key is known"
+  for: [what, notes]
+- id: three-key-5-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0xc32ac046ffab8cec6f0662ddc61c215c6a163ef8947791bbeff765a906537e3b000000000000000000000000000000000000000000000000000000000000001bbd2496de36a10ae92b3d37d2cbcb305d33d6b3408521005a605917e1a1541bd424f598ff4fcb8676f31f6da2f769c513d6079b485289b925deffe6357404de7e"
+  is: "0x00000000000000000000000010d6ce86113d00ccf071d02c5289e420a14c963f"
+  says: "an owner's signature in a transaction the three-key Safe ran, 0x4dc0d2af, shows its key"
+  for: [what, notes]
 sources:
 - who: "parithosh:01a25a43-beea, Claude"
   date: 2026-12-30
@@ -729,12 +857,18 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: All checks hold at block 26,740,000: the two owners, timelock roles and fork run show one order sets new code and strips the 9-of-13 Safe's admin role and owner place."
   claims: "d8967c2f62d0e1a048b9908e3eb9c254f11a3fd2419b5335e0e7f7f5e9d9854d"
+- who: "CPerezz:census-01a28342-StampD, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: cancel-owners reads 6 owners (needs 3). Nine-key Safe: 12 of 13 owners exposed, three-key: 4 of 5. Each signed key sits in an executed execTransaction and ecrecover returns it; the rest sent txs."
+  claims: "9a8523b4dafc7942e30b0341c5bfb041d3febfcd7f8fd90cd3f7801d7bc2eda7"
 related: [safe-461854d8-admin-owner-keys]
 ---
 
 ## What happens
 
-This Safe can replace the code of every EigenPod, with 2,030,417 ETH staked, and of EigenLayer's stETH strategy. An attacker who derives three ECDSA keys orders it in a timelock and starts to take both after ten days, unless another Safe cancels. With nine keys of a second Safe he needs no wait.
+This Safe can replace the code of every EigenPod, with 2,030,417 ETH staked, of EigenLayer's stETH strategy and of the token EIGEN. Nine forged ECDSA keys of a Safe behind it do so at once. Three of another do so after ten days, unless a third Safe (three of six) or the nine keys' Safe stops it.
 
 ## Evidence
 
@@ -746,7 +880,7 @@ This Safe can replace the code of every EigenPod, with 2,030,417 ETH staked, and
 
 ### Mechanism
 
-The Safe owns the strategy's proxy admin. Its upgrade call sets new code at once. In the run the new code sends the stETH to a test account.
+The Safe owns the strategy's proxy admin. Its upgrade call sets new code at once.
 
 The long way: the 3-of-5 Safe 0x461854d8 orders the timelock 0xc06fd4f8, waits ten days and runs the order; the timelock then approves for this Safe as its owner. The short way is nine keys of the 9-of-13 Safe 0xfea47018.
 
@@ -758,12 +892,13 @@ Rating: the owners can swap to post-quantum signer contracts in place, without a
 
 - Whose money: depositors' and stakers', by who owns the pods. ether.fi's pool owns 86.3% of the staked ETH and Kelp's 7.1%; their depositors hold eETH and rsETH and can ask for their ETH back. The rest is mostly plain accounts' own pods. 33,451 accounts paid the stETH into the strategy.
 - The validators were read at epoch 499,359, state root 0x2f2fad061f610da6cc20d0c6aa7e5dea3ae8419b6f9cab85fae02665b1e79a22.
-- How fast it goes, by the consensus spec: one upgrade reaches every pod, but each validator's exit or merge is a request of its own, in the beacon chain's queues, about 20 days for exits and 17 for merges at that block. This stake needs 13 to 35 days more. The new code can order exits and merges from its first block. Nobody can undo that. The 9-of-13 Safe could, as an owner here or as the timelock's admin (admin-other), but the order that sets the code takes both from it in one transaction (drop-other, drop-admin, undo-run).
-- The count takes all 563 pods with a validator, although the run uses one: each names the beacon in its storage at the block, and no function of a pod changes that.
-- `value.usd` is what the simulated runs took, or could take in full, in ETH and tokens with a price on chain.
-- Each owner approves from its own account in the run, which stands for a forged signature. taken-over does the same with test keys' ECDSA signatures.
+- By the consensus spec, one upgrade reaches every pod, but each validator's exit or merge is a request of its own, in the beacon chain's queues, about 20 days for exits and 17 for merges at that block. This stake needs 13 to 35 days more. The new code can order exits and merges from its first block. Nobody can undo that. The 9-of-13 Safe could (admin-other), but the order that sets the code takes both from it in one transaction (drop-other, drop-admin, undo-run).
+- All 563 pods with a validator count, though the run uses one: each names the beacon in its storage, and no pod function changes that.
+- `value.usd` is what the runs took or could take in full, in ETH and tokens with a price on chain.
+- Each owner approves from its own account in the run; taken-over does it with test keys' signatures.
 - Who can stop it: on the long way the 3-of-6 Safe 0xbe1685c8 may cancel, and the 9-of-13 Safe can take away the right to run the order (undo-run). Nobody can on the short way.
 - EigenLayer's other strategies obey the same proxy admin if they are behind it; only this one holds $10 million or more of a priced token.
+- On both ways the run gives the attacker 10 billion made-up EIGEN (token-code-run). There are 1.88 billion, $121.9M at DefiLlama's price for the block's time, $0.06494: a ceiling, not counted.
 
 ### History
 
@@ -773,3 +908,4 @@ Rating: the owners can swap to post-quantum signer contracts in place, without a
 - 2026-12-31: whose stake it is, read from the pool's own books and its holders (#7003).
 - 2026-12-31: who owns the pods, with checks, and the epoch and state root (#6898).
 - 2027-01-01: nobody can undo the code change; a run shows why (#6869).
+- 2027-01-02: names EIGEN, whose code the same keys replace (#7194).
