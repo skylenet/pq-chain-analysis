@@ -249,6 +249,20 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/051de587b0ab9f9f1426e62d636b087b163929cf/safe-cards/whose/group-b1.md"
   says: "who paid in and took out, and the owners' share of what it holds today"
   for: [notes]
+- id: fund-held
+  call: "0x5a0f93d040de44e78f251b03c43be9cf317dcf64"
+  fn: "balanceOf(address)(uint256)"
+  args: ["0xba555fef68c54d94ed19b564b1791e088d79b5cf"]
+  is: 1547239882700
+  says: "the Safe holds 1,547,240 JAAA"
+  for: [what, notes]
+- id: fund-stranger
+  call: "0x5a0f93d040de44e78f251b03c43be9cf317dcf64"
+  data: "0xa9059cbb000000000000000000000000000000000000000000000000000000000000dead000000000000000000000000000000000000000000000000000001683eaeffcc"
+  from: "0xba555fef68c54d94ed19b564b1791e088d79b5cf"
+  reverts: true
+  says: "JAAA refuses a transfer from the Safe to an account its issuer has not approved"
+  for: [what, notes]
 sources:
 - who: "parithosh:01a25a43-beea, Claude"
   date: 2027-01-02
@@ -261,7 +275,7 @@ related: []
 
 ## What happens
 
-This Safe runs any transaction that three of its five owners sign. Four owners are ECDSA keys, and one is itself a Safe. A quantum attacker who derives three of them can take all it holds, above all 0.01 ETH.
+This Safe runs any transaction that three of its five owners sign. Four owners are ECDSA keys, and one is itself a Safe. A quantum attacker who derives three of them can take what it may send, above all 0.01 ETH. Its 1,547,240 JAAA can go only to accounts the issuer approves.
 
 ## Evidence
 
@@ -299,3 +313,4 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 ### History
 
 - 2027-01-01: filed for #6610, from the search of contracts by what they hold (#209).
+- 2027-01-02: the front names its JAAA, the largest holding, and why a stranger cannot receive it.

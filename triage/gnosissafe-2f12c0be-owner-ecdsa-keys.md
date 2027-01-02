@@ -260,6 +260,20 @@ checks:
   is: 3
   says: "and needs three signatures"
   for: [what, notes]
+- id: fund-held
+  call: "0xdd50c053c096cb04a3e3362e2b622529ec5f2e8a"
+  fn: "balanceOf(address)(uint256)"
+  args: ["0x2f12c0be8122847b0242db98394bdc9eef33c46b"]
+  is: 1007614388293
+  says: "the Safe holds 1,007,614 TBILL"
+  for: [what, notes]
+- id: fund-stranger
+  call: "0xdd50c053c096cb04a3e3362e2b622529ec5f2e8a"
+  data: "0xa9059cbb000000000000000000000000000000000000000000000000000000000000dead000000000000000000000000000000000000000000000000000000ea9a7f6845"
+  from: "0x2f12c0be8122847b0242db98394bdc9eef33c46b"
+  reverts: true
+  says: "TBILL refuses a transfer from the Safe to an account its issuer has not approved"
+  for: [what, notes]
 sources:
 - who: "parithosh:01a25a43-beea, Claude"
   date: 2027-01-02
@@ -272,7 +286,7 @@ related: [gnosissafe-9d9588c0-owner-ecdsa-keys]
 
 ## What happens
 
-This Safe runs any transaction that three of its six owners sign. All six owners are ECDSA keys. A quantum attacker who derives three of them can take all it holds, above all 186,519 USDT. Three of the same keys also open one more Safe.
+This Safe runs any transaction that three of its six owners sign. All six owners are ECDSA keys. A quantum attacker who derives three of them can take what it may send, above all 186,519 USDT. Its 1,007,614 TBILL can go only to accounts its issuer OKs. Three of the same keys also open one more Safe.
 
 ## Evidence
 
@@ -310,3 +324,4 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 ### History
 
 - 2027-01-01: filed for #6610, from the search of contracts by what they hold (#209).
+- 2027-01-02: the front names its TBILL, the largest holding, and why a stranger cannot receive it.

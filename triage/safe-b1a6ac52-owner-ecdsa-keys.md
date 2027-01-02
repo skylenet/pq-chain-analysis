@@ -232,6 +232,20 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/051de587b0ab9f9f1426e62d636b087b163929cf/safe-cards/whose/group-b1.md"
   says: "who paid in and took out, and the owners' share of what it holds today"
   for: [notes]
+- id: fund-held
+  call: "0x136471a34f6ef19fe571effc1ca711fdb8e49f2b"
+  fn: "balanceOf(address)(uint256)"
+  args: ["0xb1a6ac52a21435c744b5b4129b07e6c44bcd629b"]
+  is: 1629620460298
+  says: "the Safe holds 1,629,620 USYC"
+  for: [what, notes]
+- id: fund-stranger
+  call: "0x136471a34f6ef19fe571effc1ca711fdb8e49f2b"
+  data: "0xa9059cbb000000000000000000000000000000000000000000000000000000000000dead0000000000000000000000000000000000000000000000000000017b6cf2db0a"
+  from: "0xb1a6ac52a21435c744b5b4129b07e6c44bcd629b"
+  reverts: true
+  says: "USYC refuses a transfer from the Safe to an account its issuer has not approved"
+  for: [what, notes]
 sources:
 - who: "parithosh:01a25a43-beea, Claude"
   date: 2027-01-02
@@ -244,7 +258,7 @@ related: []
 
 ## What happens
 
-This Safe runs any transaction that two of its five owners sign. All five owners are ECDSA keys. A quantum attacker who derives two of them can take all it holds, above all 4,880 USDC.
+This Safe runs any transaction that two of its five owners sign. All five owners are ECDSA keys. A quantum attacker who derives two of them can take what it may send, above all 4,880 USDC. Its 1,629,620 USYC can go only to accounts the issuer approves.
 
 ## Evidence
 
@@ -281,3 +295,4 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 ### History
 
 - 2027-01-01: filed for #6610, from the search of contracts by what they hold (#209).
+- 2027-01-02: the front names its USYC, the largest holding, and why a stranger cannot receive it.
