@@ -1225,6 +1225,7 @@ def selftest_deposits() -> list[str]:
         ("a loan on one spoke of Aave v4 leaves another alone", ({}, {}, {}, {}, {(one, 0): (50 * M, 70 * M), (other, 0): (30 * M, 0)}), (130, 30)),
         ("a share of an Aave v4 vault", ({shares: 40 * 10**18},), (160, 60)),
         ("lent on Compound v3", ({}, {}, {}, {}, {comet: (50 * M, 0, 0)}), (150, 50)),
+        ("lent and collateral in one Compound v3 market", ({}, {}, {}, {}, {comet: (50 * M, 0, 20 * M)}), (170, 70)),
         ("collateral on Compound v3, less the loan", ({}, {}, {}, {}, {comet: (0, 20 * M, 50 * M)}), (130, 30)),
         ("a loan on Compound v3 leaves another market, Aave v4 and Morpho alone",
          ({}, {}, {}, {first: (usdc, usdx, 30 * M, 0, 0)}, {comet: (0, 70 * M, 50 * M), comet2: (10 * M, 0, 0), (one, 0): (20 * M, 0)}), (160, 60)),
@@ -1282,6 +1283,8 @@ def selftest() -> int:
     want("ZeppelinOS implementation slot", SLOT_ZOS_IMPL, "7050c9e0f4ca769c69bd3a8ef740bc37934f8e2c036e5a723fd8ee048ed3f8c3")
     want("ZeppelinOS admin slot", SLOT_ZOS_ADMIN, "10d6a54a4754c8869d6886b5f5d7fbfa5b4522237ea5c60d11bc4e7a1ff9390b")
     want("selector of transfer(address,uint256)", sel("transfer(address,uint256)"), "a9059cbb")
+    listed = [t["address"].lower() for kind in ("tokens", "deposits", "vaults") for t in TOKENS[kind]]
+    want("tokens.json addresses listed twice, so counted twice", sorted({a for a in listed if listed.count(a) > 1}), [])
     m = "0x866A2BF4E572CbcF37D5071A7a58503Bfb36be1b"
     want("a peg for a token the owner approved", Value("latest", 0).price_of("M", {"address": m, "peg": 1}, {}), 1.0)
     want("a peg for a token the owner did not approve", Value("latest", 0).price_of("USDX", {"address": m, "peg": 1}, {}), None)
