@@ -1,0 +1,8 @@
+PumperOFTAdapter on Stable (0xea74b261017269a6f9a68f96aced19739c41a06a), read on 2 January 2027:
+  inboundLimits(30101) = (1000000000000000000000000, 86400, 0, 1794052420)   # limit 1,000,000 PUMPER, window 1 day
+  inboundRemaining(30101) = 1000000000000000000000000
+  rateLimits(30101) = (500000000000000000000000, 1795377437, 1000000000000000000000000, 86400)
+  lzReceive from the Ethereum peer, 1,000,000 PUMPER: PAID
+  one unit more (1,000,000.000001 PUMPER): refused InboundLimitExceeded (0xec94e88f)
+  not the endpoint: refused OnlyEndpoint (0x91ac5e4f); another sender: refused OnlyPeer (0xc26bebcc)
+  owner() = 0x1840cc7c454d299cf97071a11b4354420c276a11 (the same 2-of-4 Safe as on Ethereum)

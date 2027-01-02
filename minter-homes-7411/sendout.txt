@@ -1,0 +1,12 @@
+Ethereum at block 26,740,000. A stranger's balance is written in with a state override; the token's own send() to the home chain is called (eth_call, nothing sent).
+whypeoft-d83e3d56   eid 30367 amount 6.640865 wHYPE       fee 0.000330504077372601 ETH  SENT
+confluxoft-c1697720  eid 30212 amount 848.734785 $CFX       fee 0.001637626389177299 ETH  SENT
+contract-8a47e412    eid 30369 amount 12392.349955 WNIBI    quote refused: Executor_EidNotSupported(30369) (0xc3baa0b7)
+cybrooft-d58826d2    eid 30243 amount 356.111164 CYBRO     quote refused: Executor_EidNotSupported(30243) (0xc3baa0b7)
+earnausdoft-a6916b65 eid 30390 amount 100.324193 earnAUSD  fee 0.000982869603237068 ETH  SENT
+modeoft-084382d1     eid 30260 amount 5539659.297627 MODE  quote refused: Executor_EidNotSupported(30260) (0xc3baa0b7)
+myoft-01b603be       eid 30333 amount 8739.530115 RIF     fee 0.000809484580534918 ETH  SENT
+myoft-1e44f98c       eid 30333 amount 0.005897 RBTC      fee 0.000809484580534918 ETH  SENT
+pumperoft-d86800d5   eid 30396 amount 650000 PUMPER        fee 0.000655497923921435 ETH  SENT
+xdcoft-11a72d2a      eid 30365 amount 5875.17279 XDC      fee 0.000163888865533441 ETH  SENT
+xpintoken-139a3222   eid 30102 amount 10000 XPIN         fee 0.000992916538184131 ETH  SENT
