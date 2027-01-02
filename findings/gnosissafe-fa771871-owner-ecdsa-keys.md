@@ -379,6 +379,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: whose=users holds: the Safe moves what it holds only with its owners' threshold of approvals, so its funds are the owners', and the new check re-ran ok at the block; the rest of the card is unchanged and its checks re-ran ok."
   claims: "3fd04f019b7778a2126d04a27858f78fa0c7b4fd3fb1a9d8e1a4c3527d66e8b3"
+- who: "skylenet:T-01a2d66a-6298-7422-85b2-9556eecc139f, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: All checks re-ran at block 26,740,000: the Safe's 4-of-6 ECDSA owners run execTransaction, FDUSD's owner is the Safe and only it may mint, and swapOwner can replace each key with a contract."
+  claims: "8d6d17c354e9e3894895c55c0f5d3ac1daeeb5021c376410bb51b3902e7e1e6d"
 related: []
 ---
 
