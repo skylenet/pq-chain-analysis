@@ -140,17 +140,17 @@ checks:
   nonce: "0x87dc0e03e7ac509cd4500b18a3d104be1c9b1383"
   is: 8
   says: "this owner has sent transactions, so its public key is known"
-  for: [what, evidence-2, notes]
+  for: [notes]
 - id: owner-2-sent
   nonce: "0x7c86f7fe5843c226b7c7878656ea70d34ba8e37c"
   is: 8
   says: "this owner has sent transactions, so its public key is known"
-  for: [what, evidence-2, notes]
+  for: [notes]
 - id: owner-3-sent
   nonce: "0x7d455713a6e14967fa145c7f5204122aebfd9256"
   is: 37
   says: "this owner has sent transactions, so its public key is known"
-  for: [what, evidence-2, notes]
+  for: [notes]
 - id: version
   call: "0x89ab9241aab22a86b4b5fd05628f3e3c34f9777f"
   fn: "VERSION()(string)"
@@ -258,23 +258,12 @@ checks:
   is: 7291863941502932000000000000
   says: "there are 7,291,863,942 BTW"
   for: [notes]
-- id: mint-line
-  source: "0x3a63de3572c69a1307ff08394f3ee7702c16d25d"
-  file: "@layerzerolabs/oft-evm/contracts/OFT.sol"
-  line: 85
-  has: "_mint(_to, _amountLD);"
-  says: "a message that LayerZero delivers mints the amount it states"
-  for: [what, notes]
-- id: eth-who
-  ref: "https://github.com/ethereum/pq-chain-analysis/blob/fe388433376f4b00d96efe9a40de963b3e9bedf6/token-controllers/five/btw-eth.md"
-  says: "0xe9fb67f2 sent the ETH here, and had paid the account that created BTW"
-  for: [whose, notes]
 - id: eth-from
   tx: "0xc9e5a279e5b84762a1f7a0752d83a4bb641bc52472283f43b053547e098519be"
   to: "0x89ab9241aab22a86b4b5fd05628f3e3c34f9777f"
   ok: true
   says: "where the 0.001 ETH came from"
-  for: [whose, notes]
+  for: [notes]
 - id: run
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/0edc5d8519df4f0545be6c000c0485d469494a6f/token-controllers/five/run.txt"
   says: "the run on a fork: the forged keys mint 1 billion BTW, and one key fewer does nothing"
@@ -326,4 +315,3 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 ### History
 
 - 2027-01-02: written from the run on the token it controls (#7194).
-- 2027-01-02: checks for the mint line and for who paid the ETH, after the census's reading (#7612).

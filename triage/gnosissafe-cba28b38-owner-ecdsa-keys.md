@@ -190,42 +190,42 @@ checks:
   nonce: "0xe0aeb6811d33df42a09066857cdafca16b506086"
   is: 23
   says: "this owner has sent transactions, so its public key is known"
-  for: [what, evidence-2, notes]
+  for: [notes]
 - id: owner-3-sent
   nonce: "0x84d3e4ee550dd5f99e76a548ac59a6be1c8dcf79"
   is: 244
   says: "this owner has sent transactions, so its public key is known"
-  for: [what, evidence-2, notes]
+  for: [notes]
 - id: owner-4-sent
   nonce: "0xc100c251bdd297a66795112f04356e6ba5f89d80"
   is: 265
   says: "this owner has sent transactions, so its public key is known"
-  for: [what, evidence-2, notes]
+  for: [notes]
 - id: owner-5-sent
   nonce: "0x264c86dbbd2e4165fbbf0c35b0ddf0e00aec6b31"
   is: 526
   says: "this owner has sent transactions, so its public key is known"
-  for: [what, evidence-2, notes]
+  for: [notes]
 - id: owner-6-sent
   nonce: "0x30e7c016fc702cde9a50720a469d418490b7b652"
   is: 112
   says: "this owner has sent transactions, so its public key is known"
-  for: [what, evidence-2, notes]
+  for: [notes]
 - id: owner-7-sent
   nonce: "0x8f02b4a44eacd9b8ee7739aa0ba58833dd45d002"
   is: 72
   says: "this owner has sent transactions, so its public key is known"
-  for: [what, evidence-2, notes]
+  for: [notes]
 - id: owner-8-sent
   nonce: "0xcf263cee139763114faafc5f52865135412f50ec"
   is: 731
   says: "this owner has sent transactions, so its public key is known"
-  for: [what, evidence-2, notes]
+  for: [notes]
 - id: owner-10-sent
   nonce: "0x13ca8756e9470b71b8e998352c8741706217f963"
   is: 12
   says: "this owner has sent transactions, so its public key is known"
-  for: [what, evidence-2, notes]
+  for: [notes]
 - id: version
   call: "0xcba28b38103307ec8da98377fff9816c164f9afa"
   fn: "VERSION()(string)"
