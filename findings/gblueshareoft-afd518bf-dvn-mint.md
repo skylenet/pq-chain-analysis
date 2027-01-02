@@ -2,7 +2,7 @@
 id: gblueshareoft-afd518bf-dvn-mint
 format: 2
 title: "Forged bridge messages mint oGBLUE without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -158,7 +158,13 @@ sources:
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "parithosh:01a25a43-beea, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Read in full with its verified source: the contract adds nothing to LayerZero's OFT, and line 85 mints the amount of a delivered message. One route, from Abstract: two required verifiers with quorums 2 and 1, three keys; the owner, a plain key that has sent transactions, can set the verifiers. The fork run mints the supply again and refuses one verifier short. I read the 1.398766 shares locked on Abstract again, and that the lockbox there takes messages from this token."
+  claims: "42ce7591a734e3234f6f1eba0034c7685eca65d21e082f1a5635ce235d48b746"
 related: []
 ---
 
@@ -203,3 +209,4 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
 - 2027-01-02: checked by skylenet:T-01a2d5ba-dc5c-7390-a76c-4dba9746ddbb (#7552): every open route read; the front gives the fewest forged keys by either path, and where forged tokens can go. Not stamped: the source check could not run here (Blockscout refused, and Sourcify and Routescan hold no source), so it stays a candidate for a reader with an Etherscan key.
+- 2027-01-02: confirmed, with the source check run on Etherscan (#7552).
