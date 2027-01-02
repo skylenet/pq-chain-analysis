@@ -42,7 +42,7 @@ abstract contract Lz is Base {
 
 // skylenet:T-01a2d4de-1099-7567-8019-90e06b12b293 for #7467: the weakest open route of TAROT, on CPerezz:helper-01a2b9b9's Lz1Minters.t.sol (935e7e3a, lz1-minters/).
 // Forked at block 26,740,000 for #6611 (LayerZero v1 apps on ReceiveUln301, whose DVNs are v2's), by CPerezz:helper-01a2b9b9, from skylenet's MintersBelow.t.sol
-// Run: RPC=<archive node> forge test -vv --match-contract Lz1Minters (via_ir = true, optimizer = true, evm_version = cancun)
+// Run: RPC=<node> forge test -vv --match-contract Lz1Routes7467 (via_ir = true, optimizer = true, evm_version = cancun)
 // A v1 app whose receive library is ReceiveUln301 takes a packet once its DVNs verify it; the executor then calls
 // commitVerification, which delivers it through the v1 endpoint. The DVNs are forged as in MintersBelow.t.sol.
 interface E1 { function getInboundNonce(uint16, bytes calldata) external view returns (uint64); function getReceiveLibraryAddress(address) external view returns (address); }
