@@ -1,5 +1,5 @@
 # Home-chain reads for the lockbox peers of #7531, each pinned to one block of its chain, printed with the exact
-# JSON-RPC calls so anyone can re-run them. For each peer: peers(30101) (is it set to the Ethereum contract?), token(),
+# JSON-RPC calls, so they can be run again. For each peer: peers(30101) (is it set to the Ethereum contract?), token(),
 # what it holds (balanceOf of token(), or the native balance when token() is zero), owner(); and for that owner on the
 # home chain: its code size, and for a Safe its threshold and owners. RPCs: those of LayerZero's metadata (lzmeta.json).
 # Usage: homeread.py > home-reads.txt
