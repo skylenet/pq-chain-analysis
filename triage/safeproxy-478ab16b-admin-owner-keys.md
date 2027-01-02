@@ -24,7 +24,7 @@ contract:
   admin:
 value:
   usd: 8
-  whose:
+  whose: operator
   basis: held
 activity:
   txs_90d:
@@ -309,6 +309,12 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/Seven.t.sol"
   says: "the test that made it"
   for: [notes]
+- id: paid-in
+  tx: "0x1f8c9867c43b8703949711f6ee8dafcb5728d33892eeb612fd9ae4fd537e93c8"
+  to: "0xa9d1e08c7793af67e9d92fe308d5697fb81d3e43"
+  ok: true
+  says: "a wallet that pays many accounts sends this Safe 0.005 ETH"
+  for: [whose, notes]
 sources:
 - who: "parithosh:01a257b2-46d3, Claude"
   date: 2027-01-02
@@ -348,7 +354,8 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - Nothing stands between the order and its effect: no timelock, no module and no guard. It is one transaction.
 - The keys can be forged: four of the five owners have sent transactions.
 - The Safe also gives out the roles of XLA. Naming a minter makes no new tokens today: the supply is at the cap in the code, and a mint by a named minter was refused in a run (XLA_role.txt). New code has no such cap.
-- Who paid in: 0.005 ETH from a wallet that pays out for many accounts, so nothing shows whose it was. `whose` is left open.
+- Who paid in: 0.005 ETH for gas from 0xa9d1e08c, a wallet that pays many accounts and isn't tied to the owners (paid-in).
+- The Safe takes no deposits: what it holds is the owners' to spend, so `whose` is operator.
 
 ### History
 
