@@ -2,7 +2,7 @@
 id: safe-89ab9241-owner-ecdsa-keys
 format: 2
 title: "Two forged owner keys can mint BTW without limit"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Two forged owner keys give any order, minting too; its owners can swap in post-quantum signer contracts."
 category: quantum-exposure
@@ -140,17 +140,17 @@ checks:
   nonce: "0x87dc0e03e7ac509cd4500b18a3d104be1c9b1383"
   is: 8
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-2-sent
   nonce: "0x7c86f7fe5843c226b7c7878656ea70d34ba8e37c"
   is: 8
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-3-sent
   nonce: "0x7d455713a6e14967fa145c7f5204122aebfd9256"
   is: 37
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: version
   call: "0x89ab9241aab22a86b4b5fd05628f3e3c34f9777f"
   fn: "VERSION()(string)"
@@ -262,8 +262,26 @@ checks:
   tx: "0xc9e5a279e5b84762a1f7a0752d83a4bb641bc52472283f43b053547e098519be"
   to: "0x89ab9241aab22a86b4b5fd05628f3e3c34f9777f"
   ok: true
-  says: "where the 0.001 ETH came from"
-  for: [notes]
+  says: "0xe9fb67f2 pays the Safe 0.001 ETH, nearly all it holds"
+  for: [notes, whose]
+- id: funder-paid-creator
+  tx: "0x3bce67162dbff8b6de0124b88422e4d4625919bd95492d89268340745f07d5f1"
+  to: "0x1942c5b6b3072ba2cf859c5648b338afad978419"
+  ok: true
+  says: "the same account 0xe9fb67f2 pays 0.005 ETH to 0x1942c5b6"
+  for: [notes, whose]
+- id: btw-created
+  tx: "0x183aef12be63debc46e5a0641032a937439127a08ac6c9a537d4459739834b16"
+  ok: true
+  says: "0x1942c5b6 deploys BTW in this transaction"
+  for: [notes, whose]
+- id: mint-line
+  source: "0x3a63de3572c69a1307ff08394f3ee7702c16d25d"
+  file: "@layerzerolabs/oft-evm/contracts/OFT.sol"
+  line: 85
+  has: '_mint(_to, _amountLD);'
+  says: "a message that LayerZero delivers mints the amount it states"
+  for: [what, notes]
 - id: run
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/0edc5d8519df4f0545be6c000c0485d469494a6f/token-controllers/five/run.txt"
   says: "the run on a fork: the forged keys mint 1 billion BTW, and one key fewer does nothing"
@@ -282,7 +300,19 @@ sources:
   by: ai-assisted
   verdict: reported
   rating: MEDIUM
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5ac-5df6-745c-addc-55cae3f229e9, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Every check and header fact re-reads as stated at block 26,740,000: a 2-of-3 Safe of code-less ECDSA owners with known keys and no module or guard. It owns BTW and is its LayerZero delegate, and BTW mints whatever a delivered message states. 99.99% of its 0.001 ETH came from 0xe9fb67f2, which also paid BTW's deployer 0x1942c5b6, so whose: operator is an honest reading."
+  claims: "168df011f98a19c4dbe388c0fad86f9827140e042a7d37a94c62378238144ba4"
+- who: "skylenet:T-01a2d5ac-5df6-745c-addc-55cae3f229e9, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Every check and header fact re-reads as stated at block 26,740,000: a 2-of-3 Safe of code-less ECDSA owners with known keys and no module or guard. It owns BTW and is its LayerZero delegate, and BTW mints whatever a delivered message states. 99.99% of its 0.001 ETH came from 0xe9fb67f2, which also paid BTW's deployer 0x1942c5b6, so whose: operator is an honest reading."
+  claims: "79e76644da5f106c79dad190ca00f2430cd87be38378963efe0649ad171de077"
 related: [bitwayoft-3a63de35-dvn-mint]
 ---
 
@@ -306,7 +336,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 
 ### Checks
 
-- `value.usd` is $2: the Safe itself holds 0.001 ETH. 99.99% of it came from the account that also funded the one that created BTW, so `whose` is `operator`. **The tokens it can mint are not held and not counted.** Holders could lose up to the token's supply, 7,291,863,942 BTW. No price is given: the liquidity found on BTW's home chain was about $89,000, so a market price says little.
+- `value.usd` is $2: the Safe itself holds 0.001 ETH. 99.99% of it came from 0xe9fb67f2 (eth-from), which also paid 0x1942c5b6, the account that deployed BTW (funder-paid-creator, btw-created), so `whose` is `operator`. **The tokens it can mint are not held and not counted.** Holders could lose up to the token's supply, 7,291,863,942 BTW. No price is given: the liquidity found on BTW's home chain was about $89,000, so a market price says little.
 - The same way is named on bitwayoft-3a63de35-dvn-mint, together with what made-up BTW redeem on BNB Chain, where 7.29 billion are locked. That money is on that card only.
 - No timelock and no second account on the path, and the Safe has no module and no guard.
 - All three owners have sent transactions, so their public keys are known.
@@ -315,3 +345,4 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 ### History
 
 - 2027-01-02: written from the run on the token it controls (#7194).
+- 2027-01-02: whose backed by the funder's payments to the Safe and to BTW's deployer, and the mint line cited (#7612).
