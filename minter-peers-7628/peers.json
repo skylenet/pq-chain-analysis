@@ -1,0 +1,617 @@
+{
+ "block": 26740000,
+ "note": "Every peer set on Ethereum at block 26,740,000, read on its own chain on 2027-01-02. token() is the peer itself for a burn-and-mint token; a peer whose token() is another contract holding a balance is a lockbox. The Solana peers are read in solana.json.",
+ "tokens": {
+  "pangeaoft-22ea219f": {
+   "app": "0x22ea219fad7c72e763b32e6147408c5b01dfa6ea",
+   "symbol": "GANGBANG",
+   "decimals": 9,
+   "eth_token": "0x22ea219fad7c72e763b32e6147408c5b01dfa6ea",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0x631489fbc9f7697e7d0d7aa691d2985827fc76ea",
+     "code_bytes": 12900,
+     "token": "0x631489fbc9f7697e7d0d7aa691d2985827fc76ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "998813663437116000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30168,
+     "chain": "Solana",
+     "peer": "0xddf9271003e22e46793f1225521ff19ed5a9b4f3da8634e77c7ef7ba47ef8967",
+     "reading": "see solana.json"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0x31a90dde56481f23b4c93cf2a934a50b320a86ea",
+     "code_bytes": 12900,
+     "token": "0x31a90dde56481f23b4c93cf2a934a50b320a86ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1004173049354444000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30416,
+     "chain": "Robinhood Chain",
+     "peer": "0xae41743ccf258934670401b60bd1f5209a9eb6ea",
+     "code_bytes": 12900,
+     "token": "0xae41743ccf258934670401b60bd1f5209a9eb6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1005534775324141000",
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "pangeaoft-3eaeeff3": {
+   "app": "0x3eaeeff35806ff89474a21391d1e3620510166ea",
+   "symbol": "YMB",
+   "decimals": 9,
+   "eth_token": "0x3eaeeff35806ff89474a21391d1e3620510166ea",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0x1a811ac24e0b39708c20c45d799f6bb9c14a76ea",
+     "code_bytes": 12900,
+     "token": "0x1a811ac24e0b39708c20c45d799f6bb9c14a76ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "996062471751923000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30168,
+     "chain": "Solana",
+     "peer": "0x5b7fb77ee8628de6faaf4b729373c3390d691b1e471304c7b990e73b796e4855",
+     "reading": "see solana.json"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0xafcb4983e0273f350acd66199782e7a20e7f86ea",
+     "code_bytes": 12900,
+     "token": "0xafcb4983e0273f350acd66199782e7a20e7f86ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "984358162651074000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30416,
+     "chain": "Robinhood Chain",
+     "peer": "0xc5eb83abeb4c105ae73ec40a266c083d65adf6ea",
+     "code_bytes": 12900,
+     "token": "0xc5eb83abeb4c105ae73ec40a266c083d65adf6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1096185449411158000",
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "pangeaoft-40b73bac": {
+   "app": "0x40b73bac07840f6f9c6337c9774f473f0eb5a6ea",
+   "symbol": "FLAT",
+   "decimals": 9,
+   "eth_token": "0x40b73bac07840f6f9c6337c9774f473f0eb5a6ea",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0xa8a7d8aa15d7a0e106c2353131d8427579dc46ea",
+     "code_bytes": 12900,
+     "token": "0xa8a7d8aa15d7a0e106c2353131d8427579dc46ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1000000000000000000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30168,
+     "chain": "Solana",
+     "peer": "0xd6cc7fb495fe579a3aeb7dd6c732916fbae232cd3bd272d9b02d25da51958026",
+     "reading": "see solana.json"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0x7d2eafede1618f0d4a78aaea6bcf093b2b4de6ea",
+     "code_bytes": 12900,
+     "token": "0x7d2eafede1618f0d4a78aaea6bcf093b2b4de6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "999980040000000000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30416,
+     "chain": "Robinhood Chain",
+     "peer": "0x3174aa42d0c00f2dd5a6138a659462ebdf9d06ea",
+     "code_bytes": 12900,
+     "token": "0x3174aa42d0c00f2dd5a6138a659462ebdf9d06ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "999975394090331000",
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "pangeaoft-6832eb6b": {
+   "app": "0x6832eb6b459b26171ede5d697dce57d6a946f6ea",
+   "symbol": "EBRBS",
+   "decimals": 9,
+   "eth_token": "0x6832eb6b459b26171ede5d697dce57d6a946f6ea",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0xa43cd4ade331e3297714d80b64bd488bed53b6ea",
+     "code_bytes": 12900,
+     "token": "0xa43cd4ade331e3297714d80b64bd488bed53b6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1000542777191744000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30168,
+     "chain": "Solana",
+     "peer": "0xbe4abd0fb9e8bebdc1bd61c495d07ea2d049ad022c523e4bb44f22421de46e92",
+     "reading": "see solana.json"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0x5d2234ad8716bd152194051151a4e87f49e006ea",
+     "code_bytes": 12900,
+     "token": "0x5d2234ad8716bd152194051151a4e87f49e006ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "996025199999070000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30416,
+     "chain": "Robinhood Chain",
+     "peer": "0x5476721c07b768c24496dba2b25fdbd8f9ed76ea",
+     "code_bytes": 12900,
+     "token": "0x5476721c07b768c24496dba2b25fdbd8f9ed76ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1042759974745938000",
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "pangeaoft-828ba6a4": {
+   "app": "0x828ba6a4bdb9a9310f38403168541c52ff8006ea",
+   "symbol": "PANGEA",
+   "decimals": 9,
+   "eth_token": "0x828ba6a4bdb9a9310f38403168541c52ff8006ea",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0x195d33d2f167555e5299b2468df8e586d600b6ea",
+     "code_bytes": 12900,
+     "token": "0x195d33d2f167555e5299b2468df8e586d600b6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1050284690968189000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30168,
+     "chain": "Solana",
+     "peer": "0x3a9c413e9d137ebc8627c0aade4e96187df552cb05d767b9fc80cbaa9df77f3c",
+     "reading": "see solana.json"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0xe553d669649ee57160830ef391715688ee1eb6ea",
+     "code_bytes": 0,
+     "token": null,
+     "balance_raw": null,
+     "balance_ui": null,
+     "localSupply_raw": null,
+     "reading": "no code on this chain: the peer holds nothing"
+    },
+    {
+     "eid": 30416,
+     "chain": "Robinhood Chain",
+     "peer": "0x26e17ad2cd05ad7b7f5c40c34162becbe495a6ea",
+     "code_bytes": 12900,
+     "token": "0x26e17ad2cd05ad7b7f5c40c34162becbe495a6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1033289183123701000",
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "pangeaoft-f153c2da": {
+   "app": "0xf153c2da68a10e8e8d769ce8f107f519203266ea",
+   "symbol": "MULTICHAIN",
+   "decimals": 9,
+   "eth_token": "0xf153c2da68a10e8e8d769ce8f107f519203266ea",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0x6a632d0ed65f608847d7b9ede198b52ff27b76ea",
+     "code_bytes": 12900,
+     "token": "0x6a632d0ed65f608847d7b9ede198b52ff27b76ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1001307523819472000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30168,
+     "chain": "Solana",
+     "peer": "0x4402b5025f32a25e814fba906c051b2d019bf6765089b9cd594f5810c565ed3c",
+     "reading": "see solana.json"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0x31bdc48ccc09a1e0e63e9c600a789f2ab23556ea",
+     "code_bytes": 12900,
+     "token": "0x31bdc48ccc09a1e0e63e9c600a789f2ab23556ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1000063510178613000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30416,
+     "chain": "Robinhood Chain",
+     "peer": "0xd55a29e19e72f261bb4c88b4fe91515a101146ea",
+     "code_bytes": 12900,
+     "token": "0xd55a29e19e72f261bb4c88b4fe91515a101146ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1000128966259546000",
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "pangeaoftv2-22f16db2": {
+   "app": "0x22f16db2714218d5383974c7e789fa1a28fce6ea",
+   "symbol": "GINNAN",
+   "decimals": 9,
+   "eth_token": "0x22f16db2714218d5383974c7e789fa1a28fce6ea",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0xc70a8bf7ca423d1a919c3f7fe3cf8cbffe4226ea",
+     "code_bytes": 13095,
+     "token": "0xc70a8bf7ca423d1a919c3f7fe3cf8cbffe4226ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1003508903165829000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30168,
+     "chain": "Solana",
+     "peer": "0xaf6624f56abb051c228ae1e1de70bac1e61250ad5b11a278c6d70cf64e69c218",
+     "reading": "see solana.json"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0x379c59d4f0c4ea3eb63efe1bfd1cfc175840b6ea",
+     "code_bytes": 13095,
+     "token": "0x379c59d4f0c4ea3eb63efe1bfd1cfc175840b6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1000119654580425000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30416,
+     "chain": "Robinhood Chain",
+     "peer": "0x42e3b970cc7ed433930ba02f3734d8e19852e6ea",
+     "code_bytes": 13095,
+     "token": "0x42e3b970cc7ed433930ba02f3734d8e19852e6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1000344929196601000",
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "pangeaoftv2-2746a078": {
+   "app": "0x2746a0780721cb4477579c4c228a3e42b634b6ea",
+   "symbol": "ETHTEST",
+   "decimals": 9,
+   "eth_token": "0x2746a0780721cb4477579c4c228a3e42b634b6ea",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0x2746a0780721cb4477579c4c228a3e42b634b6ea",
+     "code_bytes": 13095,
+     "token": "0x2746a0780721cb4477579c4c228a3e42b634b6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "195218146928045000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30168,
+     "chain": "Solana",
+     "peer": "0x20464cdb37b35f97ce78a8975a1cf4c6db2f118a62bd337edf4f100b4e6ffd96",
+     "reading": "see solana.json"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0x2746a0780721cb4477579c4c228a3e42b634b6ea",
+     "code_bytes": 13095,
+     "token": "0x2746a0780721cb4477579c4c228a3e42b634b6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "199951377904366000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30416,
+     "chain": "Robinhood Chain",
+     "peer": "0x2746a0780721cb4477579c4c228a3e42b634b6ea",
+     "code_bytes": 13095,
+     "token": "0x2746a0780721cb4477579c4c228a3e42b634b6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "200002106513806000",
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "pangeaoftv2-59b50972": {
+   "app": "0x59b5097226064b69cbdf08557bf83ddb1e73f6ea",
+   "symbol": "DOCK",
+   "decimals": 9,
+   "eth_token": "0x59b5097226064b69cbdf08557bf83ddb1e73f6ea",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0x59b5097226064b69cbdf08557bf83ddb1e73f6ea",
+     "code_bytes": 13095,
+     "token": "0x59b5097226064b69cbdf08557bf83ddb1e73f6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "193881159212568000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30168,
+     "chain": "Solana",
+     "peer": "0x821d579789bec5230713506587c1839d51627ecb0e6682aea25d2c03c173a75d",
+     "reading": "see solana.json"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0x59b5097226064b69cbdf08557bf83ddb1e73f6ea",
+     "code_bytes": 13095,
+     "token": "0x59b5097226064b69cbdf08557bf83ddb1e73f6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "200303685047423000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30416,
+     "chain": "Robinhood Chain",
+     "peer": "0x59b5097226064b69cbdf08557bf83ddb1e73f6ea",
+     "code_bytes": 13095,
+     "token": "0x59b5097226064b69cbdf08557bf83ddb1e73f6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "200439939762132000",
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "pangeaoftv2-afe4170d": {
+   "app": "0xafe4170d1e88a8937e39f9fc495f1342c46ad6ea",
+   "symbol": "FPUMP",
+   "decimals": 9,
+   "eth_token": "0xafe4170d1e88a8937e39f9fc495f1342c46ad6ea",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0xafe4170d1e88a8937e39f9fc495f1342c46ad6ea",
+     "code_bytes": 13095,
+     "token": "0xafe4170d1e88a8937e39f9fc495f1342c46ad6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "974900442518688000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30168,
+     "chain": "Solana",
+     "peer": "0xd4154c226e0e2d1224431719b458f20238176759d0eebe5cac4c2eb3900d10e0",
+     "reading": "see solana.json"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0xafe4170d1e88a8937e39f9fc495f1342c46ad6ea",
+     "code_bytes": 13095,
+     "token": "0xafe4170d1e88a8937e39f9fc495f1342c46ad6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1009213911426632000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30416,
+     "chain": "Robinhood Chain",
+     "peer": "0xafe4170d1e88a8937e39f9fc495f1342c46ad6ea",
+     "code_bytes": 13095,
+     "token": "0xafe4170d1e88a8937e39f9fc495f1342c46ad6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1044749542112359000",
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "pangeaoftv2-d2ddb0ff": {
+   "app": "0xd2ddb0ffc9bbfbad240d0037d5973cb59e0ca6ea",
+   "symbol": "ONECOINS",
+   "decimals": 9,
+   "eth_token": "0xd2ddb0ffc9bbfbad240d0037d5973cb59e0ca6ea",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0xd2ddb0ffc9bbfbad240d0037d5973cb59e0ca6ea",
+     "code_bytes": 13095,
+     "token": "0xd2ddb0ffc9bbfbad240d0037d5973cb59e0ca6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1049710620397030000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30168,
+     "chain": "Solana",
+     "peer": "0xa0fca24b60d83e1f91f7d245b123704730835c9a464aa58015617605802f04bf",
+     "reading": "see solana.json"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0xd2ddb0ffc9bbfbad240d0037d5973cb59e0ca6ea",
+     "code_bytes": 13095,
+     "token": "0xd2ddb0ffc9bbfbad240d0037d5973cb59e0ca6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1002140982549718000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30416,
+     "chain": "Robinhood Chain",
+     "peer": "0xd2ddb0ffc9bbfbad240d0037d5973cb59e0ca6ea",
+     "code_bytes": 13095,
+     "token": "0xd2ddb0ffc9bbfbad240d0037d5973cb59e0ca6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "1000461009834376000",
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "pangeaoftv2-f972461e": {
+   "app": "0xf972461e5dc2100c2ae5ff7f9d5234f2c17f86ea",
+   "symbol": "ELON",
+   "decimals": 9,
+   "eth_token": "0xf972461e5dc2100c2ae5ff7f9d5234f2c17f86ea",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0x246194e3a0e08aebbba6f985e18d673482f3c6ea",
+     "code_bytes": 13095,
+     "token": "0x246194e3a0e08aebbba6f985e18d673482f3c6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "985187450138449000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30168,
+     "chain": "Solana",
+     "peer": "0xce9e231f658819adbdf94becbcbb6edfa4d1b9f229c429460637c43ab817c4dc",
+     "reading": "see solana.json"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0x583d1089aabbb037dbd3769f828fce429850e6ea",
+     "code_bytes": 13095,
+     "token": "0x583d1089aabbb037dbd3769f828fce429850e6ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "990267362324213000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30416,
+     "chain": "Robinhood Chain",
+     "peer": "0xf1ed77351ab0ee1395c59995b728ea94df9616ea",
+     "code_bytes": 13095,
+     "token": "0xf1ed77351ab0ee1395c59995b728ea94df9616ea",
+     "balance_raw": "0",
+     "balance_ui": "0.000000",
+     "localSupply_raw": "998284706460947000",
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "pangeaoftv3-3f8c7f94": {
+   "app": "0x3f8c7f941fed5ea392d05a66e253ea17dbbc96ea",
+   "symbol": "ONE",
+   "decimals": 9,
+   "eth_token": "0x3f8c7f941fed5ea392d05a66e253ea17dbbc96ea",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0xc1bfd9b64b776b8f2d36c17e088b919001cb36ea",
+     "code_bytes": 14448,
+     "token": "0xc1bfd9b64b776b8f2d36c17e088b919001cb36ea",
+     "balance_raw": "62051517473971",
+     "balance_ui": "62051.517474",
+     "localSupply_raw": "1027439152917881000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30168,
+     "chain": "Solana",
+     "peer": "0x0c07715a006ea6cb6801adb3c8d8a8ba4de60104d4945e4918f8fbb0820b96ba",
+     "reading": "see solana.json"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0xf72a5c7da0a9b68372d04b4b17136514bea726ea",
+     "code_bytes": 14448,
+     "token": "0xf72a5c7da0a9b68372d04b4b17136514bea726ea",
+     "balance_raw": "67496131238781",
+     "balance_ui": "67496.131239",
+     "localSupply_raw": "1001464320467480000",
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30416,
+     "chain": "Robinhood Chain",
+     "peer": "0xc957ac948d294764f084ca7107c0692bb9f0d6ea",
+     "code_bytes": 14448,
+     "token": "0xc957ac948d294764f084ca7107c0692bb9f0d6ea",
+     "balance_raw": "88422314843800",
+     "balance_ui": "88422.314844",
+     "localSupply_raw": "1051673946763822673",
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  }
+ }
+}
