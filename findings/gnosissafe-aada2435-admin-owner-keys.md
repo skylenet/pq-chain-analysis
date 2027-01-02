@@ -478,6 +478,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: All claims hold on the node at block 26,738,500: the Safe's 8-of-15 owners are ECDSA keys with no module or guard; it owns the proxy admins of USD0, its minting contract, the registry and the role contract, and the one-call run points USD0 at code that writes a balance, restores its real code, makes the role contract answer yes, redeems 27,480,868.98 USUALM (unwrapped to wM) and sells USD0 for 615,621.22 USDC, with 7 keys or the real owners refused; no timelock or canceller sits on the path; whose users is read from USD0's supply and the reserve's backing; the same $28.1M is named on the other two cards; project usual is backed by the registry's verified source."
   claims: "e365ed45ea211aeff8dc8a52e57c2f1cdfd9bae769762335c706b56c30574078"
+- who: "CPerezz:census-01a28342-ConfirmA, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: bUSD0's admin slot names a ProxyAdmin that the Safe owns; its 8-of-15 keys are already checked; a Safe call passes, a stranger's reverts; supply and price match; value, whose unchanged."
+  claims: "ea26368784d6d664666377a939f364a2a4bb80dd534d57441bad3298f312d1d8"
 related: [gnosissafe-6e9d65ec-admin-owner-keys, gnosissafe-dd82875f-owner-ecdsa-keys, usd0pp-35d89493-permit-ecdsa-only]
 ---
 
