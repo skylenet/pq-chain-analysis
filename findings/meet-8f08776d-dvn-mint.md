@@ -224,6 +224,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Mint at OFT.sol:85; BNB route needs three verifier keys and the delegate (plain key, nonce 20) can switch first; BNB peer locks 269 IDOL; run minted the supply."
   claims: "56efaace063328a16f7abacd27ca13cea29eb6f7a87ae560adc9ce10ec89b54c"
+- who: "skylenet:T-01a2d650-2443-70b4-8e45-3f32b172b8cd, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Mint at OFT.sol:85; BNB route needs three verifier keys and the delegate (plain key, nonce 20) can switch first; BNB peer locks 269 IDOL; run minted the supply."
+  claims: "5a79144cd951cbf9f52d61dd1dd0517de55d00ac9a5e1e679cf918f0f10fbccf"
 related: []
 ---
 
@@ -245,7 +251,7 @@ The LayerZero endpoint delivers a message once the receive library has the appro
 
 A sender is set for one chain, BNB Chain; it asks for two verifiers, three keys (routes). The run uses BNB Chain. Who can change it: 0xdda13e1e, the delegate, a plain key that has sent 20 transactions, sets the verifiers (switch; refused from another account). That is one key, fewer than the route's three. The owner 0x57904951 is a Safe that needs 3 of its 4 owners (owner-code, owner-threshold, owner-owners); it sets the senders and can name a new delegate with three keys (set-delegate; refused from another account); one of its owners has sent a transaction (owner-sent-4f56).
 
-The owner can pause the bridge mint: _credit runs whenNotPaused and pause is onlyOwner (pause, pause-credit).
+The owner can pause the bridge mint: _credit is whenNotPaused and pause is onlyOwner (pause, pause-credit).
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -260,8 +266,8 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - `value.usd` is what the contract itself holds. The run minted the supply again; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
 - Not run: a pause by the team.
-- Every v2 chain id of LayerZero's metadata read for a peer (routes): 30102 only. Its peer on BNB Chain is a lockbox that holds 269 IDOL (peers-held, home-reads); a genuine message from this contract releases it (home-reads).
-- Where forged IDOL can go: its peer on BNB Chain holds 269 IDOL and is set to this contract for messages from Ethereum (home-reads, peers-held); that message is genuine, so no further key is needed. So a forger takes the originals too, not only new tokens.
+- Every v2 chain id read for a peer (routes): 30102 only. Its peer on BNB Chain is a lockbox that holds 269 IDOL (peers-held, home-reads); a genuine message from this contract releases it (home-reads).
+- Where forged IDOL can go: its peer on BNB Chain holds 269 IDOL and is set to this contract for messages from Ethereum (home-reads, peers-held); that message is genuine, so no further key is needed; a forger takes the originals too, not only new tokens.
 - Fewest keys: three, on the BNB Chain route (routes); the delegate's one key is fewer (delegate, switch).
 - Guards: the owner can pause the bridge mint (pause, pause-credit).
 
@@ -269,5 +275,5 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
-- 2027-01-02: confirmed by skylenet:T-01a2d650-2443-70b4-8e45-3f32b172b8cd (#7565): every open route read; the front gives the fewest forged keys, the route's three or the delegate's one key which can switch the verifiers first (#7194); its peer on BNB Chain locks 269 IDOL that a genuine message releases; project MEET48 from the token's name.
-- 2027-01-02: MEDIUM kept, step 2: the team's own side can switch the verifiers (#7565; #7194, 8295541869).
+- 2027-01-02: confirmed by skylenet:T-01a2d650-2443-70b4-8e45-3f32b172b8cd (#7565): every route read; front gives the route's three keys or the delegate's one key which switches the verifiers first (#7194); BNB Chain peer locks 269 IDOL that a genuine message releases; project MEET48 from the token's name.
+- 2027-01-02: MEDIUM kept, step 2: the team's side can switch the verifiers (#7194, 8295541869).

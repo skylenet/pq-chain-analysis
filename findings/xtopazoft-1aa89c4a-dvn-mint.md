@@ -231,6 +231,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Mint at OFT.sol:85; BNB route needs three verifier keys and the 1-of-3 owner Safe can switch first; BNB peer locks 145,071,213 xTOPAZ; run minted the supply."
   claims: "00d592a55e4ab78f9313d97fed2514f144d7931162e4b9446caf1662d4d30166"
+- who: "skylenet:T-01a2d650-2443-70b4-8e45-3f32b172b8cd, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Mint at OFT.sol:85; BNB route needs three verifier keys and the 1-of-3 owner Safe can switch first; BNB peer locks 145,071,213 xTOPAZ; run minted the supply."
+  claims: "799b7991c9325e60e72594931f1b5009b7c61cef02398df444d03d2298c51a4c"
 related: []
 ---
 
@@ -252,7 +258,7 @@ The LayerZero endpoint delivers a message once the receive library has the appro
 
 A sender is set for one chain, BNB Chain; it asks for two verifiers, three keys (routes). The run uses BNB Chain. Who can change it: 0xf407739e, the delegate and owner, a Safe that needs 1 of its 3 owners (delegate-code, delegate-threshold, delegate-owners), sets the verifiers (switch; refused from another account). One key of its owners is fewer than the route's three; all three owners have sent transactions (owner-sent-d7e8, owner-sent-2347, owner-sent-8c8d).
 
-The owner Safe, which is also the pauser, can pause the bridge in both directions (pause, pause-credit); the inbound limit for BNB Chain is zero, unlimited (inbound-limit, paused).
+The owner Safe, also the pauser, can pause the bridge in both directions (pause, pause-credit); the inbound limit for BNB Chain is zero, unlimited (inbound-limit, paused).
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -267,8 +273,8 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - `value.usd` is what the contract itself holds. The run minted the supply again; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
 - Not run: a pause by the team.
-- Every v2 chain id of LayerZero's metadata read for a peer (routes): 30102 only. Its peer on BNB Chain is a lockbox that holds 145,071,213 xTOPAZ (peers-held, home-reads); a genuine message from this contract releases it (home-reads).
-- Where forged xTOPAZ can go: its peer on BNB Chain holds 145,071,213 xTOPAZ and is set to this contract for messages from Ethereum (home-reads, peers-held); that message is genuine, so no further key is needed. So a forger takes the originals too, not only new tokens.
+- Every v2 chain id read for a peer (routes): 30102 only. Its peer on BNB Chain is a lockbox that holds 145,071,213 xTOPAZ (peers-held, home-reads); a genuine message from this contract releases it (home-reads).
+- Where forged xTOPAZ can go: its peer on BNB Chain holds 145,071,213 xTOPAZ and is set to this contract for messages from Ethereum (home-reads, peers-held); that message is genuine, so no further key is needed; a forger takes the originals too, not only new tokens.
 - Fewest keys: one, of the owner Safe's owners (delegate, switch), fewer than the route's three (routes).
 - Guards: the owner Safe is the pauser and can pause the bridge mint (pause, pause-credit); the inbound limit for BNB Chain is zero (inbound-limit).
 
@@ -276,5 +282,5 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
-- 2027-01-02: confirmed by skylenet:T-01a2d650-2443-70b4-8e45-3f32b172b8cd (#7565): every open route read; the front gives the fewest forged keys, the owner Safe's one or the route's three (#7194); its peer on BNB Chain locks 145,071,213 xTOPAZ that a genuine message releases.
-- 2027-01-02: MEDIUM kept, step 2: the team's own side can switch the verifiers (#7565; #7194, 8295541869).
+- 2027-01-02: confirmed by skylenet:T-01a2d650-2443-70b4-8e45-3f32b172b8cd (#7565): every route read; front gives the owner Safe's one key or the route's three (#7194); BNB Chain peer locks 145,071,213 xTOPAZ that a genuine message releases.
+- 2027-01-02: MEDIUM kept, step 2: the team's side can switch the verifiers (#7194, 8295541869).

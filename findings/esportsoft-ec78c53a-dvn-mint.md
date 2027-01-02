@@ -213,6 +213,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Mint at OFT.sol:85; BNB route needs four verifier keys and the delegate (plain key, nonce 50) can switch first; BNB peer locks 1 ESPORTS.w; run minted the supply."
   claims: "493de78a9373459f4fee8ff285fa299b06c004c2959718ed6ccb99657b5567da"
+- who: "skylenet:T-01a2d650-2443-70b4-8e45-3f32b172b8cd, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Mint at OFT.sol:85; BNB route needs four verifier keys and the delegate (plain key, nonce 50) can switch first; BNB peer locks 1 ESPORTS.w; run minted the supply."
+  claims: "6041f20d3947aeb79444df9318f51fbb6fcc1c3cd89d3753004e2a3744227b43"
 related: []
 ---
 
@@ -232,7 +238,7 @@ This LayerZero bridge mints ESPORTS.w when a message from BNB Chain says so. Fou
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 85.
 
-A sender is set for one chain, BNB Chain; it asks for two verifiers, four keys (routes). The run uses BNB Chain. Who can change it: 0x00f5b6bd, the delegate, a plain key that has sent 50 transactions, sets the verifiers (switch; refused from another account). That is one key, fewer than the route's four. The owner 0x6740aec2, a plain key that has sent no transaction (owner-key, owner-sent), sets the senders and can name a new delegate (set-delegate; refused from another account); its key is not counted as one key here.
+A sender is set for one chain, BNB Chain; it asks for two verifiers, four keys (routes). The run uses BNB Chain. Who can change it: 0x00f5b6bd, the delegate, a plain key that has sent 50 transactions, sets the verifiers (switch; refused from another account). That is one key, fewer than the route's four. The owner 0x6740aec2, a plain key that has sent no transaction (owner-key, owner-sent), sets the senders and can name a new delegate (set-delegate; refused from another account); its key is not counted here.
 
 The owner can pause the token, which stops the bridge mint through _update, and freeze accounts (pause, paused-update; onlyOwner).
 
@@ -250,13 +256,13 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - Refused in the run: the same message with one verifier missing.
 - Not run: a pause by the team.
 - Every v2 chain id of LayerZero's metadata read for a peer (routes): 30102 only. Its peer on BNB Chain is a lockbox that holds 1 ESPORTS.w (peers-held, home-reads); a genuine message from this contract releases it (home-reads).
-- Where forged ESPORTS.w can go: its peer on BNB Chain holds 1 ESPORTS.w and is set to this contract for messages from Ethereum (home-reads, peers-held); that message is genuine, so no further key is needed. So a forger takes the original too, not only new tokens.
+- Where forged ESPORTS.w can go: its peer on BNB Chain holds 1 ESPORTS.w and is set to this contract for messages from Ethereum (home-reads, peers-held); that message is genuine, so no further key is needed; a forger takes the original too, not only new tokens.
 - Fewest keys: four, on the BNB Chain route (routes); the delegate's one key is fewer (delegate, switch).
-- Guards: the owner can pause the token, which stops the bridge mint (pause, paused-update), and freeze accounts.
+- Guards: the owner can pause the bridge mint and freeze accounts (pause, paused-update).
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
-- 2027-01-02: confirmed by skylenet:T-01a2d650-2443-70b4-8e45-3f32b172b8cd (#7565): every open route read; the front gives the fewest forged keys, the route's four or the delegate's one key which can switch the verifiers first (#7194); its peer on BNB Chain locks 1 ESPORTS.w that a genuine message releases; project Yooldo Games from the source.
-- 2027-01-02: MEDIUM kept, step 2: the team's own side can switch the verifiers (#7565; #7194, 8295541869).
+- 2027-01-02: confirmed by skylenet:T-01a2d650-2443-70b4-8e45-3f32b172b8cd (#7565): every route read; front gives the route's four keys or the delegate's one key which switches the verifiers first (#7194); BNB Chain peer locks 1 ESPORTS.w that a genuine message releases; project Yooldo Games from source.
+- 2027-01-02: MEDIUM kept, step 2: the team's side can switch the verifiers (#7194, 8295541869).
