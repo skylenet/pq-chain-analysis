@@ -146,6 +146,23 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0x0dc61d10c338db2b863521045b8e369fea6ba20f"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x76fb21e23156b60b325f588bd69db18168588b5682e4a846ba8aa5389c2c1ebd000000000000000000000000000000000000000000000000000000000000001c5c64804d9f277a2c478feeff2e669cf2e0f663b40f48a340a2fc6da6d10c0f3348d19aace5c5c692f0d84e99d9d541677f7ba1aa14b85c4a106cb2036a4a5b25"
+  is: "0x00000000000000000000000026d4ef26bf13d66da0213776f5a327933c2fd18b"
+  says: "this owner's signature in a transaction the Safe ran, 0xdb01575f, shows its public key"
+  for: [what, evidence-2, notes]
+- id: owner-5-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x76fb21e23156b60b325f588bd69db18168588b5682e4a846ba8aa5389c2c1ebd000000000000000000000000000000000000000000000000000000000000001ca94c79fe4fe8f56e2cbefe89524baf825faee70a728730e2929f7dd850790f38691897a293f40a55b102f6231348e6f303fe9b0dce97303436b57a2c10894eb9"
+  is: "0x0000000000000000000000004209a1877c5443c4c00ef6a08e61cb1d90375f8c"
+  says: "this owner's signature in a transaction the Safe ran, 0xdb01575f, shows its public key"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xe35e64702535f37a1fff99468228786585c47cdd"
   fn: "VERSION()(string)"
@@ -273,6 +290,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 0.00 ETH + 2 priced tokens = $1,998,760
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: USDC $1.00M, USDT $999k.
+- Known keys: three of the five owners have signed on chain by the block, two of them only in a transaction of this Safe. Three are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. No owner was ever removed. Of what it holds today, none is shown to be the owners'. The rest came from other accounts, the most from 0x151c3a60 ($1.0M), 0x9c4e3458 ($999k). Nothing shows whose that is.
 

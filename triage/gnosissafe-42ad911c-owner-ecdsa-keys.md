@@ -151,6 +151,16 @@ checks:
   is: 3
   says: "the signatures that Safe needs"
   for: [action, notes]
+- id: owner-1-sent
+  nonce: "0xc4129173cc4b2116d206d7748524c90b4b77f4d9"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0xe2dac6420a94210f1f2a0fe612c1cb6268c9a5ca"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"
   fn: "VERSION()(string)"
@@ -281,6 +291,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - An owner that is itself a Safe is not needed for the attack: the plain keys are enough. Its own owners have to swap their keys too, or the owners replace it.
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: USDS $1.37M, SKY $324k.
+- Known keys: two of the three owners have signed on chain by the block. Two are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - The code of Sky's vote of May 2023 names this Safe as PullUp Labs' wallet (named-by). It doesn't say whose all of the money is.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). The owner 0xc4129173 paid in $3k; the owners took out nothing. One former owner counts as owner. Of what it holds today, none is shown to be the owners'. The rest came from other accounts, the most from 0x3c5142f2 ($4.4M), 0x210cfcf5 ($4.4M), 0xfa22c2ac ($825k). Nothing shows whose that is.

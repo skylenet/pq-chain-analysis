@@ -146,6 +146,31 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0xea2ea7bd42650ac14f9b84b2571c51f23db341e2"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-2-sent
+  nonce: "0x3beaab5e79e2588d575cfba48a74d59a9e94c4fa"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0x087e45aac127d340941dc63d6df51e80d4f382fd"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-sent
+  nonce: "0x3e31a6b41a72ad4bab9bd8bd4a377b548d83b06b"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-5-sent
+  nonce: "0x5c1c4a72ee79ff3a43e71be1b80200d7942dc830"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xab05c0db9d26e96a9dcedcafca23341316f6fe6f"
   fn: "VERSION()(string)"
@@ -277,6 +302,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 0.00 ETH + 2 priced tokens = $333
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: mGLO $2.53M, USTB $1.35M. `value.usd` counts none of these: our tool has no price for them. Those prices are DefiLlama's for the time of block 26,740,000 (2026-12-30 02:00 UTC).
+- Known keys: five of the five owners have signed on chain by the block. Three are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. No owner was ever removed. Nara's own code names this Safe "Investments", beside a reserve fund (check named-by). It doesn't say whose the money is, so that stays open.
 

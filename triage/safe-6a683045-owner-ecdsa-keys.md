@@ -136,6 +136,22 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0x235e138a7e55958d087ebf09d45e46148af2596e"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-2-sent
+  nonce: "0x8f6ebcfb844025f5e7e64c0024d18f4d58a0cb75"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x7d0809f4609735cb30d3d1bba979e973968d10a9a9914ae11aa91e73c2b5496c000000000000000000000000000000000000000000000000000000000000001cff50b54abae2a60c85963d6926706cd611cc8878cfb25b119e4be99e26cd113d17af20ae6f3dbd17a62afc78a6ea3d1f4f770611dfdc717bea150984493f9d47"
+  is: "0x00000000000000000000000037d90aa098710b9e18a758ffc5a6914b098b6d27"
+  says: "this owner's signature in a transaction the Safe ran, 0xe4c47f1a, shows its public key"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0x6a6830451cca618d5709e802bed1b2129a0ee5fc"
   fn: "VERSION()(string)"
@@ -261,6 +277,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 352.50 ETH + 3 priced tokens = $1,711,763
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: USDT $1.17M, ETH $543k.
+- Known keys: three of the three owners have signed on chain by the block, one of them only in a transaction of this Safe. Two are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. 0xcf8a7fe9 paid in $1.7M, and gave an owner most of its ETH before that owner ran the Safe. One former owner counts as owner. No other account left money here. So the money is read as the owners' own.
 

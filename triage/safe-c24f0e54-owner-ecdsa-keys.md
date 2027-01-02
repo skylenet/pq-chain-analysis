@@ -156,6 +156,44 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x03668409c32c08a39189f3dbc5451832303758539f1ba5ac3145cc25881e9dbe000000000000000000000000000000000000000000000000000000000000001bc3219f4da4d8cd198d272bca89bc8ebdd09eebe9eddb3c00d5665b1a7bf9c1a44fed6e6d13047ac037f4a9042b29f200ab90f64e46b5ffdf63373e661c41a870"
+  is: "0x0000000000000000000000009934c979ebb79b0705f7497cd8c67165e8f6fda7"
+  says: "this owner's signature in a transaction the Safe ran, 0x401b2825, shows its public key"
+  for: [what, evidence-2, notes]
+- id: owner-2-sent
+  nonce: "0x0b29e5c7a2d37237f9e05074ea58466bed4d2cc2"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0xe9ed3bbac9884ca6f080a2dd7ef95c6c3c592f6d"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0xb4c49c492be969d54d8de53146885b7b0dac24420e433ac27277989d9bfb3eb3000000000000000000000000000000000000000000000000000000000000001bcf5089f5eca9698534d865f0021153dd4db4521ceab590222d88f7fa4063e26a2fde897b59ffc7559621c95715aa5f8acad0f614076ccf8e34c7cf469a2d1749"
+  is: "0x0000000000000000000000008c7cc2d36d798bb196f0aa5add304fc70459f59e"
+  says: "this owner's signature in a transaction the Safe ran, 0xf542aa6a, shows its public key"
+  for: [what, evidence-2, notes]
+- id: owner-5-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x7f1d74bddfeedcdbab916c5bcaa5551903ba28cab8b127923363a48edfec8a1f000000000000000000000000000000000000000000000000000000000000001c28f44216faaf77121161c7b8f42c0fd9001097fb58c126b54df011cb66ae50c403d50d0efeb0103073fed8fb93a51a930dad55af44ba7ef0d7cbf48e1d9dac9d"
+  is: "0x000000000000000000000000c57d410de0bdee7060bea55686da66b6c479d594"
+  says: "this owner's signature in a transaction the Safe ran, 0x680f1c42, shows its public key"
+  for: [what, evidence-2, notes]
+- id: owner-6-sent
+  nonce: "0x21790e5e1f1749fd548ce1be42009c8e40e0e259"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-7-sent
+  nonce: "0x4976b809f880a0c020f79889a0236d161116d248"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xc24f0e54648fa1424a15bbeaca14551e9a8b5c2c"
   fn: "VERSION()(string)"
@@ -285,6 +323,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 33.90 ETH + 10 priced tokens = $1,624,992, of it $10 on deposit, net of debt
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: USDC $1.31M, USDT $174k, WBTC $62k, ETH $52k, AAVE $11k, LINK $7k. `value.usd` doesn't count USDY $103k. That price is DefiLlama's for the time of block 26,740,000 (2026-12-30 02:00 UTC).
+- Known keys: seven of the seven owners have signed on chain by the block, three of them only in a transaction of this Safe. Four are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. 0xee16e20f paid in $19k, and gave an owner most of its ETH before that owner ran the Safe. One former owner counts as owner. Of what it holds today, under 1% is shown to be the owners'. The rest came from other accounts, the most from 0x6bed3f00 ($917k), 0xbd745fb0 ($202k), 0x8d54f6f6 ($152k). Nothing shows whose that is.
 

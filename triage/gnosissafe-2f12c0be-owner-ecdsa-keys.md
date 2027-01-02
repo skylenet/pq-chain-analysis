@@ -160,6 +160,37 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x97fa3ad26723f0a0429e4b563f97ae47e72a3620d0111473fa340c9242cf9727000000000000000000000000000000000000000000000000000000000000001b5f8587336479f989d632ab0764b7cfce58ae6b3e236b39c64f0b94a5604123b4562f36a29547f1bf96d9724ee59be91059ebc3a9ae9a24ac5c7d537b5cea547b"
+  is: "0x0000000000000000000000003c5b0b1106c6865610d1e828375e9ac5479a94db"
+  says: "this owner's signature in a transaction the Safe ran, 0x5cf6a014, shows its public key"
+  for: [what, evidence-2, notes]
+- id: owner-2-sent
+  nonce: "0x2ad0b29fa3f5a19f08ac1c71c14757228a3d0a69"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0xf06ca72527f03ecfc4adc282e6dde1e77c736bca"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-sent
+  nonce: "0x591735ee9355e176686e7fd1d67b5b2aa5657def"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-5-sent
+  nonce: "0xbd146d2ee341b74d2825f8ab07e068e9449deb81"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-6-sent
+  nonce: "0x81eed73666457af910f9f38254bcaba2921a0999"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0x2f12c0be8122847b0242db98394bdc9eef33c46b"
   fn: "VERSION()(string)"
@@ -314,6 +345,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: USDT $186k, USDC $59k. `value.usd` doesn't count TBILL $1.18M. That price is DefiLlama's for the time of block 26,740,000 (2026-12-30 02:00 UTC).
 - Shared keys: one forgery of three keys reaches these Safes too, with holdings from our list of 1 January where they are on it: 0x9d9588c0 (gnosissafe-9d9588c0-owner-ecdsa-keys).
+- Known keys: six of the six owners have signed on chain by the block, one of them only in a transaction of this Safe. Three are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. 0x9d9588c0, a wallet contract tied to the owners, paid in $4.7M; where that came from isn't read, so it doesn't count as theirs. Five former owners count as owners. Of what it holds today, none is shown to be the owners'. The rest came from other accounts, the most from 0x9d9588c0 ($4.5M), 0x352e0242 ($815k), 0x210402e2 ($537k). Nothing shows whose that is.
 

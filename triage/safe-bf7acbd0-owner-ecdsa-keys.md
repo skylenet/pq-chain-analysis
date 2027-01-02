@@ -142,6 +142,17 @@ checks:
   is: 2
   says: "the signatures that Safe needs"
   for: [action, notes]
+- id: owner-1-sent
+  nonce: "0x2b74699d5af8e84e82e7f6d13b6bc47457bddcd6"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-2-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0xf6385a0c05ee73d4c9c1c2dd7d6bbe90ab6f0a7e6655a2c5634f3f97f5d76092000000000000000000000000000000000000000000000000000000000000001cc2b55c2a1a8ba6b4400588f03e45e1f51640c990ef647b069813fee1f5cde2d71608999f8cf0f2250fbf6eec7d207dcc24eac4a76a980bddc7b666c8e586d76e"
+  is: "0x00000000000000000000000025c947be72982b71974f2ba9e12d4a5bb2d0a34a"
+  says: "this owner's signature in a transaction the Safe ran, 0xff4749e6, shows its public key"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xbf7acbd0d2dd933bced50aa10ad4af6a965b44ff"
   fn: "VERSION()(string)"
@@ -268,6 +279,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - An owner that is itself a Safe is not needed for the attack: the plain keys are enough. Its own owners have to swap their keys too, or the owners replace it.
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: USDC $997k, USDT $864k.
+- Known keys: two of the three owners have signed on chain by the block, one of them only in a transaction of this Safe. Two are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. 0xc343ca7c paid in $1.0M, and gave an owner most of its ETH before that owner ran the Safe. Seven former owners count as owners. Of what it holds today, none is shown to be the owners'. The rest came from other accounts, the most from 0x55d9cc53 ($867k). Nothing shows whose that is.
 

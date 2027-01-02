@@ -150,6 +150,18 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x710f434e11dcc968249006e5f7ea05781ae1d04e6cbb0bfcbf7944bd05f729d2000000000000000000000000000000000000000000000000000000000000001c9e90bfcccaf50c24d1795436d44b8164cac26f97a73781e50db06c2683bc61ae62b555161f8eca9e9ccfe10d8ff5271e5ecffca350165fe3007c66d5a8db56a6"
+  is: "0x00000000000000000000000054326df446a6b9077322fb82da8e949fa6ef6214"
+  says: "this owner's signature in a transaction the Safe ran, 0x16903894, shows its public key"
+  for: [what, evidence-2, notes]
+- id: owner-3-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x710f434e11dcc968249006e5f7ea05781ae1d04e6cbb0bfcbf7944bd05f729d2000000000000000000000000000000000000000000000000000000000000001bdfa01853a9489bedd3de60f7fd9295df826bdb8d39ac94558ca03cace3aad7c41dfe83938d9df630f9ce055ab8aaad6b67268d57a2eaedcfd5168e94b763fb02"
+  is: "0x0000000000000000000000007cdf153ead62a5d89ec1c791dfe1db5874ac02bf"
+  says: "this owner's signature in a transaction the Safe ran, 0x16903894, shows its public key"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xce6827bf7bd704358bbbf8224d466d6c7d3be482"
   fn: "VERSION()(string)"
@@ -275,6 +287,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 29.70 ETH + 6 priced tokens = $1,797,698
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: USDC $741k, cbBTC $326k, LINK $264k, wstETH $231k, XAUt $145k, ETH $46k.
+- Known keys: two of the three owners have signed on chain by the block, two of them only in a transaction of this Safe. Two are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. No owner was ever removed. Of what it holds today, none is shown to be the owners'. The rest came from other accounts, the most from 0xd8ecd7cb ($1.9M), 0xab8f5092 ($231k). Nothing shows whose that is.
 

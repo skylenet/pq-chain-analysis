@@ -156,6 +156,17 @@ checks:
   is: 2
   says: "the signatures that Safe needs"
   for: [action, notes]
+- id: owner-2-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0xca5b9701298c0cd5836215acdb11564218b5d095268986e42848117ea06a9465000000000000000000000000000000000000000000000000000000000000001b9045803c1a94d901458bf70b52cfcf4b88f67b5099ddf651bb8353955604632a5111d7fde69c4cc35b198684c1c90e9aa093377b5613664197dacc8e73407176"
+  is: "0x000000000000000000000000a658127bc274b8b5e6fa6b0d8796d3a0548ca3ab"
+  says: "this owner's signature in a transaction the Safe ran, 0x678fd457, shows its public key"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0x9dbe6a6295e9ea868858e1ad9f5ffe52a32c0cbf"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0x7750d037011dd06a450ae236432cfc3830d3777d"
   fn: "VERSION()(string)"
@@ -281,6 +292,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - An owner that is itself a Safe is not needed for the attack: the plain keys are enough. Its own owners have to swap their keys too, or the owners replace it.
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: USDC $498k, stETH $462k, ETH $41k, WETH $11k. `value.usd` doesn't count mUSD $974k. That price is DefiLlama's for the time of block 26,740,000 (2026-12-30 02:00 UTC).
+- Known keys: two of the three owners have signed on chain by the block, one of them only in a transaction of this Safe. Two are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. No owner was ever removed. Of what it holds today, none is shown to be the owners'. The rest came from other accounts, the most from 0x22de0b5c ($999k), 0x8e34dfb6 ($500k), 0x7c0db279 ($460k). Nothing shows whose that is.
 

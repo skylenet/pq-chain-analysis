@@ -161,6 +161,22 @@ checks:
   is: 1
   says: "the signatures that Safe needs"
   for: [action, notes]
+- id: owner-2-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x2b0b9a9a4d9a8c19b9001b53c7f224ce6e0d24423830e2c3253d342889c3bbad000000000000000000000000000000000000000000000000000000000000001c5d30629f9959dee3521ed76422bfc358d5907ac98d47d42b114cb501b2e17f5d6d106e55d19390217f5a29b78156e95b0176b711b24bfb5fe297efa4ec89afbe"
+  is: "0x000000000000000000000000184738458c147c68b1bcd81973ba972b7c5eb43e"
+  says: "this owner's signature in a transaction the Safe ran, 0xb929c39e, shows its public key"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0xc3e9d7f4fd4bc7486713c6a5bd76b4868a1027a8"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-sent
+  nonce: "0x9c4a3a87e0ad41d6988c52198187372615b78197"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xba555fef68c54d94ed19b564b1791e088d79b5cf"
   fn: "VERSION()(string)"
@@ -303,6 +319,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - An owner that is itself a Safe is not needed for the attack: the plain keys are enough. Its own owners have to swap their keys too, or the owners replace it.
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: JAAA $1.64M. `value.usd` counts none of it: our tool has no price for it. That price is DefiLlama's for the time of block 26,740,000 (2026-12-30 02:00 UTC).
+- Known keys: three of the five owners have signed on chain by the block, one of them only in a transaction of this Safe. Three are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). The owner 0xc3e9d7f4 paid in $19k; the owners took out nothing. 0xdb5b6751 paid in $2k, and gave an owner most of its ETH before that owner ran the Safe. Two former owners count as owners. Of what it holds today, under 1% is shown to be the owners'. The rest came from other accounts, the most from 0x8cc2d3f1 ($2.2M), 0x00680ce5 ($1.0M), 0xca5d6e2e ($400k). Nothing shows whose that is.
 

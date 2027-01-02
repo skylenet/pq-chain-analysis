@@ -150,6 +150,26 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0x8558529de2e4d773fad889fbb1805f14019c03b0"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-2-sent
+  nonce: "0x155581b0e90a0570d8880e3e92203037c22d8803"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0xbb738c26553ba6e3b388e1a25fa498540596117f"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-sent
+  nonce: "0x4f84bdedc33abe86043fb1656b7ce2128213b5c3"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0x9e902766d3e2e33aa07c4433919cca6a2c6b96d0"
   fn: "VERSION()(string)"
@@ -277,6 +297,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 1.21 ETH + 5 priced tokens = $1,387,766
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: USDT $1.17M, USDC $119k, DAI $99k, ETH $2k.
+- Known keys: four of the four owners have signed on chain by the block. Three are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. 0x777777c8 paid in $1.7M, and gave an owner most of its ETH before that owner ran the Safe. 0x61136b6f paid in $5k, and gave an owner most of its ETH before that owner ran the Safe. Nine former owners count as owners. Of what it holds today, 79 to 82% is the owners' by three ways of counting. The rest came from other accounts, the most from 0xcd531ae9 ($2.1M), 0x4105bd1e ($225k), 0xae2d4617 ($225k); nothing shows whose it is. So part is the owners' own and part isn't shown to be.
 

@@ -136,6 +136,11 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0x7d235f579b3aa391f5880cc05639c5bec5fd7f81"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xae5fb390e5c4fa1962e39e98dbfb0ed8055ed7a9"
   fn: "VERSION()(string)"
@@ -248,6 +253,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 0.00 ETH + 7 priced tokens = $1,358,268
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: wstETH $1.36M. `value.usd` doesn't count GNO $2.24M, COW $20k. Those prices are DefiLlama's for the time of block 26,740,000 (2026-12-30 02:00 UTC).
+- Known keys: one of the three owners has signed on chain by the block. One is needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. Six former owners count as owners. Of what it holds today, none is shown to be the owners'. The rest came from other accounts, the most from 0x267be1c1 ($1.3M), 0x32be343b ($493k), 0x4f13513d ($109k). Nothing shows whose that is.
 

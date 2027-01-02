@@ -146,6 +146,31 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0xef296ee6b6ae5fcca7c79f00a0916e8503717c54"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-2-sent
+  nonce: "0x1ecba7dd73af68f4190685fef85a6ceddf228d8f"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0xbbd96314e223cef394853b951b091277f0cc0baf"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-sent
+  nonce: "0x71d7e5d24e17e1cbfa0a972776e8607b10286afc"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-5-sent
+  nonce: "0x4363782f7092995b00bdf955a9ebce7706b89e4a"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xb1a6ac52a21435c744b5b4129b07e6c44bcd629b"
   fn: "VERSION()(string)"
@@ -285,6 +310,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 0.00 ETH + 1 priced token = $4,879
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: USDC $5k. `value.usd` doesn't count USYC $1.87M. That price is DefiLlama's for the time of block 26,740,000 (2026-12-30 02:00 UTC).
+- Known keys: five of the five owners have signed on chain by the block. Two are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. 0x1ac7bfd3, a wallet contract tied to the owners, paid in $27.7M; where that came from isn't read, so it doesn't count as theirs. One former owner counts as owner. Of what it holds today, none is shown to be the owners'. The rest came from other accounts, the most from 0x1ac7bfd3 ($27.7M), 0xaa5741c1 ($4.9M), 0xbc89c007 ($4.4M). Nothing shows whose that is.
 

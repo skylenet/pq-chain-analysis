@@ -155,6 +155,26 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0x8854ee49f84929db543565b539426f7d8f6716f1"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-2-sent
+  nonce: "0xd58ce43722fefdb30669a73b1af922a0d7b33070"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0xbf24c17467598c7f82bd369b3b4aef633834a6fc"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-5-sent
+  nonce: "0x3fb9dede1c8d0e3ffab9f43070f3073f25be5978"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0x9a8ba5c16fc8223df664b9a212baab8ba57b3074"
   fn: "VERSION()(string)"
@@ -295,6 +315,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: stETH $773k, aEthWETH $767k, cbBTC $319k, USDT $207k, WBTC $67k, USDC $59k.
 - Shared keys: one forgery of three keys reaches these Safes too, with holdings from our list of 1 January where they are on it: 0xf7627118 (safeproxy-f7627118-owner-ecdsa-keys), $8.2M.
+- Known keys: four of the five owners have signed on chain by the block. Three are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). The owner 0xbf24c174 paid in $3.0M; the owners took out $3.0M. Four former owners count as owners. Of what it holds today, 2 to 3% is the owners' by three ways of counting. The rest came from other accounts, the most from 0x61186271 ($9.3M), 0x0bf365ec ($5.9M), 0xf89d7b9c ($4.8M); nothing shows whose it is. So part is the owners' own and part isn't shown to be.
 

@@ -141,6 +141,21 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0xf1b2efaed226237999235b816ac98919382231e0"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0x0b7c95abeeed6a56ff38e81e3842a1507838ba9c"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-sent
+  nonce: "0xf440aa3be47187269cbbd08d2317b47e92a76d83"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xd025f68829986a4d328c7934b8440ee75867a902"
   fn: "VERSION()(string)"
@@ -254,6 +269,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 0.01 ETH + 2 priced tokens = $1,459,647
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: USDT $1.09M, USDC $365k. `value.usd` doesn't count REZ $111k. That price is DefiLlama's for the time of block 26,740,000 (2026-12-30 02:00 UTC).
+- Known keys: three of the four owners have signed on chain by the block. One is needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. 0x4567c5b5, a wallet contract tied to the owners, paid in $750k; where that came from isn't read, so it doesn't count as theirs. No owner was ever removed. Of what it holds today, none is shown to be the owners'. The rest came from other accounts, the most from 0xdfd5293d ($1.4M), 0x4567c5b5 ($750k), 0xab1e737f ($544k). Nothing shows whose that is.
 

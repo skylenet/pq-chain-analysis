@@ -160,6 +160,31 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0xbf7ad6e9704cc29084e5c3e0ef0f6c67566a3bdd"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-2-sent
+  nonce: "0x53cfae10bb087bd67288eca9e7d58e216aebd961"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0xf4554f08ed918893996dc36428cb9dcbf2de990e"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-sent
+  nonce: "0xa7dd0a6af60ae9accc7533d016dc7b68db3324b1"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-5-sent
+  nonce: "0xc826d6061b5c62237932c834b60a5eff04d80f30"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0x60247492f1538ed4520e61ae41ca2a8447592ff5"
   fn: "VERSION()(string)"
@@ -291,6 +316,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 621.89 ETH + 3 priced tokens = $1,818,530
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: ETH $957k, stETH $661k, USDC $200k.
+- Known keys: five of the five owners have signed on chain by the block. Three are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Cartesi's documentation names this Safe as the Cartesi Multisig (named-by). It doesn't say whose all of the money is.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. 0xa2e3a2ca, a wallet contract tied to the owners, paid in $1.4M; where that came from isn't read, so it doesn't count as theirs. Seven former owners count as owners. Of what it holds today, none is shown to be the owners'. The rest came from other accounts, the most from 0xa2e3a2ca ($1.4M), 0x267be1c1 ($385k), 0x3cf58716 ($267k). Nothing shows whose that is.

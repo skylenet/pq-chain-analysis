@@ -135,6 +135,11 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0x144f3ffb74a8f697040cb6f80df9a50b52df5edf"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0x60e0cf4bb4c5cd8e7a03e5b886d7c4681eb975d8"
   fn: "VERSION()(string)"
@@ -248,6 +253,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 856.08 ETH + 5 priced tokens = $1,770,003
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: ETH $1.32M, USDT $452k.
+- Known keys: one of the one owners has signed on chain by the block. One is needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). The owner 0x144f3ffb paid in $2.4M; the owners took out nothing. No owner was ever removed. Of what it holds today, 88 to 94% is the owners' by three ways of counting. The rest came from other accounts, the most from 0xf30ba13e ($159k), 0x94dbf04e ($40k), 0xb349ee9a ($8k); nothing shows whose it is. So part is the owners' own and part isn't shown to be.
 

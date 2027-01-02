@@ -160,6 +160,31 @@ checks:
   is: delegation
   says: "this owner has an EIP-7702 delegation; its ECDSA key still signs here"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0x7a7280e299b79b7bd14d7501e3a03a0b77541622"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-2-sent
+  nonce: "0x8dd060ad7f867ad890490fd87657c1b7e63c622f"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0xd6eff8f07caf3443a1178407d3de4129149d6ef6"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-sent
+  nonce: "0x5b5cc427c1d81db4f94de4d51d85ce122d63e244"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-5-sent
+  nonce: "0x3f6b1d01b6823ab235fc343069b62b6472774cd1"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xc3bfc8c27e69ade0b852de1524ae1e9d2019303c"
   fn: "VERSION()(string)"
@@ -290,6 +315,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 552.93 ETH + 5 priced tokens = $1,757,926, of it $223,420 on deposit, net of debt
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: ETH $851k, stETH $524k, steakUSDC $223k, cbBTC $85k, DAI $71k, USDT $4k. `value.usd` doesn't count MANA $679k. That price is DefiLlama's for the time of block 26,740,000 (2026-12-30 02:00 UTC).
+- Known keys: five of the five owners have signed on chain by the block. Three are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. No owner was ever removed. Decentraland's own documentation names this Safe as the DAO's treasury wallet (check named-by). So the money is read as the DAO's own.
 

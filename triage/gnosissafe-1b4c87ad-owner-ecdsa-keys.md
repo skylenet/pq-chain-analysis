@@ -176,6 +176,46 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0x44188677d0de796c5996a73f6353bb32d3f9d7ed"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-2-sent
+  nonce: "0x5bbc255797a26e5b5a50b46a9912958a181452a1"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0x53233d3c3eba216a60ccdb4a0190c22dbf9b36cf"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-sent
+  nonce: "0xbd9e6ab2d9046d2ec8d609c974a8cde841b354ec"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-5-sent
+  nonce: "0xf1b72c5b67ad4f92e441e3b73b1bf10fa820327b"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-6-sent
+  nonce: "0x4ae960e66d07fee9e6b48450d211e3a7c3edacd3"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-7-sent
+  nonce: "0x800e19fd8aa5194e228f39e563c6221b259da64c"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-8-sent
+  nonce: "0x63d1685a3bd7557ef4c134d7a38050c83f53db61"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0x1b4c87add7a98d28910a0e1ab616d71aa4b4ce8b"
   fn: "VERSION()(string)"
@@ -301,6 +341,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 890.93 ETH + 5 priced tokens = $1,379,335
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: ETH $1.37M, LINK $7k.
+- Known keys: eight of the eight owners have signed on chain by the block. Two are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. 0xa9e5c25a paid in $11.1M, and gave an owner most of its ETH before that owner ran the Safe. 0xce9b9ecb paid in $2.4M, and gave an owner most of its ETH before that owner ran the Safe. 0x2532dc2d, a wallet contract tied to the owners, paid in $6.1M; where that came from isn't read, so it doesn't count as theirs. Six former owners count as owners. Of what it holds today, 11 to 49% is the owners' by three ways of counting. The rest came from other accounts, the most from 0x27158157 ($73.5M), 0xbea6c5de ($11.0M), 0x5041ed75 ($9.4M); nothing shows whose it is. So part is the owners' own and part isn't shown to be.
 

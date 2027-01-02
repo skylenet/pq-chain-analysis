@@ -136,6 +136,21 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0xb283e10444881fe2d9b94cb4336d364fbf40c5fb"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-2-sent
+  nonce: "0x4465d6a6eea67ef0ff924a4c15f9ef38b2b49a3e"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0x92a466f8bc79261f73050126135ab8452a6a5969"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xe49fc32e4111578b12555b5d2855a037602ab74b"
   fn: "VERSION()(string)"
@@ -261,6 +276,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 249.23 ETH + 2 priced tokens = $1,377,023
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: USDC $993k, ETH $384k. `value.usd` doesn't count RARE $75k, AVGUSDCCORE $66k. Those prices are DefiLlama's for the time of block 26,740,000 (2026-12-30 02:00 UTC); a vault share is its rate times that price.
+- Known keys: three of the three owners have signed on chain by the block. Two are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. 0xb6be324b, a wallet contract tied to the owners, paid in $92k; where that came from isn't read, so it doesn't count as theirs. Five former owners count as owners. Of what it holds today, none is shown to be the owners'. The rest came from other accounts, the most from 0x6c73b1ca ($4.4M), 0x860a80d3 ($3.4M), 0x2c9f2820 ($1.8M). Nothing shows whose that is.
 

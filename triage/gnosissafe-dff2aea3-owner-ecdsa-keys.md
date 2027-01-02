@@ -150,6 +150,26 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0x22ff5bce89fe7b6e78262893a535972163332c8b"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-2-sent
+  nonce: "0x1ff60e85852ac73cd05b69a8b6641fc24a3fc011"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0x66b416a3114a737f0353dc74d1e12a7e23f686f9"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-sent
+  nonce: "0xe153437bc974cfe3e06c21c08aebbf30abaefa2e"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xdff2aea378e41632e45306a6de26a7e0fd93ab07"
   fn: "VERSION()(string)"
@@ -275,6 +295,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 723.00 ETH + 5 priced tokens = $1,946,847
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: ETH $1.11M, USDC $831k, sUSDC $4k, GRT $1k, weETH $1k.
+- Known keys: four of the four owners have signed on chain by the block. Two are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). The owner 0x1ff60e85 paid in $3.9M; the owners took out $1.3M. 0x9b8b04b6 paid in $78k, and gave an owner most of its ETH before that owner ran the Safe. 0xdac29737, a wallet contract tied to the owners, paid in $4.6M; where that came from isn't read, so it doesn't count as theirs. Four former owners count as owners. Of what it holds today, 57 to 67% is the owners' by three ways of counting. The rest came from other accounts, the most from 0x2ebeb5cd ($1.7M), 0xe8e8041c ($547k), 0x8f7289d2 ($134k); nothing shows whose it is. So part is the owners' own and part isn't shown to be.
 

@@ -172,6 +172,26 @@ checks:
   is: 1
   says: "the signatures that Safe needs"
   for: [action, notes]
+- id: owner-1-sent
+  nonce: "0x27425aa86c84d310864c2e03a564bea3e549fa92"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0x80957b715ecaa9c10abe0594bf21d7a2d683a568"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-sent
+  nonce: "0xb6d1621b770a088c16bfec22bad00f77d874d011"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-5-sent
+  nonce: "0x541f3cc5772a64f2ba0a47e83236cce2f089b188"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xe79718fe76c718fe98a9a3d106fca773a40861a3"
   fn: "VERSION()(string)"
@@ -298,6 +318,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - An owner that is itself a Safe is not needed for the attack: the plain keys are enough. Its own owners have to swap their keys too, or the owners replace it.
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: USDT $217k, USDC $2k. `value.usd` doesn't count WLD $1.30M, SAFE $14k. Those prices are DefiLlama's for the time of block 26,740,000 (2026-12-30 02:00 UTC).
+- Known keys: four of the six owners have signed on chain by the block. Two are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. 0x59a0f983, a wallet contract tied to the owners, paid in $199.0M; where that came from isn't read, so it doesn't count as theirs. Four former owners count as owners. Of what it holds today, none is shown to be the owners'. The rest came from other accounts, the most from 0x59a0f983 ($196.0M), 0x4c192902 ($1.5M), 0xc4151dd1 ($1.1M). Nothing shows whose that is.
 
