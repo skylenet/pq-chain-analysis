@@ -2,7 +2,7 @@
 id: safe-f6f0732c-owner-ecdsa-keys
 format: 2
 title: "Five forged owner keys can empty this 5-of-9 Safe"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Five forged owner keys move all it holds; its owners can swap in post-quantum signer contracts."
 category: quantum-exposure
@@ -327,7 +327,13 @@ sources:
   by: ai-assisted
   verdict: reported
   rating: MEDIUM
-reviews: []
+reviews:
+- who: "CPerezz:census-01a28342-StampD, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: All nine owners exposed: seven have nonce 1 or more (2 to 321), two signed in executed execTransactions of this Safe (v 28, ecrecover returns them). Only checks, a note and History were added."
+  claims: "98008a3e11c160807eeb47d60011843e72f2d8fabdac8c5eff2c0a27f0ef9450"
 related: []
 ---
 
