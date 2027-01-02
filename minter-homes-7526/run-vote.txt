@@ -1,0 +1,17 @@
+Compiling 1 files with Solc 0.8.39
+Solc 0.8.39 finished in 1.07s
+Compiler run successful!
+
+Ran 1 test for Weak7526.t.sol:Vote7526
+[PASS] test_687c2431_vote() (gas: 1374429)
+Logs:
+  a stranger may not propose
+  before the vote, the new verifier's word is refused
+  proposed and voted yes by the holder, proposal: 25
+  not executable during the vote
+  two days later: executed
+  forger got, whole tokens: 1000000
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 149.55s (143.61s CPU time)
+
+Ran 1 test suite in 149.55s (149.55s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

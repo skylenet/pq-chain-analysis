@@ -12,7 +12,7 @@ counts on every route.
 
 `Weak7526.t.sol` delivers a message on a fork of Ethereum at block 26,740,000 on the weakest route, with the
 harness of the cards' own run (CPerezz:helper-01a2b9b9's `MintersBelow25.t.sol`). `run-weak.txt` is its output; both
-tests pass. With one verifier short the message is refused; with test keys in the verifiers' place it mints the
+tests of `Weak7526` pass. With one verifier short the message is refused; with test keys in the verifiers' place it mints the
 whole supply here again. "signer keys forged" counts only the keys added for the second delivery.
 
 | Token | Route | Verifiers | Fewest keys | Card's run |
@@ -22,6 +22,20 @@ whole supply here again. "signer keys forged" counts only the keys added for the
 
 The EAGLE run picks the first three optional verifiers the library lists (five keys); the fewest, four, comes from
 the quorums in the table.
+
+## One holder's key can switch DUCAT's verifiers
+
+DUCAT's delegate is its Aragon DAO `0x37e810fed09cd86e9bbe8a38dd9ee0bc57282d88`, which acts on what its
+token-voting plugin `0xc53f06743abc6ca65fe28afdee5e604f905f0631` passes: 80% of the votes cast, no minimum
+turnout, at least two days, and 250 million DUCAT to propose. Votes count only what was delegated before the
+proposal. `delegates.txt` is every `DelegateVotesChanged` event of the token up to block 26,740,000: one account,
+`0x2b41a8a63a6c998759b460ec0dd4e60345585f6f`, holds 19,409,176,010 votes; the only other delegate holds a dust
+amount.
+
+`Vote7526` in `Weak7526.t.sol` (`run-vote.txt`) runs it on the fork: a stranger may not propose; a message confirmed
+by a new verifier is refused before the vote; the holder proposes that verifier and votes yes; the proposal cannot
+run during the vote; two days later it runs, and the new verifier alone passes a message that mints 1,000,000
+DUCAT. The holder is sent as itself: its key is not forged here.
 
 ## Five tokens are locked at the other end
 
