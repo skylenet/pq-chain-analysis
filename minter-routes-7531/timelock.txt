@@ -1,0 +1,23 @@
+Timelock 0x12d612647e8bcacec9148e477cade67bd07abc78, one of the two owners of the 1-of-2 Safe 0x62c004a89edbd7becbdf54e14779b7e7f5b390f7 (the delegate and owner of HYPE 0x0762365e and cbBTC 0x2e3023ca), read at block 26,740,000 by timelock.py and hasRole(bytes32,address):
+getMinDelay 86400
+created at block 26096063
+logs from 26096063 to 26096063
+granted DEFAULT_ADMIN_ROLE 0x12d612647e8bcacec9148e477cade67bd07abc78 block 26096063
+granted DEFAULT_ADMIN_ROLE 0xa82994cc5e9d94fed2916f762e03245fcbe79f23 block 26096063
+granted PROPOSER_ROLE 0x169a99b9958386a5d91e732ed08b344946a92391 block 26096063
+granted CANCELLER_ROLE 0x169a99b9958386a5d91e732ed08b344946a92391 block 26096063
+granted EXECUTOR_ROLE 0x6074595197e5637c1b50fde0e6244ff43634289b block 26096063
+granted EXECUTOR_ROLE 0x7e1fbf7631ecba68d08bc75534c0c56bb5600ad6 block 26096063
+granted EXECUTOR_ROLE 0x1034487e0b3442ab302b8368713773abeeef2e44 block 26096063
+granted EXECUTOR_ROLE 0x192b678f988738e7f5e2641b3ef0cde603566705 block 26096063
+granted EXECUTOR_ROLE 0x87327f19d857ae3530169acea0edd4ab1064229e block 26096063
+granted CANCELLER_ROLE 0x6074595197e5637c1b50fde0e6244ff43634289b block 26096063
+granted CANCELLER_ROLE 0x7e1fbf7631ecba68d08bc75534c0c56bb5600ad6 block 26096063
+granted CANCELLER_ROLE 0x1034487e0b3442ab302b8368713773abeeef2e44 block 26096063
+granted CANCELLER_ROLE 0x192b678f988738e7f5e2641b3ef0cde603566705 block 26096063
+granted CANCELLER_ROLE 0x87327f19d857ae3530169acea0edd4ab1064229e block 26096063
+revoked DEFAULT_ADMIN_ROLE 0xa82994cc5e9d94fed2916f762e03245fcbe79f23 block 26096063
+hasRole at block 26740000: PROPOSER_ROLE 0x169a99b9 true; EXECUTOR_ROLE 0x87327f19 true; EXECUTOR_ROLE open to all (0x0) false
+Proposer 0x169a99b9958386a5d91e732ed08b344946a92391: Safe, 3 of 5 owners [0x60745951 sent 0, 0x7e1fbf76 sent 45, 0x1034487e sent 55, 0x192b678f sent 63, 0x87327f19 sent 170]
+The Safe's other owner 0x5f8d40613d49179376a200cc808d322f4331453a: Safe, 6 of 8 owners, 4 of whom have sent a transaction.
+Later role changes (after the creation block) were not read: the node limits the log range.
