@@ -5,9 +5,10 @@ Read on 2 January 2027 by skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb, DeepS
 
 ## Every open route
 
-`rt.py` (`routes.txt`) reads, for each card in `cards.json`, every LayerZero v2 chain id from 30100 to 30459 for a
-peer at block 26,740,000, then each route's receive library, its required and optional verifiers, each verifier's
-own quorum, and the fewest of their keys that pass a message. It also reads the endpoint's delegate and the owner,
+`rt.py` (`routes.txt`) reads, for each card in `cards.json`, every mainnet LayerZero v2 chain id in LayerZero's
+deployment list (190 ids, 30101 to 33002; `eids.txt`) for a peer at block 26,740,000, then each route's receive
+library, its required and optional verifiers, each verifier's own quorum, and the fewest of their keys that pass a
+message. It also reads the endpoint's delegate and the owner,
 what kind of account each is, how many transactions it has sent and, for a Safe, its threshold, owners and their
 nonces.
 
