@@ -1,0 +1,406 @@
+{
+ "block": 26740000,
+ "note": "Every peer set on Ethereum at block 26,740,000, read on its own chain on 2027-01-02. token() is the peer itself for a burn-and-mint token; a peer whose token() is another contract holding a balance is a lockbox.",
+ "tokens": {
+  "bombadapter-e060ab54": {
+   "app": "0xe060ab5483448b961fd0cf987c09574545e07bce",
+   "symbol": "BOMB",
+   "token": "0xa976d5fd510bc46cd09d53c126f05ceaa1afb510",
+   "decimals": 18,
+   "note": "the BOMB token this adapter mints",
+   "eth_token": "0xa976d5fd510bc46cd09d53c126f05ceaa1afb510",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0xff52a97e8e7b505190972d9b1fe7d5c59fe883bb",
+     "token": "0x7e975d85714b11d862c7cffee3c88d565a139eb7",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": null,
+     "code_bytes": 11557,
+     "reading": "adapter: token() is another contract, holds none"
+    },
+    {
+     "eid": 30150,
+     "chain": "Klaytn",
+     "peer": "0xc3d4e9ac47d7f37bb07c2f8355bb4940dea3bbc3",
+     "token": "0x0ba2ba407e80bcb8a314649d9bc12efeecc81519",
+     "balance_raw": "1000000000000000000",
+     "balance_ui": "1.0",
+     "localSupply_raw": null,
+     "code_bytes": 11557,
+     "reading": "lockbox: holds the token"
+    },
+    {
+     "eid": 30181,
+     "chain": "Mantle",
+     "peer": "0xd115c0e156fe1cea7645de017dd215cec5d86cb7",
+     "token": "0xc3d4e9ac47d7f37bb07c2f8355bb4940dea3bbc3",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": null,
+     "code_bytes": 11557,
+     "reading": "adapter: token() is another contract, holds none"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0x37e8ca1050b22ea75110adefc71979ee3617ee02",
+     "token": "0x88eb9a522aab8491b41a4cb9e869e064c2cc3502",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": null,
+     "code_bytes": 11557,
+     "reading": "adapter: token() is another contract, holds none"
+    }
+   ]
+  },
+  "bridgedastrafer-b51b97dd": {
+   "app": "0xb51b97dd5569fab69495316b5a065cccff4b829d",
+   "symbol": "ASTRAFER",
+   "token": "0xb51b97dd5569fab69495316b5a065cccff4b829d",
+   "decimals": 18,
+   "eth_token": "0xb51b97dd5569fab69495316b5a065cccff4b829d",
+   "peers": [
+    {
+     "eid": 30101,
+     "chain": "Ethereum",
+     "peer": "0xa7f18d7a493c80378253b8129cbcfdfa85ddb7c8",
+     "token": null,
+     "balance_raw": null,
+     "balance_ui": null,
+     "localSupply_raw": null,
+     "code_bytes": 0,
+     "reading": "no code on this chain"
+    },
+    {
+     "eid": 30109,
+     "chain": "Polygon",
+     "peer": "0xa7f18d7a493c80378253b8129cbcfdfa85ddb7c8",
+     "token": "0xdfce1e99a31c4597a3f8a8945cbfa9037655e335",
+     "balance_raw": "97377274000000000000",
+     "balance_ui": "97.377274",
+     "localSupply_raw": null,
+     "code_bytes": 10779,
+     "reading": "lockbox: holds the token"
+    }
+   ]
+  },
+  "gainoft-e0ff1b05": {
+   "app": "0xe0ff1b0584d63cb74a78537f1fe0d17564e741d4",
+   "symbol": "GAIN",
+   "token": "0xe0ff1b0584d63cb74a78537f1fe0d17564e741d4",
+   "decimals": 18,
+   "eth_token": "0xe0ff1b0584d63cb74a78537f1fe0d17564e741d4",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0xa890f8ba60051ec8a5b528f056da362ba208a96f",
+     "token": "0xa890f8ba60051ec8a5b528f056da362ba208a96f",
+     "balance_raw": "11973356107874000594240",
+     "balance_ui": "11973.356107874",
+     "localSupply_raw": null,
+     "code_bytes": 21179,
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "kimoft-285c48f6": {
+   "app": "0x285c48f6beb6b7476bc05b2b8cf3fab93578e466",
+   "symbol": "KIM",
+   "token": "0x285c48f6beb6b7476bc05b2b8cf3fab93578e466",
+   "decimals": 18,
+   "eth_token": "0x285c48f6beb6b7476bc05b2b8cf3fab93578e466",
+   "peers": [
+    {
+     "eid": 30101,
+     "chain": "Ethereum",
+     "peer": "0xf9eb1e5c227d55ac2dfd71f0d85d128c3fd6cd83",
+     "token": null,
+     "balance_raw": null,
+     "balance_ui": null,
+     "localSupply_raw": null,
+     "code_bytes": 0,
+     "reading": "no code on this chain"
+    },
+    {
+     "eid": 30111,
+     "chain": "Optimism",
+     "peer": "0x5d1942345d63562fd38d17c28dcd22e7b3e9cfb4",
+     "token": "0x5d1942345d63562fd38d17c28dcd22e7b3e9cfb4",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": null,
+     "code_bytes": 12491,
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0x5dc25aa049837b696d1dc0f966ac8df1491f819b",
+     "token": "0x5dc25aa049837b696d1dc0f966ac8df1491f819b",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": null,
+     "code_bytes": 12491,
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30260,
+     "chain": "Mode",
+     "peer": "0xf9eb1e5c227d55ac2dfd71f0d85d128c3fd6cd83",
+     "token": "0x6863fb62ed27a9ddf458105b507c15b5d741d62e",
+     "balance_raw": "5799226805112000000000000",
+     "balance_ui": "5799226.805112",
+     "localSupply_raw": null,
+     "code_bytes": 11045,
+     "reading": "lockbox: holds the token"
+    }
+   ]
+  },
+  "mtoken-4041381e": {
+   "app": "0x4041381e947cfd3d483d67a25c6aa9dc924250c5",
+   "symbol": "mBTC",
+   "token": "0x4041381e947cfd3d483d67a25c6aa9dc924250c5",
+   "decimals": 18,
+   "eth_token": "0x4041381e947cfd3d483d67a25c6aa9dc924250c5",
+   "peers": [
+    {
+     "eid": 30217,
+     "chain": "Manta",
+     "peer": "0x560eff0dd24c90f6a090a9dd5b64701de6416627",
+     "token": "0x1468177dbcb2a772f3d182d2f1358d442b553089",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": null,
+     "code_bytes": 11559,
+     "reading": "adapter: token() is another contract, holds none"
+    }
+   ]
+  },
+  "ofttoken6-13fd17b6": {
+   "app": "0x13fd17b60735be034b874e31ef4aed2cd613c9f9",
+   "symbol": "FXRP",
+   "token": "0x13fd17b60735be034b874e31ef4aed2cd613c9f9",
+   "decimals": 6,
+   "eth_token": "0x13fd17b60735be034b874e31ef4aed2cd613c9f9",
+   "peers": [
+    {
+     "eid": 30295,
+     "chain": "Flare",
+     "peer": "0x8f8c29b0271d4c60435daf148df4a84edcb21c98",
+     "token": "0xad552a648c74d49e10027ab8a618a3ad4901c5be",
+     "balance_raw": "95871826927",
+     "balance_ui": "95871.826927",
+     "localSupply_raw": null,
+     "code_bytes": 2739,
+     "reading": "lockbox: holds the token"
+    }
+   ]
+  },
+  "pharosoft-8d7dc06b": {
+   "app": "0x8d7dc06b49317c1c30227f1118aae82f2979f7d3",
+   "symbol": "PHAROS",
+   "token": "0x8d7dc06b49317c1c30227f1118aae82f2979f7d3",
+   "decimals": 18,
+   "eth_token": "0x8d7dc06b49317c1c30227f1118aae82f2979f7d3",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0x8d7dc06b49317c1c30227f1118aae82f2979f7d3",
+     "token": "0x8d7dc06b49317c1c30227f1118aae82f2979f7d3",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": "248383954540091000000000000",
+     "code_bytes": 19256,
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0x8d7dc06b49317c1c30227f1118aae82f2979f7d3",
+     "token": "0x8d7dc06b49317c1c30227f1118aae82f2979f7d3",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": "247106425738809000000000000",
+     "code_bytes": 19256,
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30416,
+     "chain": "Robinhood Chain",
+     "peer": "0x8d7dc06b49317c1c30227f1118aae82f2979f7d3",
+     "token": "0x8d7dc06b49317c1c30227f1118aae82f2979f7d3",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": "256815521560691000000000000",
+     "code_bytes": 19256,
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "usdead-9bc2c28d": {
+   "app": "0x9bc2c28df6560c343d3fa9c152bed80d4511dead",
+   "symbol": "USDeAD",
+   "token": "0x9bc2c28df6560c343d3fa9c152bed80d4511dead",
+   "decimals": 18,
+   "eth_token": "0x9bc2c28df6560c343d3fa9c152bed80d4511dead",
+   "peers": [
+    {
+     "eid": 30102,
+     "chain": "BNB Chain",
+     "peer": "0x9bc2c28df6560c343d3fa9c152bed80d4511dead",
+     "token": "0x9bc2c28df6560c343d3fa9c152bed80d4511dead",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": null,
+     "code_bytes": 10979,
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30110,
+     "chain": "Arbitrum",
+     "peer": "0x9bc2c28df6560c343d3fa9c152bed80d4511dead",
+     "token": "0x9bc2c28df6560c343d3fa9c152bed80d4511dead",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": null,
+     "code_bytes": 10979,
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30111,
+     "chain": "Optimism",
+     "peer": "0x9bc2c28df6560c343d3fa9c152bed80d4511dead",
+     "token": "0x9bc2c28df6560c343d3fa9c152bed80d4511dead",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": null,
+     "code_bytes": 10979,
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30168,
+     "chain": "Solana",
+     "peer": "0xa3acbaa84ea4cea02895dcee854257df687422b8f22fa28f85649aed88da27db",
+     "reading": "read in solana.json"
+    },
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0x9bc2c28df6560c343d3fa9c152bed80d4511dead",
+     "token": "0x9bc2c28df6560c343d3fa9c152bed80d4511dead",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": null,
+     "code_bytes": 10979,
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30214,
+     "chain": "Scroll",
+     "peer": "0x9bc2c28df6560c343d3fa9c152bed80d4511dead",
+     "token": "0x9bc2c28df6560c343d3fa9c152bed80d4511dead",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": null,
+     "code_bytes": 10979,
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30367,
+     "chain": "HyperEVM",
+     "peer": "0x7f71d0888defa07833e19f195d5c4a78e170f289",
+     "token": "0x7f71d0888defa07833e19f195d5c4a78e170f289",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": null,
+     "code_bytes": 12423,
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30390,
+     "chain": "Monad",
+     "peer": "0x41201e7083569de72dc057d960429cddb305dead",
+     "token": "0x41201e7083569de72dc057d960429cddb305dead",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": null,
+     "code_bytes": 12449,
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30398,
+     "chain": "MegaETH",
+     "peer": "0x23a873d375a21bb6649aa68fd664acbbddbbdead",
+     "token": "0x23a873d375a21bb6649aa68fd664acbbddbbdead",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": null,
+     "code_bytes": 10979,
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30420,
+     "chain": "Tron",
+     "peer": "0x1af054c2fafbd70130ddcf781fa19168bf24dab8",
+     "token": "0x1af054c2fafbd70130ddcf781fa19168bf24dab8",
+     "balance_raw": "0",
+     "balance_ui": "0",
+     "localSupply_raw": null,
+     "code_bytes": null,
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "vaulttoken-1373a6a6": {
+   "app": "0x1373a6a6fcfa8cc06a898ceabdf63d0250676ad9",
+   "symbol": "zvUSDC",
+   "token": "0x1373a6a6fcfa8cc06a898ceabdf63d0250676ad9",
+   "decimals": 18,
+   "eth_token": "0x1373a6a6fcfa8cc06a898ceabdf63d0250676ad9",
+   "peers": [
+    {
+     "eid": 30184,
+     "chain": "Base",
+     "peer": "0xb3589d27214ff92f40bacb6e8f2087d3ffe6113e",
+     "token": "0xb3589d27214ff92f40bacb6e8f2087d3ffe6113e",
+     "balance_raw": "100000000000000000",
+     "balance_ui": "0.1",
+     "localSupply_raw": null,
+     "code_bytes": 965,
+     "reading": "burn and mint (token() is the peer itself)"
+    },
+    {
+     "eid": 30303,
+     "chain": "Zircuit",
+     "peer": "0x91e6ad7cb1287eb9f6156f5969fd94292f0c7f20",
+     "token": "0x91e6ad7cb1287eb9f6156f5969fd94292f0c7f20",
+     "balance_raw": "0",
+     "balance_ui": "0.0",
+     "localSupply_raw": null,
+     "code_bytes": 965,
+     "reading": "burn and mint (token() is the peer itself)"
+    }
+   ]
+  },
+  "xavier-695b9797": {
+   "app": "0x695b97972e476ad03e0b59391e0cf7bbca88c59e",
+   "symbol": "xavier",
+   "token": "0x695b97972e476ad03e0b59391e0cf7bbca88c59e",
+   "decimals": 18,
+   "eth_token": "0x695b97972e476ad03e0b59391e0cf7bbca88c59e",
+   "peers": [
+    {
+     "eid": 30168,
+     "chain": "Solana",
+     "peer": "0x9db1a4043553a20942f81b4d3fa47b81ec50efeb5d683167169a0adb72017247",
+     "reading": "read in solana.json"
+    }
+   ]
+  }
+ }
+}
