@@ -1,0 +1,178 @@
+---
+id: equocoin-0138f584-dvn-mint
+format: 2
+title: "Forged bridge messages mint EQUO without backing"
+status: candidate
+severity: HIGH
+justification: "Forged verifier keys mint at will and dilute holders; the launch factory pinned the verifiers for good."
+category: quantum-exposure
+pattern: PQ-5
+study:
+as_of: 2026-12-30
+block: 26740000
+contract:
+  address: "0x0138f584d015f4d21c9a6dd0bd7535be2de38fe9"
+  name: "EquoCoin"
+  project:
+  label:
+  code: verified
+  code_url: https://etherscan.io/address/0x0138f584d015f4d21c9a6dd0bd7535be2de38fe9#code
+  proxy_of:
+  copies: 1
+  family:
+  upgradeable: "no"
+  admin:
+value:
+  usd: 0
+  whose:
+  basis: held
+activity:
+  txs_90d:
+  last:
+impact: funds-loss
+action: "Move holders to a token whose verifiers can switch to post-quantum ones; this token's routes are pinned for good."
+evidence_level: executed
+checks:
+- id: "mint"
+  source: "0x0138f584d015f4d21c9a6dd0bd7535be2de38fe9"
+  file: "@layerzerolabs/oft-evm/contracts/OFT.sol"
+  line: 85
+  has: "_mint(_to, _amountLD);"
+  says: "a delivered transfer mints the amount the message states"
+  for: [what, evidence-1]
+- id: "symbol"
+  call: "0x0138f584d015f4d21c9a6dd0bd7535be2de38fe9"
+  fn: "symbol()(string)"
+  is: "EQUO"
+  says: "the token's symbol"
+  for: [what]
+- id: "supply"
+  call: "0x0138f584d015f4d21c9a6dd0bd7535be2de38fe9"
+  fn: "totalSupply()(uint256)"
+  is: 1000000000000000000
+  says: "the supply here is 1,000,000,000 EQUO"
+  for: [evidence-3, notes]
+- id: "peer"
+  call: "0x0138f584d015f4d21c9a6dd0bd7535be2de38fe9"
+  fn: "peers(uint32)(bytes32)"
+  args: [30102]
+  is: "0x00000000000000000000000002372101785e4313ef2d0f382a3fffd993ba41e9"
+  says: "a sender is set for BNB Chain, so its messages are accepted"
+  for: [what, notes]
+- id: "library"
+  call: "0x1a44076050125825900e736c501f859c50fe728c"
+  fn: "getReceiveLibrary(address,uint32)(address,bool)"
+  args: ["0x0138f584d015f4d21c9a6dd0bd7535be2de38fe9", 30102]
+  is: ["0xc02ab410f0734efa3f14628780e6e695156024c2", false]
+  says: "the library that decides whether a message from BNB Chain counts"
+  for: [evidence-2, notes]
+- id: "verifiers"
+  call: "0xc02ab410f0734efa3f14628780e6e695156024c2"
+  data: "0x43ea4fa90000000000000000000000000138f584d015f4d21c9a6dd0bd7535be2de38fe90000000000000000000000000000000000000000000000000000000000007596"
+  is: "0x0000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001400000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000002000000000000000000000000589dedbd617e0cbcb916a9223f4d1300c294236b000000000000000000000000a59ba433ac34d2927232918ef5b2eaafcf130ba50000000000000000000000000000000000000000000000000000000000000000"
+  says: "a message from BNB Chain counts with two required verifiers, no optional one"
+  for: [what, evidence-2, justification]
+- id: "quorum-589dedbd"
+  call: "0x589dedbd617e0cbcb916a9223f4d1300c294236b"
+  fn: "quorum()(uint64)"
+  is: 2
+  says: "signatures this verifier needs of its own ECDSA signers"
+  for: [what, notes]
+- id: "quorum-a59ba433"
+  call: "0xa59ba433ac34d2927232918ef5b2eaafcf130ba5"
+  fn: "quorum()(uint64)"
+  is: 1
+  says: "signatures this verifier needs of its own ECDSA signers"
+  for: [what, notes]
+- id: "delegate"
+  call: "0x1a44076050125825900e736c501f859c50fe728c"
+  fn: "delegates(address)(address)"
+  args: ["0x0138f584d015f4d21c9a6dd0bd7535be2de38fe9"]
+  is: "0x867b598dfd5a889628766e53c563f71b4fd5ce44"
+  says: "the endpoint lets the launch factory, its delegate, set the verifiers"
+  for: [justification, notes]
+- id: "factory-pins"
+  source: "0x867b598dfd5a889628766e53c563f71b4fd5ce44"
+  file: "contracts/v4/equo2/EquoCoinDeployer.sol"
+  lines: [62, 65]
+  has: "This contract stays the coin's endpoint delegate but has no function that touches a"
+  says: "the factory's source says it pins each route at launch and has no function that touches a token afterwards"
+  for: [justification, action, notes]
+- id: "factory-no-reach"
+  source: "0x867b598dfd5a889628766e53c563f71b4fd5ce44"
+  file: "contracts/v4/equo2/EquoCoinDeployer.sol"
+  line: 247
+  has: "IEquoCoinWiring(a).renounceOwnership();"
+  says: "deploy ends by giving up the new coin's ownership, which reverts for a coin that has no owner, so it cannot reach an existing coin"
+  for: [notes]
+- id: "owner"
+  call: "0x0138f584d015f4d21c9a6dd0bd7535be2de38fe9"
+  fn: "owner()(address)"
+  is: "0x0000000000000000000000000000000000000000"
+  says: "the token's owner is 0x0, so nobody can name another delegate or add a sender"
+  for: [justification, notes]
+- id: "local-supply"
+  call: "0x0138f584d015f4d21c9a6dd0bd7535be2de38fe9"
+  fn: "localSupply()(uint256)"
+  is: 1039832172367673000
+  says: "the balances on Ethereum add up to this; totalSupply() is the figure the platform reports"
+  for: [evidence-3, notes]
+- id: "run"
+  ref: "https://github.com/ethereum/pq-chain-analysis/blob/29c434c362926cf47ee89d9037a30b1920bc1ca5/message-minters-below-46/run-1.txt"
+  says: "the run on a fork: minted with test keys, and refused with one verifier missing"
+  for: [what, evidence-3, justification, notes]
+- id: "run-test"
+  ref: "https://github.com/ethereum/pq-chain-analysis/blob/29c434c362926cf47ee89d9037a30b1920bc1ca5/message-minters-below-46/MintersBelow46.t.sol"
+  says: "the test that made it"
+  for: [evidence-3, notes]
+- id: peers-read
+  ref: "https://github.com/ethereum/pq-chain-analysis/blob/77a3c3406adedb7aa37a5b70767878f62cdad69f/message-minters-below-46/equo-peers.md"
+  says: "on every EVM peer token() is the peer itself with a balance of 0"
+  for: [notes]
+sources:
+- who: "CPerezz:helper-01a2b9b9, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: reported
+reviews: []
+related: []
+---
+
+## What happens
+
+This contract is the LayerZero bridge of EQUO: it mints EQUO when a message from BNB Chain says so. The message counts once two verifiers have signed it with ECDSA keys. A quantum attacker who recovers three keys mints EQUO at will.
+
+## Evidence
+
+- [Its code](https://etherscan.io/address/0x0138f584d015f4d21c9a6dd0bd7535be2de38fe9#code) mints whatever amount a delivered message states.
+- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once two verifiers have signed it.
+- In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/29c434c362926cf47ee89d9037a30b1920bc1ca5/message-minters-below-46/run-1.txt), test keys in the verifiers' place mint 1,000,000,000 EQUO; the balances on Ethereum add up to 1,039,832,172.
+
+## Reviewer notes
+
+### Mechanism
+
+The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 85.
+
+Peers are set for 7 chains; the run uses BNB Chain. Who can change it: nobody. The endpoint lets the delegate, the launch factory 0x867b598d, set the verifiers; its source says it pins each route at launch and cannot change one afterwards. The token's owner is 0x0: the factory gave up ownership at launch. Its deploy wires only the coin it creates and ends by giving up that coin's ownership, which reverts for a coin that has no owner, so it cannot reach an existing coin.
+
+Rating: the token holds nothing; a forged mint creates new units, so the loss falls on holders by dilution and on whoever buys the minted tokens. Nothing in the token's administration can change the verifiers, and the only fix is a new token holders move to: HIGH, as for PANGEA (pangeaoft-6434e57e). The verifiers' own admins are outside the token's administration, which is no fix.
+
+### Checks
+
+- eth_getCode at block 26,740,000: 14,023 bytes
+- EIP-1967, EIP-1822, beacon and ZeppelinOS slots empty; not an EIP-1167 clone
+- not a proxy: no DELEGATECALL opcode and no upgradeTo, upgradeToAndCall or upgrade selector
+- owner() and admin() at block 26,740,000: no answer
+- Sourcify for 0x0138f584d015f4d21c9a6dd0bd7535be2de38fe9: verified, name EquoCoin
+- value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
+- `value.usd` is what the contract itself holds. The run minted the supply the platform reports; what the tokens would sell for was not measured.
+- Refused in the run: the same message with one verifier missing.
+- Not run: the other routes, and a pause by the team.
+- Peers on other chains (record: check peers-read), read with public RPCs on 2027-01-02: on BNB Chain, Arbitrum, Base, Unichain, HyperEVM, Monad and MegaETH, token() is the peer itself and its own balance is 0, so those peers burn and mint and hold no escrow.
+
+### History
+
+- 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
+- 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: peers on other chains read for the home-lockbox rule (#7524): no EVM peer escrows the token.
