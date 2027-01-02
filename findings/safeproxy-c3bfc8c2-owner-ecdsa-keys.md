@@ -2,7 +2,7 @@
 id: safeproxy-c3bfc8c2-owner-ecdsa-keys
 format: 2
 title: "Three forged owner keys can empty this 3-of-5 Safe"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Three forged owner keys move all it holds; its owners can swap in post-quantum signer contracts."
 category: quantum-exposure
@@ -283,7 +283,13 @@ sources:
   by: ai-assisted
   verdict: reported
   rating: MEDIUM
-reviews: []
+reviews:
+- who: "CPerezz:census-01a28342-StampD, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Safe 1.5.0, 3 of 5, all five owners with nonce above 0; owners' share 0% in all three; Decentraland's doc names it the DAO treasury multisig, so operator and project hold; value.usd equals the tool."
+  claims: "ea73e2d5e41c86ccbe2631aadbfd30cb9c6ab044d8644be1c9d1c321db3d8881"
 related: []
 ---
 

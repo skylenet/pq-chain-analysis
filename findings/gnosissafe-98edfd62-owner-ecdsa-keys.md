@@ -2,7 +2,7 @@
 id: gnosissafe-98edfd62-owner-ecdsa-keys
 format: 2
 title: "Two forged owner keys can empty this 2-of-3 Safe"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Two forged owner keys move all it holds; its owners can swap in post-quantum signer contracts."
 category: quantum-exposure
@@ -252,7 +252,13 @@ sources:
   by: ai-assisted
   verdict: reported
   rating: MEDIUM
-reviews: []
+reviews:
+- who: "CPerezz:census-01a28342-ConfirmA, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: 2-of-3 Safe: all three owners plain with nonces 10, 3, 112; value $1,963,484 equals the tool; REPv2_Yes_1 $669k matches DefiLlama; mixed holds (owners 23-25%, a $3.9M payer untied)."
+  claims: "63e5422af597c6c0860abb2e1fcf6f87029111e0835cbf806221f677dbb40507"
 related: []
 ---
 
