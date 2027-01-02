@@ -10,7 +10,9 @@ program cannot be upgraded and `oft_type` is fixed when a store is created.
 
 Each token's peer for Solana (eid 30168) is an OFT store owned by that program. Every store is unpaused;
 its `pauser` and `unpauser` are not set; the store admin is `46orND2UWkrM1tDAVwUGTGJf96GerymaP4wVJXbir9Zo`
-for all fifteen, off the Ed25519 curve and with no account of its own (a PDA; its owner program was not read).
+for all fifteen, off the Ed25519 curve and with no account of its own: the launch splitter's AUTHORITY PDA
+(`PDA(["authority"], Hb5uTppRbNxc3RjVRqTWqfdU3E3GiZyGYKccxYf9tUej)`, bump 253), not a plain key (corrected
+reading, #7568; `minter-homes/pangea-splitter-admin/README.md` in this fork).
 
 Reads at Solana slot 489,008,805; answers in `solana.json`; `read.py` re-runs them.
 
@@ -68,11 +70,13 @@ from `token_escrow` to the recipient's token account. Source:
 and [`set_peer_config.rs`](https://github.com/LayerZero-Labs/devtools/blob/4973ba8bef7b0fdf7268469abea3ea50dbd4bbd8/examples/oft-solana/programs/oft/src/instructions/set_peer_config.rs).
 The source was not matched to the deployed program; the 223-byte account layout matches its `OFTStore`.
 
-**Who can stop it:** the store admin `46orND2UWkrM1tDAVwUGTGJf96GerymaP4wVJXbir9Zo` can change the peer or set an
-inbound rate limit (`set_peer_config`), which closes the route and leaves the originals in escrow (and holders'
-tokens stuck on Ethereum): a switch that only closes the route, not a fix. `pauser` and `unpauser` are not set,
-so `set_pause` has no valid signer. The program has no upgrade authority. None has acted: the stores are
-unpaused and no rate limit is set.
+**Who can stop it:** the store admin `46orND2UWkrM1tDAVwUGTGJf96GerymaP4wVJXbir9Zo` is the launch splitter's
+AUTHORITY PDA, not a plain key. The splitter's source has no instruction that pauses a store or sets a peer after
+launch, `pauser` and `unpauser` are not set (so `set_pause` has no valid signer), and the OFT program has no
+upgrade authority. The splitter program's upgrade authority `848jBDi9bJWoDwxhLGXsX3aXjSmdxsawSN3Tb32DyNgL` is a
+plain key, so an upgrade could add an instruction that signs as AUTHORITY to pause or re-peer a store, which
+closes the route and leaves the originals in escrow (and holders' tokens stuck on Ethereum): not a fix. None has
+acted: the stores are unpaused and no rate limit is set.
 
 ## The Ethereum side: the forged mint, then the send home
 
