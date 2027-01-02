@@ -23,8 +23,8 @@ contract:
   upgradeable: "yes"
   admin:
 value:
-  usd: 86
-  whose: users
+  usd: 94
+  whose: mixed
   basis: escrow
 activity:
   txs_90d:
@@ -342,12 +342,12 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - eth_getCode at block 26,740,000: 123 bytes
 - Sourcify for 0x478ab16b3129698623094a06c40ad7715cccd92a: verified, name SafeProxy
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $8
-- `value.usd` is what the run gets for new tokens in the exchange pools, at the price feeds: 43.60 USDT, 42.78 USDC. Every Uniswap pool of XLA against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take XLA were not run.
+- `value.usd` is $8 that the Safe holds, and what the run gets for new tokens in the exchange pools, at the price feeds: 43.60 USDT, 42.78 USDC. Every Uniswap pool of XLA against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take XLA were not run.
 - Ceiling: all 1,000,000,000 XLA in existence are within reach, and new ones without limit. That is the token's supply, not money this Safe holds, so it stays out of `value.usd`.
 - Nothing stands between the order and its effect: no timelock, no module and no guard. It is one transaction.
 - The keys can be forged: four of the five owners have sent transactions.
 - The Safe also gives out the roles of XLA. Naming a minter makes no new tokens today: the supply is at the cap in the code, and a mint by a named minter was refused in a run (XLA_role.txt). New code has no such cap.
-- What the pools pay is the money of those who put it in, so `whose` is users.
+- What the pools pay is the money of those who put it in. The $8 the Safe holds are the other 9% of the value; they count as the operator's, because no check shows otherwise. So `whose` is mixed.
 
 ### History
 

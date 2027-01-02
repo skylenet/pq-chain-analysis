@@ -23,7 +23,7 @@ contract:
   upgradeable: "yes"
   admin:
 value:
-  usd: 83216
+  usd: 83234
   whose: users
   basis: escrow
 activity:
@@ -360,7 +360,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - Sourcify for 0xb18bb767638bca324d158b7c7189e1a28aeb9eb4: verified, name GnosisSafeProxy
 - Sourcify for 0xd9db270c1b5e3bd161e8c8503c55ceabee709552: verified, name GnosisSafe
 - value at block 26,740,000: 0.01 ETH + 0 priced tokens = $18
-- `value.usd` is what the run gets for new tokens in the exchange pools, at the price feeds: 22,922 USDC, 39.02 WETH, 37.80 USDT, 0.12 ETH. Every Uniswap pool of STRK against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take STRK were not run.
+- `value.usd` is $18 that the Safe holds, and what the run gets for new tokens in the exchange pools, at the price feeds: 22,922 USDC, 39.02 WETH, 37.80 USDT, 0.12 ETH. Every Uniswap pool of STRK against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take STRK were not run.
 - Ceiling: the token has no cap, so new STRK have no limit beside the 10,211,900,000 that exist. Nobody's own STRK can be moved this way.
 - Nothing stands between the order and its effect: no timelock, no module and no guard. It is one transaction.
 - The keys can be forged: four of the six owners have sent transactions.

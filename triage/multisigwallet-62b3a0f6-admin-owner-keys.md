@@ -23,7 +23,7 @@ contract:
   upgradeable: "no"
   admin:
 value:
-  usd: 3242105
+  usd: 3242113
   whose: users
   basis: escrow
 activity:
@@ -291,7 +291,7 @@ Rating: replaceOwner puts another account in an owner's place, by an order of th
 ### Checks
 
 - value at block 26,740,000: 0.01 ETH + 0 priced tokens = $8
-- `value.usd` is what the run gets for new USAT in the exchange pools, at the price feeds: 3,243,852 USDT, 1,453 USDC, 10.58 USDS. Nearly all of it comes from one Curve pool. Every Uniswap pool of USAT against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take USAT were not run.
+- `value.usd` is $8 that the wallet holds, and what the run gets for new USAT in the exchange pools, at the price feeds: 3,243,852 USDT, 1,453 USDC, 10.58 USDS. Nearly all of it comes from one Curve pool. Every Uniswap pool of USAT against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take USAT were not run.
 - Ceiling: all 213,782,640 USAT in existence are within reach, by new code, and new ones without limit. That is the token's supply, not money this wallet holds, so it stays out of `value.usd`.
 - No wait and no limit: the third confirmation runs the order.
 - The keys can be forged: all five owners have sent transactions.

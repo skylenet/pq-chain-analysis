@@ -23,8 +23,8 @@ contract:
   upgradeable: "yes"
   admin:
 value:
-  usd: 10042984
-  whose: users
+  usd: 47213
+  whose: mixed
   basis: escrow
 activity:
   txs_90d:
@@ -421,7 +421,7 @@ related: [ondomintburnadapter-a6275720-dvn-mint]
 
 ## What happens
 
-This Safe mints Ondo's USDY and can replace its code. It obeys four of its seven ECDSA keys. A quantum attacker who derives four takes any holder's USDY and makes new ones, at once. With the key of one registered customer as well, Ondo's own contract pays $10.0 million for them.
+This Safe mints Ondo's USDY and can replace its code. It obeys four of its seven ECDSA keys. A quantum attacker with four takes any holder's USDY and makes new ones, at once. Selling them brings about $46,000. With a key of one of Ondo's registered customers too, its contract pays $10.0 million.
 
 ## Evidence
 
@@ -444,13 +444,13 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - Sourcify for 0x1a694a09494e214a3be3652e4b343b7b81a73ad7: verified, name GnosisSafeProxy
 - Sourcify for 0xd9db270c1b5e3bd161e8c8503c55ceabee709552: verified, name GnosisSafe
 - value at block 26,740,000: 0.68 ETH + 1 priced token = $1,545
-- `value.usd` is what the run gets for new USDY: 9,999,906 USDC from Ondo's instant manager 0xa42613c2, and in Uniswap's pools 45,453 USDC, 5.06 USDT, 0.14 ETH. The sales in the pools stop once the price has moved far, so that part is a lower bound.
-- Ondo pays only accounts it has registered, so its $10.0 million need a fifth forged key, that of a customer such as 0x4e057799 (customer, customer-sent). It pays one customer up to $10 million a day and all of them up to $15 million (redeem-limit). Without that key the run gets $45,668.
+- `value.usd` is what the Safe's own keys get: $1,545 that it holds, and $45,668 for new USDY in Uniswap's pools, at the price feeds: 45,453 USDC, 5.06 USDT, 0.14 ETH. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take USDY were not run.
+- Outside that value: with one more forged key, that of a customer registered with Ondo such as 0x4e057799 (registered, customer, customer-sent), Ondo's instant manager 0xa42613c2 paid 9,999,906 USDC for new USDY in the run. It pays one customer up to $10 million a day and all of them up to $15 million (redeem-limit).
 - Ceiling: all 1,087,802,813 USDY in existence are within reach, and new ones without limit. That is the token's supply, not money this Safe holds, so it stays out of `value.usd`.
 - Nothing stands between the order and its effect: no timelock, no module and no guard. It is one transaction.
 - The keys can be forged: six of the seven owners have sent transactions.
 - The Safe also owns Ondo's LayerZero bridge for USDY, on the card ondomintburnadapter-a6275720-dvn-mint, and is an admin of a price oracle of USDY, 0xbaec2b9f, and of its older manager, 0x25a103a1 (bridge, oracle-admin, manager-admin). What those allow was not run.
-- Ondo's reserves pay the redemptions and the pools' depositors the sales: both are users' money.
+- What the pools pay is the money of those who put it in. The $1,545 the Safe holds are the other 3% of the value; they count as the operator's, because no check shows otherwise. So `whose` is mixed.
 
 ### History
 

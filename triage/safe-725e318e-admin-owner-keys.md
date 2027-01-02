@@ -23,7 +23,7 @@ contract:
   upgradeable: "yes"
   admin:
 value:
-  usd: 229669
+  usd: 229672
   whose: users
   basis: escrow
 activity:
@@ -360,7 +360,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - Sourcify for 0x725e318e181d7e1bb26c0d77ddc58ff6ba463fd8: verified, name SafeProxy
 - Sourcify for 0x41675c099f32341bf84bfc5382af534df5c7461a: verified, name Safe
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $3
-- `value.usd` is what the run gets for new tokens in the exchange pools, at the price feeds: 229,727 USDC. Every Uniswap pool of KITE against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take KITE were not run.
+- `value.usd` is $3 that the Safe holds, and what the run gets for new tokens in the exchange pools, at the price feeds: 229,727 USDC. Every Uniswap pool of KITE against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take KITE were not run.
 - Ceiling: new KITE have no limit beside the 9,765,375,577 that exist. Nobody's own KITE can be moved this way.
 - Two orders, no wait between them: no timelock, no module and no guard.
 - The keys can be forged: all six owners have sent transactions.
