@@ -30,7 +30,7 @@ activity:
   txs_90d:
   last:
 impact: funds-loss
-action: "Move holders to a token whose verifiers can switch to post-quantum ones; this token's routes and Solana's lockbox are pinned for good."
+action: "Move holders to a token whose verifiers can switch to post-quantum ones; this token's routes are pinned for good."
 evidence_level: executed
 checks:
 - id: "mint"
@@ -153,7 +153,7 @@ checks:
   says: "on every EVM peer token() is the peer itself with a balance of 0; the Solana peer is not read"
   for: [notes]
 - id: "solana-peers"
-  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ef4876ad565540ee819638d0e8c100d3de2d9b73/minter-homes/7619-solana-peers/README.md"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/216eb6a4ab4a5d10546252656ec915ab3da0bc72/minter-homes/7619-solana-peers/README.md"
   says: "on Solana the peer is an Adapter store that locks the originals: a genuine return message releases them"
   for: [what, notes]
 - id: "peer-solana"
@@ -196,11 +196,11 @@ checks:
   says: "a message from Robinhood counts with 0 required verifiers, and two of 3 optional"
   for: [what, evidence-2, justification]
 - id: "lockbox"
-  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ef4876ad565540ee819638d0e8c100d3de2d9b73/minter-homes/7619-solana-peers/README.md"
-  says: "the Solana adapter store locks the originals; a genuine return message releases them; nobody can pause the store or drop the peers"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/216eb6a4ab4a5d10546252656ec915ab3da0bc72/minter-homes/7619-solana-peers/README.md"
+  says: "the store locks originals; a return message releases them; its admin is the splitter's AUTHORITY PDA; an upgrade could pause or re-peer it"
   for: [what, evidence-3, justification, notes]
 - id: "send"
-  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ef4876ad565540ee819638d0e8c100d3de2d9b73/minter-homes/7619-solana-peers/README.md"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/216eb6a4ab4a5d10546252656ec915ab3da0bc72/minter-homes/7619-solana-peers/README.md"
   says: "on Ethereum, the send passes for the amount that delivers the whole tvl_ld to Solana"
   for: [justification, notes]
 - id: "project"
@@ -222,6 +222,18 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: All four routes need two keys and nobody can switch the verifiers; the Solana adapter locks 815,371,656 LKY that a return message from BNB Chain releases, and nobody can pause or re-peer it."
   claims: "f696c5d7989dbf9dff2cad94cd58c6c81f9c1dc681865bbd57205eb4e5acde2c"
+- who: "skylenet:01a2d5e2-622a-77ab-a89e-00083917df3d, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Four routes need two keys, verifiers pinned; Solana's adapter locks 815,371,656 LKY that a return message releases; the splitter's upgrade authority could only close the route, not a fix."
+  claims: "3f64c0adfc595e3d2c70dde55817a0624afb29e1445d927f0b7e78f853d62f4f"
+- who: "skylenet:01a2d5e2-622a-77ab-a89e-00083917df3d, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Four routes need two keys, verifiers pinned; Solana's adapter locks 815,371,656 LKY that a return message releases; the splitter's upgrade authority could only close the route, not a fix."
+  claims: "9fae58454dd977b7359006aaf2403561b41b6d9f2d90250c6854d5c5388a18e3"
 related: []
 ---
 
@@ -233,36 +245,32 @@ This contract is the LayerZero bridge of LKY: it mints LKY when a message from a
 
 - [Its code](https://etherscan.io/address/0xa133f5d34055afb840e28c94f748c4d7cdc896ea#code) mints whatever amount a delivered message states.
 - [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from any of its four routes through once two verifiers have signed it.
-- In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/3c732d235909ae8cc7404eae04f22b3fb2bd6a23/message-minters-below-41/run-1.txt), test keys in the verifiers' place mint 1,000,000,000 LKY; [the Solana peer](https://github.com/skylenet/pq-chain-analysis/blob/ef4876ad565540ee819638d0e8c100d3de2d9b73/minter-homes/7619-solana-peers/README.md) locks 815,371,656 LKY that a return message releases.
+- In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/3c732d235909ae8cc7404eae04f22b3fb2bd6a23/message-minters-below-41/run-1.txt), test keys in the verifiers' place mint 1,000,000,000 LKY; [the Solana peer](https://github.com/skylenet/pq-chain-analysis/blob/216eb6a4ab4a5d10546252656ec915ab3da0bc72/minter-homes/7619-solana-peers/README.md) locks 815,371,656 LKY that a return message releases.
 
 ## Reviewer notes
 
 ### Mechanism
 
-The endpoint delivers a message once the receive library has the approvals asked for; the token checks its sender and mints at OFT.sol:85.
+The receive library passes a message once its verifiers sign; the token mints at OFT.sol:85.
 
-Peers are set for 4 chains; the run uses BNB Chain. All four routes need two keys: two optional verifiers with quorum 1 (two of five on BNB Chain, Solana and Base; two of three on Robinhood). Who can change it: nobody. The delegate, launch factory 0xf7052a4e, pins each route at launch and cannot change one afterwards; the owner, LaunchOwner 0xd70bf0d6, has no setDelegate and is sealed.
+Peers: BNB Chain, Solana, Base, Robinhood Chain; 0 required, 2 optional each (2 of 5, 2 of 5, 2 of 5, 2 of 3); two keys suffice (0x5fa03555 with 0xa4fe5a5b or 0xa59ba433). Who can change them: nobody; the delegate, factory 0xf7052a4e, pins each route; the owner, LaunchOwner 0xd70bf0d6b9a32398ab92a92d680dcb9e6cfaeaee, has no setDelegate and is sealed.
 
-The Solana peer is an Adapter store, EPLXJR4qWg7amu1fdLtA93AGmG5y7cmWNQhMTL9QKGEZ, locking 815,371,656.551565 LKY. It has no Ethereum peer config, but its BNB Chain, Base and Robinhood Chain peers are the token, and the token's BNB Chain peer sends to the store: a forged mint sent to BNB Chain, then to Solana, unlocks it (check lockbox). Nobody can pause the store or drop the peers: the admin is the splitter's AUTHORITY PDA, which has no such instruction, pauser and unpauser are none, and the OFT program is frozen.
+The Solana peer is an Adapter store, EPLXJR4qWg7amu1fdLtA93AGmG5y7cmWNQhMTL9QKGEZ, locking 815,371,656.551565 LKY; no Ethereum peer, but its BNB Chain, Base and Robinhood peers are the token, whose BNB Chain peer sends to the store, so a forged mint to BNB Chain then Solana unlocks it (check lockbox). Its admin is the splitter's AUTHORITY PDA, which has no instruction to pause or re-peer a store; pauser and unpauser none; the OFT program is frozen. The splitter is upgradeable by plain key 848jBDi9bJWoDwxhLGXsX3aXjSmdxsawSN3Tb32DyNgL (ProgramData Gch8WKuo…): an upgrade could add an instruction that signs as AUTHORITY to pause or re-peer the store, which only closes the route and leaves holders stuck, not a fix.
 
-Rating: CRITICAL. Forged verifier keys mint LKY and the units redeem the 815,371,656.551565 LKY the Solana adapter locks (census #7302); nobody can change the verifiers or stop the release. value.usd is $0, basis escrow.
+Rating: CRITICAL. Forged keys mint LKY and redeem 815,371,656.551565 LKY locked on Solana (#7302); nobody can change the verifiers; closing the route is no fix. value.usd $0, basis escrow.
 
 ### Checks
 
-- eth_getCode at block 26,740,000: 13,095 bytes
-- no proxy: EIP-1967, EIP-1822, beacon and ZeppelinOS slots empty; no EIP-1167 clone; no DELEGATECALL or upgrade selector
+- eth_getCode at block 26,740,000: 13,095 bytes; not a proxy (EIP-1967, EIP-1822, beacon, ZeppelinOS empty; no EIP-1167 clone, no DELEGATECALL or upgrade selector)
 - owner() at block 26,740,000: 0xd70bf0d6b9a32398ab92a92d680dcb9e6cfaeaee
 - Sourcify for 0xa133f5d34055afb840e28c94f748c4d7cdc896ea: verified, name PangeaOFTV2
-- value at block 26,740,000: $0; no feed prices the LKY escrow (value.usd $0, basis escrow); whose empty. The run minted the reported supply.
-- Refused in the run: the same message with one verifier missing.
-- Who could stop it: nobody: the admin is the splitter's AUTHORITY PDA; the splitter has no instruction that pauses or re-peers; pauser and unpauser are none; the OFT program is frozen.
-- The send to BNB Chain passes and its send on to Solana passes, grossed up to deliver the whole tvl_ld (check send).
-- Not run: the other routes and a pause by the team.
-- Peers on other chains (record: check peers-read): BNB Chain, Base and Robinhood burn and mint; the Solana peer (eid 30168, check lockbox) is an Adapter store that locks the originals, which a return message releases.
+- value at block 26,740,000: $0; no feed prices the LKY escrow (value.usd $0, basis escrow); whose empty.
+- Refused in the run: one verifier missing; not run: other routes and a team pause.
+- Who could stop it: only the splitter's upgrade authority (848jBDi9…), by an upgrade that adds an instruction signing as AUTHORITY to pause or re-peer the store; it closes the route and leaves holders stuck, not a fix; as deployed no such instruction, pauser and unpauser none, the OFT program is frozen.
+- Send to BNB Chain passes, then on to Solana, grossed up to deliver the whole tvl_ld (check send).
+- Peers on other chains (check peers-read): BNB Chain, Base, Robinhood burn and mint; Solana (eid 30168, check lockbox) locks originals that a return message releases.
 
 ### History
 
-- 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
-- 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
-- 2027-01-02: peers on other chains read for the home-lockbox rule (#7524): no EVM peer escrows the token; the Solana peer is an Adapter store that locks originals (check lockbox).
-- 2027-01-02: HIGH to CRITICAL: Solana's adapter store locks 815,371,656.551565 LKY that forged units sent home redeem; nobody on Solana can pause or re-peer (#7302, #7619).
+- 2027-01-02: scaffolded at block 26740000; found in #6611's list (#209); peers on other chains read for #7524: no EVM peer escrows the token; the Solana peer is an Adapter store that locks originals (check lockbox).
+- 2027-01-02: HIGH to CRITICAL: the Solana adapter store locks 815,371,656.551565 LKY that forged units sent home redeem (#7302, #7619); the splitter's upgrade authority is plain key 848jBDi9…, and an upgrade could only close the route and leave holders stuck, not a fix; CRITICAL stays.
