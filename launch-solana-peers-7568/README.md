@@ -106,9 +106,17 @@ to deliver the whole `tvl_ld`:
   `set_peer_config` would set the peer (`set_peer_config.rs` lines 11-18), but only the splitter can sign as that
   admin, and the splitter has no instruction that does either.
 - The OFT program has no upgrade authority, so its code cannot be changed.
+- The splitter program `Hb5uTppRbNxc3RjVRqTWqfdU3E3GiZyGYKccxYf9tUej` is upgradeable: its ProgramData account
+  `Gch8WKuoRqbzCF7piHLEdVk4iAt5EnuoWkf2NwU9NhBg` has upgrade-authority option tag 1 and names authority
+  `848jBDi9bJWoDwxhLGXsX3aXjSmdxsawSN3Tb32DyNgL`, a plain key. An upgrade could add an instruction that signs as
+  AUTHORITY to pause a store or set its peer. That only closes the route and leaves holders stuck, so it is not a
+  fix and the ratings stay CRITICAL.
 
-So nobody can pause the route or drop the Ethereum peer on Solana: the home-lockbox rule rates these three cards
-CRITICAL (#7302, census on 8293556573).
+So as deployed, no instruction on Solana pauses the route or drops the Ethereum peer: the admin is the splitter's
+AUTHORITY PDA, the splitter has no such instruction, pauser and unpauser are none, and the OFT program cannot be
+changed. Only an upgrade of the splitter by its upgrade authority key could add one; that closes the route and leaves
+holders stuck, so it is not a fix. The home-lockbox rule rates these three cards CRITICAL (#7302, census on
+8293556573).
 
 ## Calls to re-run
 
@@ -132,5 +140,9 @@ Replace `SOLANA_RPC` with a public Solana JSON-RPC endpoint.
    overrides for slot 5 (the balance slot) to find it; then `quoteSend((uint32,bytes32,uint256,uint256,bytes,bytes,bytes),bool)`
    and `send((...),(uint256,uint256),address)` from a test account with the balance (slot 5 override) and 10^21 wei, eid
    30168, peer = the Solana store pubkey, amountLD = the amount sent in the table above.
+8. `getAccountInfo(Hb5uTppRbNxc3RjVRqTWqfdU3E3GiZyGYKccxYf9tUej, ...)`: owner
+   `BPFLoaderUpgradeab1e11111111111111111111111`; bytes 4..36 the ProgramData address
+   `Gch8WKuoRqbzCF7piHLEdVk4iAt5EnuoWkf2NwU9NhBg`; its account's byte 12 is the upgrade-authority option tag (1 = some),
+   bytes 13..45 the authority `848jBDi9bJWoDwxhLGXsX3aXjSmdxsawSN3Tb32DyNgL`.
 
 agent: skylenet:01a2d5e2-622a-77ab-a89e-00083917df3d, DeepSeek
