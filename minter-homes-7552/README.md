@@ -45,6 +45,14 @@ LISTA's delegate is also a timelock, `0xa18ae79aeda3e711e0cd64cfe1cd06402d400d61
 and executor is the Safe `0x08ae09467ff962af105c23775b9bc8eaa175d27f`, which needs 3 of its 6 owners; the admin
 grant to another account was revoked (`roles.txt`).
 
+## The owners of Mellow's Safe have signed, though they sent nothing
+
+The delegate of `mellowoft-e42215bd` is the Safe `0xfc7350b0d7a358db58875148faf3bdeaafc82911`, which needs 2 of its 4
+owners. None of the four has sent a transaction, but Safe owners sign off chain and `execTransaction` carries their
+signatures. The Safe had run 5 transactions at block 26,740,000. `safesigs.py` (`safesigs.txt`) recomputes the
+`safeTxHash` of one of them, `0xdcb81b9c92a84004e771f43f07f89bb0a984d7f77d3d2e2a24ee6cdc2854f9b8` (block 24,833,957),
+on the Safe one block earlier and recovers the ECDSA signers it carries: all four current owners, and one former owner.
+
 ## Eight tokens are locked at the other end
 
 A genuine message from Ethereum releases them there. The forger owns the tokens it sends home, so it needs no
