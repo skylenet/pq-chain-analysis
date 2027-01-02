@@ -304,12 +304,24 @@ checks:
   says: "with one test key fewer among the owners it is refused too"
   for: [evidence-3, notes]
 - id: run
-  ref: "https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/STRK.txt"
+  ref: "https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/STRK.txt"
   says: "the run on a fork: what the forged keys take, and who is refused"
   for: [what, evidence-3, justification, whose, notes]
 - id: run-test
-  ref: "https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/Seven.t.sol"
+  ref: "https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/Seven.t.sol"
   says: "the test that made it"
+  for: [notes]
+- id: other-minter
+  call: "0xca14007eff0db1f8135f4c25b34de49ab0d42766"
+  fn: "hasRole(bytes32,address)(bool)"
+  args: ["0x9f2df0fed2c77648de5860a4cc508cd0818c85b8b8a1ab4ceeef8d981c8956a6", "0xca14076a3cec95448bad179cc19b351a4204b88b"]
+  is: true
+  says: "the contract 0xca14076a is a minter too"
+  for: [notes]
+- id: other-minter-code
+  code: "0xca14076a3cec95448bad179cc19b351a4204b88b"
+  is: contract
+  says: "it is a contract"
   for: [notes]
 - id: bridge
   call: "0xca14007eff0db1f8135f4c25b34de49ab0d42766"
@@ -343,7 +355,7 @@ This Safe names who may mint STRK, Starknet's token, on Ethereum. It obeys three
 
 - [This Safe](https://etherscan.io/address/0xb18bb767638bca324d158b7c7189e1a28aeb9eb4#readProxyContract) needs three of its six owners, all plain ECDSA keys without code.
 - [STRK](https://etherscan.io/address/0xca14007eff0db1f8135f4c25b34de49ab0d42766#readContract) has this Safe as an admin, who names its minters; the code sets no cap.
-- In [a run on a fork](https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/STRK.txt), three test keys name a minter, who mints 10 trillion STRK and sells them in the pools. Two are refused.
+- In [a run on a fork](https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/STRK.txt), three test keys name a minter, who mints 10 trillion STRK and sells them in the pools. Two are refused.
 
 ## Reviewer notes
 
@@ -364,6 +376,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - Ceiling: the token has no cap, so new STRK have no limit beside the 10,211,900,000 that exist. Nobody's own STRK can be moved this way.
 - Nothing stands between the order and its effect: no timelock, no module and no guard. It is one transaction.
 - The keys can be forged: four of the six owners have sent transactions.
+- One more minter exists, the contract 0xca14076a, which its source names MintManager (other-minter). Who can make it mint was not read.
 - The contract 0xce5485cf, a deposit of Starknet's bridge, holds 4.44 billion STRK (bridge). Whether new STRK sent through it can be sold on Starknet was not run.
 - What the pools pay is the money of those who put it in, so `whose` is users.
 

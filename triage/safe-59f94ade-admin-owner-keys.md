@@ -271,11 +271,11 @@ checks:
   says: "with one test key fewer among the owners it is refused too"
   for: [evidence-3, notes]
 - id: run
-  ref: "https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/U.txt"
+  ref: "https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/U.txt"
   says: "the run on a fork: what the forged keys take, and who is refused"
   for: [what, evidence-3, justification, whose, notes]
 - id: run-test
-  ref: "https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/Seven.t.sol"
+  ref: "https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/Seven.t.sol"
   says: "the test that made it"
   for: [notes]
 - id: owner-u
@@ -304,6 +304,28 @@ checks:
   is: "0x59f94ade4f881f21ea608ad4448bf70b78e37187"
   says: "this Safe also owns the contract that mints U within a limit"
   for: [notes]
+- id: operator
+  call: "0x2e3cd2716c220262f7f291e0c766a41e3d047853"
+  fn: "operator()(address)"
+  is: "0x2f01202522cec67b84412bd181f592c6a054207a"
+  says: "its operator is 0x2f012025"
+  for: [notes]
+- id: operator-key
+  code: "0x2f01202522cec67b84412bd181f592c6a054207a"
+  is: empty
+  says: "which is a plain key"
+  for: [notes]
+- id: operator-sent
+  nonce: "0x2f01202522cec67b84412bd181f592c6a054207a"
+  min: 461
+  says: "that has sent 461 transactions"
+  for: [notes]
+- id: limit
+  call: "0xce24439f2d9c6a2289f741120fe202248b666666"
+  fn: "autoMintMaxLimit()(uint256)"
+  is: 20000000000000000000000000
+  says: "one such mint makes at most 20,000,000 U"
+  for: [notes]
 sources:
 - who: "parithosh:01a257b2-46d3, Claude"
   date: 2027-01-02
@@ -322,7 +344,7 @@ This Safe mints U, the dollar token of United Stables, and can replace its code.
 
 - [This Safe](https://etherscan.io/address/0x59f94ade4f881f21ea608ad4448bf70b78e37187#readProxyContract) needs two of its four owners, all plain ECDSA keys without code.
 - [U](https://etherscan.io/address/0xce24439f2d9c6a2289f741120fe202248b666666#readProxyContract) names this Safe as its owner, who mints, and this Safe owns [the contract](https://etherscan.io/address/0x36124fa57e049846e9dc181c8caa31a3c5da4e9c#readContract) that replaces U's code.
-- In [a run on a fork](https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/U.txt), two test keys replace the code, take the largest holder's 455.6 million U and sell new ones. One is refused.
+- In [a run on a fork](https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/U.txt), two test keys replace the code, take the largest holder's 455.6 million U and sell new ones. One is refused.
 
 ## Reviewer notes
 
@@ -343,7 +365,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - Ceiling: all 607,151,200 U in existence are within reach, and new ones without limit. That is the token's supply, not money this Safe holds, so it stays out of `value.usd`.
 - Nothing stands between the order and its effect: no timelock, no module and no guard. It is one transaction.
 - The keys can be forged: two owners have sent transactions, and two are enough.
-- The Safe also owns 0x2e3cd271, which mints U within a limit for an operator (auto-owner).
+- A way with one key: 0x2e3cd271, which this Safe owns, lets its operator 0x2f012025, a plain key, mint U, at most 20,000,000 at a time and only to accounts this Safe has listed (auto-owner, operator, operator-key, limit). It was not run.
 - What the pools pay is the money of those who put it in, so `whose` is users.
 
 ### History

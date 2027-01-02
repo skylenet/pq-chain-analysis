@@ -273,13 +273,36 @@ checks:
   says: "with one test key fewer among the owners it is refused too"
   for: [evidence-3, notes]
 - id: run
-  ref: "https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/USD1.txt"
+  ref: "https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/USD1.txt"
   says: "the run on a fork: what the forged keys take, and who is refused"
   for: [what, evidence-3, justification, whose, notes]
 - id: run-test
-  ref: "https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/Seven.t.sol"
+  ref: "https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/Seven.t.sol"
   says: "the test that made it"
   for: [notes]
+- id: minters
+  call: "0xee9b1a09aedaced9dcda74964ea447feb93861c2"
+  fn: "getMinters()(address[])"
+  is: ["0x0d190b74308669e8f4fe7dbce3466169b285289d", "0x0f33afb00334ea05f6f0e64fc919920ecd4bd16c", "0x87e0017503560a655309c470666645472c66246e"]
+  says: "USD1's governor contract names three minters"
+  for: [what, notes]
+- id: key-minter
+  code: "0x87e0017503560a655309c470666645472c66246e"
+  is: empty
+  says: "one of them is a plain key"
+  for: [what, notes]
+- id: key-minter-sent
+  nonce: "0x87e0017503560a655309c470666645472c66246e"
+  min: 388
+  says: "it has sent 388 transactions, so its public key is known"
+  for: [what, notes]
+- id: key-mints
+  call: "0xee9b1a09aedaced9dcda74964ea447feb93861c2"
+  data: "0x40c10f19000000000000000000000000999999999999999999999999999999999999999900000000000000000000000000000000000000000000d3c21bcecceda1000000"
+  from: "0x87e0017503560a655309c470666645472c66246e"
+  is: "0x0000000000000000000000000000000000000000000000000000000000000001"
+  says: "that key alone mints a million USD1 to a stranger"
+  for: [what, notes]
 - id: mint-owner
   call: "0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d"
   fn: "owner()(address)"
@@ -310,18 +333,18 @@ sources:
   verdict: reported
   rating: MEDIUM
 reviews: []
-related: [gnosissafe-5be9a495-safe-owner-ecdsa-keys]
+related: [gnosissafe-5be9a495-safe-owner-ecdsa-keys, safe-0d190b74-admin-owner-keys, walletsimple-0f33afb0-usd1-minter-keys]
 ---
 
 ## What happens
 
-This Safe can replace the code of USD1, World Liberty's dollar token. It obeys three of its five ECDSA keys. A quantum attacker who derives three takes any holder's USD1 and writes itself new ones without limit, at once. Selling them in exchange pools brings $3.6 million.
+This Safe can replace the code of USD1, World Liberty's dollar token. It obeys three of its five ECDSA keys. A quantum attacker who derives three takes any holder's USD1 and writes itself new ones, at once; selling them brings $3.6 million. To mint alone, one other key is enough.
 
 ## Evidence
 
 - [This Safe](https://etherscan.io/address/0x6a8dc6dbf909f542f2536edf8676d52630cf59e1#readProxyContract) needs three of its five owners, all plain ECDSA keys without code.
 - [The contract](https://etherscan.io/address/0xa032fe6c496732bdfc0d235066f55f171fa4aece#readContract) that replaces the code of [USD1](https://etherscan.io/address/0x8d0d000ee44948fc98c9b98a4fa4921476f08b0d#readProxyContract) is owned by this Safe.
-- In [a run on a fork](https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/USD1.txt), three test keys replace the code, take the largest holder's 226.7 million USD1 and sell new ones. Two are refused.
+- In [a run on a fork](https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/USD1.txt), three test keys replace the code, take the largest holder's 226.7 million USD1 and sell new ones. Two are refused.
 
 ## Reviewer notes
 
@@ -343,7 +366,7 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - Nothing stands between the order and its effect: no timelock, no module and no guard. It is one transaction.
 - The keys can be forged: one owner has sent a transaction (owner-5-sent), and two more signed the order of this Safe in transaction 0x6dca09ae, which shows their public keys. Two have shown none.
 - World Liberty's other Safe, gnosissafe-5be9a495, holds 10.0 million USD1 and controls WLFI. The two share no owner (owners, other-owners), so forging one doesn't open the other. This one reaches that USD1 too, through the token's code.
-- USD1 is minted in the normal way by another contract, 0xee9b1a09 (mint-owner), which was not read.
+- USD1 is minted through its governor contract 0xee9b1a09 (mint-owner). One of its three minters is a plain key, 0x87e00175 (key-minter, key-mints), and another needs two keys: walletsimple-0f33afb0-usd1-minter-keys. The Safe that runs the governor is safe-0d190b74-admin-owner-keys; it counts the money of the same pools, so don't add the two.
 - What the pools pay is the money of those who put it in, so `whose` is users.
 
 ### History
