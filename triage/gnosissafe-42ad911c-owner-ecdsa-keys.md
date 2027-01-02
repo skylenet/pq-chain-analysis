@@ -1,0 +1,294 @@
+---
+id: gnosissafe-42ad911c-owner-ecdsa-keys
+format: 2
+title: "Two forged owner keys can empty this 2-of-3 Safe"
+status: candidate
+severity: MEDIUM
+justification: "Two forged owner keys move all it holds; its owners can swap in post-quantum signer contracts."
+category: quantum-exposure
+pattern: PQ-12
+study:
+as_of: 2026-12-30
+block: 26740000
+contract:
+  address: "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"
+  name: "GnosisSafe"
+  project: pullup-labs
+  label:
+  code: verified
+  code_url: https://etherscan.io/address/0x42ad911c75d25e21727e45eca2a9d999d5a7f94c#code
+  proxy_of: "0xd9db270c1b5e3bd161e8c8503c55ceabee709552"
+  copies: 1
+  family:
+  upgradeable: "yes"
+  admin:
+value:
+  usd: 1698168
+  whose:
+  basis: held
+activity:
+  txs_90d:
+  last:
+impact: funds-loss
+action: "Use swapOwner to replace each ECDSA owner with a post-quantum signer contract that answers isValidSignature(bytes,bytes)."
+evidence_level: executed
+checks:
+- id: exec
+  source: '0xd9db270c1b5e3bd161e8c8503c55ceabee709552'
+  file: contracts/GnosisSafe.sol
+  line: 145
+  has: checkSignatures(txHash, txHashData, signatures);
+  says: execTransaction checks the owners' signatures before it executes
+  for: [what, justification]
+- id: execute
+  source: '0xd9db270c1b5e3bd161e8c8503c55ceabee709552'
+  file: contracts/GnosisSafe.sol
+  line: 176
+  has: success = execute(to, value, data, operation
+  says: then it executes the signed call or delegatecall
+  for: [what, justification]
+- id: legacy1271
+  source: '0xd9db270c1b5e3bd161e8c8503c55ceabee709552'
+  file: contracts/GnosisSafe.sol
+  line: 285
+  has: require(ISignatureValidator(currentOwner).isValidSignature(data, contractSignature) == EIP1271_MAGIC_VALUE,
+    "GS024");
+  says: a contract signature (v == 0) is checked by the owner's isValidSignature(bytes,bytes)
+  for: [action, justification, notes]
+- id: magic
+  source: '0xd9db270c1b5e3bd161e8c8503c55ceabee709552'
+  file: contracts/interfaces/ISignatureValidator.sol
+  line: 6
+  has: bytes4 internal constant EIP1271_MAGIC_VALUE = 0x20c13b0b;
+  says: the magic value is the legacy one of isValidSignature(bytes,bytes)
+  for: [action, notes]
+- id: approved
+  source: '0xd9db270c1b5e3bd161e8c8503c55ceabee709552'
+  file: contracts/GnosisSafe.sol
+  line: 291
+  has: require(msg.sender == currentOwner || approvedHashes[currentOwner][dataHash] != 0, "GS025");
+  says: v == 1 accepts an owner that sends the transaction or approved the hash on-chain
+  for: [notes]
+- id: ethsign
+  source: '0xd9db270c1b5e3bd161e8c8503c55ceabee709552'
+  file: contracts/GnosisSafe.sol
+  line: 295
+  has: currentOwner = ecrecover(keccak256(abi.encodePacked(
+  says: v > 30 recovers an eth_sign signature with ecrecover
+  for: [evidence-1, notes]
+- id: ecdsa
+  source: '0xd9db270c1b5e3bd161e8c8503c55ceabee709552'
+  file: contracts/GnosisSafe.sol
+  line: 299
+  has: currentOwner = ecrecover(dataHash, v, r, s);
+  says: otherwise the owner is recovered with ecrecover from the transaction hash
+  for: [what, evidence-1, justification]
+- id: member
+  source: '0xd9db270c1b5e3bd161e8c8503c55ceabee709552'
+  file: contracts/GnosisSafe.sol
+  line: 301
+  has: require(currentOwner > lastOwner && owners[currentOwner] != address(0) && currentOwner != SENTINEL_OWNERS,
+    "GS026");
+  says: the recovered or named address only has to be an owner
+  for: [what, evidence-1, justification]
+- id: sel-legacy
+  selector: '0xd9db270c1b5e3bd161e8c8503c55ceabee709552'
+  fn: isValidSignature(bytes,bytes)
+  says: the singleton's code holds the legacy selector 0x20c13b0b
+  for: [action, notes]
+- id: sel-final
+  selector: '0xd9db270c1b5e3bd161e8c8503c55ceabee709552'
+  fn: isValidSignature(bytes32,bytes)
+  absent: true
+  says: the final ERC-1271 selector 0x1626ba7e is not in the singleton's code
+  for: [action, notes]
+- id: swap
+  source: '0xd9db270c1b5e3bd161e8c8503c55ceabee709552'
+  file: contracts/base/OwnerManager.sol
+  lines:
+  - 94
+  - 98
+  has: function swapOwner( address prevOwner, address oldOwner, address newOwner ) public authorized {
+  says: swapOwner replaces an owner and is authorized only
+  for: [action, justification]
+- id: selfauth
+  source: '0xd9db270c1b5e3bd161e8c8503c55ceabee709552'
+  file: contracts/common/SelfAuthorized.sol
+  line: 8
+  has: require(msg.sender == address(this), "GS031");
+  says: authorized means a call from the Safe itself
+  for: [action, justification]
+- id: threshold
+  call: "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"
+  fn: "getThreshold()(uint256)"
+  is: 2
+  says: "two owner approvals run a transaction"
+  for: [what, evidence-2, justification, action, notes]
+- id: owners
+  call: "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"
+  fn: "getOwners()(address[])"
+  is: ["0xc4129173cc4b2116d206d7748524c90b4b77f4d9", "0x19891541842162ad4311f14055e7221406213d67", "0xe2dac6420a94210f1f2a0fe612c1cb6268c9a5ca"]
+  says: "the three owners"
+  for: [what, evidence-2, justification, action, notes]
+- id: owner-1
+  code: "0xc4129173cc4b2116d206d7748524c90b4b77f4d9"
+  is: empty
+  says: "this owner has no code: a plain ECDSA key"
+  for: [what, evidence-2, justification, notes]
+- id: owner-2
+  code: "0x19891541842162ad4311f14055e7221406213d67"
+  is: contract
+  says: "this owner is itself a Safe"
+  for: [what, evidence-2, justification, notes]
+- id: owner-3
+  code: "0xe2dac6420a94210f1f2a0fe612c1cb6268c9a5ca"
+  is: empty
+  says: "this owner has no code: a plain ECDSA key"
+  for: [what, evidence-2, justification, notes]
+- id: owner-2-need
+  call: "0x19891541842162ad4311f14055e7221406213d67"
+  fn: "getThreshold()(uint256)"
+  is: 3
+  says: "the signatures that Safe needs"
+  for: [action, notes]
+- id: version
+  call: "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"
+  fn: "VERSION()(string)"
+  is: "1.3.0"
+  says: "the Safe runs version 1.3.0"
+  for: [notes]
+- id: singleton
+  storage: "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"
+  slot: "0x0"
+  is: "0x000000000000000000000000d9db270c1b5e3bd161e8c8503c55ceabee709552"
+  says: "slot 0 names the code the Safe runs, whose source is cited"
+  for: [proxy_of, upgradeable, evidence-1, notes]
+- id: nonce
+  call: "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"
+  fn: "nonce()(uint256)"
+  is: 203
+  says: "the Safe has run 203 transactions, so its owners act"
+  for: [action, notes]
+- id: no-modules
+  call: "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"
+  fn: "getModulesPaginated(address,uint256)(address[],address)"
+  args: ["0x0000000000000000000000000000000000000001", 50]
+  is: [[], "0x0000000000000000000000000000000000000001"]
+  says: "no module is enabled: nothing runs without the owners"
+  for: [what, action, notes]
+- id: no-guard
+  storage: "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"
+  slot: "0x4a204f620c8c5ccdca3fd54d003badd85ba500436a431f0cbda4f558c93c34c8"
+  is: 0
+  says: "no transaction guard is set"
+  for: [what, notes]
+- id: holds
+  call: "0xdc035d45d973e3ec169d2276ddab16f1e407384f"
+  fn: "balanceOf(address)(uint256)"
+  args: ["0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"]
+  is: 1374087720100000000000000
+  says: "the Safe holds 1,374,088 USDS"
+  for: [what, evidence-3]
+- id: taken
+  call: "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"
+  data: "0x6a761202000000000000000000000000dc035d45d973e3ec169d2276ddab16f1e407384f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001c00000000000000000000000000000000000000000000000000000000000000044a9059cbb000000000000000000000000000000000000000000000000000000000000dead0000000000000000000000000000000000000000000122f971cf1231407e400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008282e52feb7da6f533888a2d891e5a8360f4e00e3514770cad5b3e5e34c8b8dd543c25849034b5cbd067275d67b57422cf5fc3086dec5fb2e70dbe8cb8690673fb1c0ec114a27d14d54c990bc7f2012d01c6e3994fb090f0d7fe19fc544d013b63391bc33d3955f79b16c67bf4e86752efe94749dbe5f8340a310b40d69c611bdc921b000000000000000000000000000000000000000000000000000000000000"
+  from: "0x9999999999999999999999999999999999999999"
+  override:
+    "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c":
+      stateDiff:
+        "0xf777c942d9638e168169ed6af66b3ad72ff4bfc4b40b17add2d654bbbb303500": "0x0000000000000000000000000000000000000000000000000000000000000001"
+        "0x6b6c03202ca0c5ce5f3355faf32a61cc6b9ce1a897a6a51c44ef23b33919c3f1": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  is: "0x0000000000000000000000000000000000000000000000000000000000000001"
+  says: "with two test keys set as owners, their signatures send all of the USDS to a stranger"
+  for: [what, evidence-3, justification]
+- id: refused
+  call: "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"
+  data: "0x6a761202000000000000000000000000dc035d45d973e3ec169d2276ddab16f1e407384f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001c00000000000000000000000000000000000000000000000000000000000000044a9059cbb000000000000000000000000000000000000000000000000000000000000dead0000000000000000000000000000000000000000000122f971cf1231407e400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008282e52feb7da6f533888a2d891e5a8360f4e00e3514770cad5b3e5e34c8b8dd543c25849034b5cbd067275d67b57422cf5fc3086dec5fb2e70dbe8cb8690673fb1c0ec114a27d14d54c990bc7f2012d01c6e3994fb090f0d7fe19fc544d013b63391bc33d3955f79b16c67bf4e86752efe94749dbe5f8340a310b40d69c611bdc921b000000000000000000000000000000000000000000000000000000000000"
+  from: "0x9999999999999999999999999999999999999999"
+  reverts: true
+  says: "with the real owners the same call is refused"
+  for: [evidence-3, notes]
+- id: one-short
+  call: "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"
+  data: "0x6a761202000000000000000000000000dc035d45d973e3ec169d2276ddab16f1e407384f0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000014000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001c00000000000000000000000000000000000000000000000000000000000000044a9059cbb000000000000000000000000000000000000000000000000000000000000dead0000000000000000000000000000000000000000000122f971cf1231407e400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000008282e52feb7da6f533888a2d891e5a8360f4e00e3514770cad5b3e5e34c8b8dd543c25849034b5cbd067275d67b57422cf5fc3086dec5fb2e70dbe8cb8690673fb1c0ec114a27d14d54c990bc7f2012d01c6e3994fb090f0d7fe19fc544d013b63391bc33d3955f79b16c67bf4e86752efe94749dbe5f8340a310b40d69c611bdc921b000000000000000000000000000000000000000000000000000000000000"
+  from: "0x9999999999999999999999999999999999999999"
+  override:
+    "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c":
+      stateDiff:
+        "0xf777c942d9638e168169ed6af66b3ad72ff4bfc4b40b17add2d654bbbb303500": "0x0000000000000000000000000000000000000000000000000000000000000001"
+  reverts: true
+  says: "with one test key fewer among the owners it is refused too"
+  for: [evidence-3, notes]
+- id: swap-run
+  call: "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"
+  data: "0xe318b52b0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000c4129173cc4b2116d206d7748524c90b4b77f4d9000000000000000000000000ca11bde05977b3631167028862be2a173976ca11"
+  from: "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"
+  is: "0x"
+  says: "the Safe, on its owners' approval, can put a contract in an owner's place"
+  for: [justification, action, notes]
+- id: swap-stranger
+  call: "0x42ad911c75d25e21727e45eca2a9d999d5a7f94c"
+  data: "0xe318b52b0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000c4129173cc4b2116d206d7748524c90b4b77f4d9000000000000000000000000ca11bde05977b3631167028862be2a173976ca11"
+  from: "0x9999999999999999999999999999999999999999"
+  reverts: true
+  says: "nobody else can"
+  for: [action, notes]
+- id: who-paid
+  ref: "https://github.com/ethereum/pq-chain-analysis/blob/30186d36471fe76ff11c40c33bec2211969de880/safe-cards/whose/group-b3.md"
+  says: "who paid in and took out, and the owners' share of what it holds today"
+  for: [notes]
+- id: named-by
+  ref: "https://github.com/ethereum/pq-chain-analysis/blob/0fdfe091c515aceb389e43cb4a55b95e3a1b3bdc/money-owners/named-safes.md"
+  says: "the code of Sky's vote of May 2023 names this Safe as PullUp Labs' wallet"
+  for: [project, notes]
+sources:
+- who: "parithosh:01a25a43-beea, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: reported
+  rating: MEDIUM
+reviews: []
+related: []
+---
+
+## What happens
+
+This Safe runs any transaction that two of its three owners sign. Two owners are ECDSA keys, and one is itself a Safe. A quantum attacker who derives two of them can take all it holds, above all 1,374,088 USDS.
+
+## Evidence
+
+- [checkNSignatures](https://etherscan.io/address/0xd9db270c1b5e3bd161e8c8503c55ceabee709552#code) recovers each owner's signature with ECDSA and then asks only whether that address is an owner.
+- [This Safe](https://etherscan.io/address/0x42ad911c75d25e21727e45eca2a9d999d5a7f94c#readProxyContract) needs two of its three owners; two are keys and one is itself a Safe.
+- In a simulation, two test keys in the owners' places make the Safe send all its [USDS](https://etherscan.io/address/0xdc035d45d973e3ec169d2276ddab16f1e407384f?a=0x42ad911c75d25e21727e45eca2a9d999d5a7f94c) to a stranger; with its real owners it refuses the same call.
+
+## Reviewer notes
+
+### Mechanism
+
+execTransaction hashes the call with the Safe's nonce, has checkNSignatures count 2 valid owner approvals, then runs any call or delegatecall. An ordinary signature is recovered with ecrecover, and the address only has to be an owner; the owner's own account is never asked. A contract owner is asked through isValidSignature(bytes,bytes), but only when the submitter picks that form.
+
+Rating: the owners can fix it in place by swapping each key for a contract that checks a post-quantum signature. MEDIUM.
+
+### Checks
+
+- eth_getCode at block 26,740,000: 171 bytes
+- Safe proxy: slot 0 at block 26,740,000 holds the singleton 0xd9db270c1b5e3bd161e8c8503c55ceabee709552
+- not a proxy: a DELEGATECALL opcode or an upgrade selector is present; upgradeable left empty
+- owner() and admin() at block 26,740,000: no answer
+- Sourcify for 0x42ad911c75d25e21727e45eca2a9d999d5a7f94c: verified, name GnosisSafeProxy
+- Sourcify for 0xd9db270c1b5e3bd161e8c8503c55ceabee709552: verified, name GnosisSafe
+- value at block 26,740,000: 0.32 ETH + 2 priced tokens = $1,698,168
+- An owner that is itself a Safe is not needed for the attack: the plain keys are enough. Its own owners have to swap their keys too, or the owners replace it.
+- No module and no guard at the block, so no other key set moves the money.
+- What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: USDS $1.37M, SKY $324k.
+- The simulation writes test keys into the owner list and changes nothing else.
+- The code of Sky's vote of May 2023 names this Safe as PullUp Labs' wallet (named-by). It doesn't say whose all of the money is.
+- Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). The owner 0xc4129173 paid in $3k; the owners took out nothing. One former owner counts as owner. Of what it holds today, none is shown to be the owners'. The rest came from other accounts, the most from 0x3c5142f2 ($4.4M), 0x210cfcf5 ($4.4M), 0xfa22c2ac ($825k). Nothing shows whose that is.
+
+### Questions
+
+- Whose money is it: the owners' own, or deposits of other people? The chain does not show it. The rating does not depend on it, because the owners can change the signers.
+
+### History
+
+- 2027-01-01: filed for #6610, from the search of contracts by what they hold (#209).
