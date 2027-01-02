@@ -2,7 +2,7 @@
 id: myoft-f7b4358d-dvn-mint
 format: 2
 title: "Forged bridge messages mint TRUMP without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -130,23 +130,66 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0c79b0de9a33f198afe117a4697afa4c3e8a4e1/message-minters-below-38/MintersBelow38.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/routes.txt"
+  says: "every route read at block 26,740,000: its peer, verifier set, quorum keys and the delegate's keys"
+  for: [what, notes]
+- id: "peers-read-7590"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/peers.txt"
+  says: "what each peer is: burn-and-mint or an adapter, and what it holds"
+  for: [what, notes]
+- id: "home"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/README.md"
+  says: "where forged tokens can go: the originals locked at the other end, paid to whoever sends the token home"
+  for: [what, notes]
+- id: "home-solana"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/release.txt"
+  says: "Solana's store is an adapter (type 1) holding the escrow, accepts this token as its Ethereum peer, not paused, no rate limit"
+  for: [what, notes]
+- id: "safe-owners"
+  call: "0xb29ad9eaabd4a00c1ef28a1806f03957b5fcafd8"
+  fn: "getOwners()(address[])"
+  is: ["0x0cb72c1f6a36c225a7e2b21712e8853a4a1acc47", "0x5bc6aa6ad117a8b50abf9e1658971f5da1968c5c", "0x73e9c017ad37e2113e709d8070cc9e1b28180e1e", "0x771dcacb96024d1e55fd21fe8a8187aa7ec9e77e", "0xe67db04d7eff4e9ec282ed929632d4ff058112d7"]
+  says: "the Safe's owners"
+  for: [what, notes]
+- id: "owner-sent-5bc6"
+  nonce: "0x5bc6aa6ad117a8b50abf9e1658971f5da1968c5c"
+  min: 1
+  says: "transactions this owner has sent"
+  for: [what, notes]
+- id: "owner-sent-73e9"
+  nonce: "0x73e9c017ad37e2113e709d8070cc9e1b28180e1e"
+  min: 1
+  says: "transactions this owner has sent"
+  for: [what, notes]
+- id: "owner-sent-771d"
+  nonce: "0x771dcacb96024d1e55fd21fe8a8187aa7ec9e77e"
+  min: 1
+  says: "transactions this owner has sent"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Every fact and check re-ran at block 26,740,000: Solana and Base each need four keys (0x589dedbd 2, 0xd56e4eab 2); the Safe 0xb29ad9ea needs 3 of 5 owners, three of whom have sent transactions (nonces 1, 7, 16), so three keys switch the verifiers first; the Solana store is an adapter holding 24,238.676095 TRUMP, accepts this token as its peer for 30101, is not paused and has no rate limit; about $16,600, under $1 million so value.basis stays held; the Base peer burns and mints. MEDIUM holds."
+  claims: "9174ccc2f0e56ab4aab7f50de13b75386c268889a7b9972c0520a94ab91d8973"
 related: []
 ---
 
 ## What happens
 
-This contract is the LayerZero bridge of TRUMP: it mints TRUMP when a message from Solana says so. The message counts once two verifiers have signed it with ECDSA keys. A quantum attacker who recovers four keys mints TRUMP at will.
+TRUMP is a LayerZero token minted on a message from Solana or Base. Each route needs four forged verifier keys, or three keys of the Safe that sets them (3 of 5 owners), which can switch the verifiers first. Sent home to Solana, forged TRUMP releases the 24,238.68 TRUMP locked there.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0xf7b4358d2c6b05a1bb98c947a56df64b5d6e6754#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from Solana through once two verifiers have signed it.
+- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from Solana through once two verifiers' quorums sign it: four keys. [Its delegate](https://etherscan.io/address/0xb29ad9eaabd4a00c1ef28a1806f03957b5fcafd8), a Safe that needs 3 of 5 owners, may replace them.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0c79b0de9a33f198afe117a4697afa4c3e8a4e1/message-minters-below-38/run-1.txt), test keys in the verifiers' place mint 3.179 TRUMP, the whole supply here again; one verifier short, the message is refused.
 
 ## Reviewer notes
@@ -155,7 +198,9 @@ This contract is the LayerZero bridge of TRUMP: it mints TRUMP when a message fr
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 85.
 
-Peers are set for 2 chains; the run uses Solana. Who can change it: 0xb29ad9ea, a Safe that needs 3 of 5 owners, sets the verifiers.
+Routes and the fewest keys each needs (routes): Solana and Base, two required verifiers each, 0x589dedbd (2 signers) and 0xd56e4eab (2): four keys. Who can change it: 0xb29ad9ea, a Safe that needs 3 of 5 owners; three of its owners have sent transactions (nonces 1, 7 and 16), so three keys switch the verifiers first (switch; refused from another account).
+
+Where forged TRUMP can go: its store on Solana (6kfKnGubFEyX2GA1yrLS2RRbD1CBRnzVxSGepXMiR266) is an adapter (type 1) holding 24,238.676095 TRUMP in its escrow, accepts this token as its Ethereum peer for 30101, is not paused, has no rate limit, and the program's lz_receive pays an Adapter store from the escrow (home-solana). Its admin is 6cANSjymQoDWDbkVtjHFAfc3xWuwPy4jj2r9NyZi1wHp, also the program's upgrade authority. The Base peer burns and mints (peers-read-7590).
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -169,9 +214,14 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted the supply again; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Every mainnet LayerZero v2 chain id in LayerZero's list read for a peer at block 26,740,000 (routes): Solana and Base.
+- Fewest keys: 4 on each route; the switch: three keys of the Safe (3 of 5), fewer than any route needs.
+- Runs: Solana (run). Not run: a pause by the team.
+- Where forged TRUMP can go: its Solana store locks 24,238.676095 TRUMP and pays it on a message from here (home-solana).
+- What it is worth: about $16,600 at a market price that no feed here checks, under $1 million, so `value.basis` stays `held`. `value.usd` leaves it out, because our price list has no feed for it.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: confirmed by skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb (#7590): every open route read; the front gives the fewest forged keys by either path, the weakest route or switching the verifiers first (#7194), and where forged tokens can go.
