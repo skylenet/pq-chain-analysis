@@ -1,0 +1,262 @@
+{
+ "aeonoft": {
+  "30102": {
+   "peer": "0xfd77a1413898957adb02c3b10188c61427214bf1",
+   "token": "0x9a66216acdff4709c8ca9c84f3d0031421cf3472",
+   "self": false,
+   "code_len": 17702,
+   "symbol": "AEONTEST",
+   "decimals": 8,
+   "total_supply": 100000000000000000,
+   "peer_balance": 1000000200000000,
+   "local_supply": null
+  },
+  "30184": {
+   "peer": "0xa46818964e4fe610f377fa46546e9f595201a849",
+   "token": "0xa46818964e4fe610f377fa46546e9f595201a849",
+   "self": true,
+   "code_len": 20670,
+   "symbol": "AEONTEST",
+   "decimals": 8,
+   "total_supply": 1000000012345600,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ },
+ "cethremoteoft": {
+  "30416": {
+   "peer": "0x53b91b8fc9948c947be42784155a32d78302ffff",
+   "token": "0x2b2d67b6524f2b51497d39b122c3f847ec5ee161",
+   "self": false,
+   "code_len": 10981,
+   "symbol": "cETH",
+   "decimals": 18,
+   "total_supply": 1222000000000000000000,
+   "peer_balance": 222000000000000000000,
+   "local_supply": null
+  }
+ },
+ "creatorshareoft": {
+  "30184": {
+   "peer": "0xe7e44b29e966e3f77ef491fef0f663573fd74626",
+   "token": "0xe7e44b29e966e3f77ef491fef0f663573fd74626",
+   "self": true,
+   "code_len": 24147,
+   "symbol": "\u25a0AKITA",
+   "decimals": 18,
+   "total_supply": 4145655299615045866278930,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ },
+ "fusddirect": {
+  "30110": {
+   "peer": "0x45ca451066e9c9d8434cc1f11588ef34d70f11e7",
+   "token": "0x45ca451066e9c9d8434cc1f11588ef34d70f11e7",
+   "self": true,
+   "code_len": 1111,
+   "symbol": "fUSD",
+   "decimals": 6,
+   "total_supply": 4000001,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ },
+ "gomeoft": {
+  "30110": {
+   "peer": "0xa9ad92b1116cc8dfc8f3fc0f7bdc27f00bfacbfe",
+   "token": "0xa9ad92b1116cc8dfc8f3fc0f7bdc27f00bfacbfe",
+   "self": true,
+   "code_len": 10848,
+   "symbol": "GOME",
+   "decimals": 18,
+   "total_supply": 0,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30184": {
+   "peer": "0xa9ad92b1116cc8dfc8f3fc0f7bdc27f00bfacbfe",
+   "token": "0xa9ad92b1116cc8dfc8f3fc0f7bdc27f00bfacbfe",
+   "self": true,
+   "code_len": 10848,
+   "symbol": "GOME",
+   "decimals": 18,
+   "total_supply": 0,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ },
+ "omnidragon": {
+  "30102": {
+   "peer": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "token": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "self": true,
+   "code_len": 15891,
+   "symbol": "DRAGON",
+   "decimals": 18,
+   "total_supply": 69000000000000000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30106": {
+   "peer": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "token": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "self": true,
+   "code_len": 15891,
+   "symbol": "DRAGON",
+   "decimals": 18,
+   "total_supply": 69000000000000000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30110": {
+   "peer": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "token": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "self": true,
+   "code_len": 15891,
+   "symbol": "DRAGON",
+   "decimals": 18,
+   "total_supply": 69000000000000000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30184": {
+   "peer": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "token": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "self": true,
+   "code_len": 15891,
+   "symbol": "DRAGON",
+   "decimals": 18,
+   "total_supply": 207420000000000000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30320": {
+   "peer": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "token": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "self": true,
+   "code_len": 15891,
+   "symbol": "DRAGON",
+   "decimals": 18,
+   "total_supply": 0,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30332": {
+   "peer": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "token": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "self": true,
+   "code_len": 15891,
+   "symbol": "DRAGON",
+   "decimals": 18,
+   "total_supply": 69000000000000000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30367": {
+   "peer": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "token": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "self": true,
+   "code_len": 15891,
+   "symbol": "DRAGON",
+   "decimals": 18,
+   "total_supply": 69000000000000000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30390": {
+   "peer": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "token": "0x69ccc6724ee86868986c8605f286895ce7777777",
+   "self": true,
+   "code_len": 15891,
+   "symbol": "DRAGON",
+   "decimals": 18,
+   "total_supply": 69000000000000000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ },
+ "onemoneymintburnoftadapter": {
+  "30461": {
+   "peer": "0x8881afba11d1e535055dc9425b077d7eafe088a8",
+   "token": "0x8881afba11d1e535055dc9425b077d7eafe088a8",
+   "self": true,
+   "code_len": 720,
+   "symbol": "1MNT",
+   "decimals": 6,
+   "total_supply": 835179247,
+   "peer_balance": 835179247,
+   "local_supply": null
+  }
+ },
+ "sefosoft": {
+  "30184": {
+   "peer": "0xb984cddb5ed31e9e30b033726cd6602e87a6279f",
+   "token": "0xb984cddb5ed31e9e30b033726cd6602e87a6279f",
+   "self": true,
+   "code_len": 12516,
+   "symbol": "SEFOS",
+   "decimals": 18,
+   "total_supply": 999799000000000000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ },
+ "shareoft": {
+  "30110": {
+   "peer": "0xf9aea09a593f83829db2fd487ea847da8c64e4a0",
+   "token": "0xf9aea09a593f83829db2fd487ea847da8c64e4a0",
+   "self": true,
+   "code_len": 1141,
+   "symbol": "vShare",
+   "decimals": 18,
+   "total_supply": 9080000000000000,
+   "peer_balance": 0,
+   "local_supply": null
+  },
+  "30367": {
+   "peer": "0xa1c3fb3f648b0c143d0bc5957c894766d9c9e434",
+   "token": "0xe1591c74e3bafae0a34f740bb49f412f2e9fbc19",
+   "self": false,
+   "code_len": 1141,
+   "symbol": "s",
+   "decimals": 18,
+   "total_supply": 483102000000000000,
+   "peer_balance": 463102000000000000,
+   "local_supply": null
+  }
+ },
+ "vaulttoken": {
+  "30184": {
+   "peer": "0x972d1c6c86907e404e204ba360fdb8d4dae8c7ac",
+   "token": "0x972d1c6c86907e404e204ba360fdb8d4dae8c7ac",
+   "self": true,
+   "code_len": 965,
+   "symbol": "zvWETH",
+   "decimals": 18,
+   "total_supply": 2912442335246443,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ },
+ "wbtcoft": {
+  "30500": {
+   "chain": "starknet",
+   "chainType": "starknet",
+   "peer": "0xf28e73c30b44ebe59ca738847deb129d3166920d"
+  }
+ },
+ "zeitfishareoft": {
+  "30109": {
+   "peer": "0x8f389ac2373bd42d17dfe62bb9410f9196de3ac4",
+   "token": "0x06256a076fb7231969eb34fa6780f0b41e5adeae",
+   "self": false,
+   "code_len": 9771,
+   "symbol": "MULTI",
+   "decimals": 18,
+   "total_supply": 15230000199999989504,
+   "peer_balance": 0,
+   "local_supply": null
+  }
+ }
+}
