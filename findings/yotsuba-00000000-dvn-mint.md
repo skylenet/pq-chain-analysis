@@ -2,7 +2,7 @@
 id: yotsuba-00000000-dvn-mint
 format: 2
 title: "Forged bridge messages mint YOTSUBA without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -175,7 +175,13 @@ sources:
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "parithosh:01a25a43-beea, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Read in full with its verified source: the contract adds nothing to LayerZero's OFT, and line 85 mints the amount of a delivered message. One verifier with quorum 2 and one of two optional, the cheaper with quorum 1: three keys; a plain-key delegate can set the verifiers. The fork run mints the supply again and refuses one verifier short. The Solana escrow's 42,650,412.977673 equals the supply here, as it must."
+  claims: "df5712be612ad0eb27299d5bb27a0cc624db5e8d63dd353ec3c4983b4110b882"
 related: []
 ---
 
@@ -225,3 +231,4 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
 - 2027-01-02: front corrected: three forged verifier keys on the route from Solana, or one forged key of the delegate 0xd2039026, which can switch the verifiers first; names the 42.65 million YOTSUBA locked on Solana (#7194, #7302, #7528).
+- 2027-01-02: confirmed (#7546).

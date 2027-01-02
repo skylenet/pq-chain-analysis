@@ -2,7 +2,7 @@
 id: myoft-bc913060-dvn-mint
 format: 2
 title: "Forged bridge messages mint TU without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -163,7 +163,13 @@ sources:
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "parithosh:01a25a43-beea, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Read in full with its verified source: the contract adds nothing to LayerZero's OFT but four shared decimals, and line 85 mints the amount of a delivered message. One verifier, quorum 2; a plain-key delegate can set the verifiers. The fork run mints the supply again and refuses one verifier short. I read the 120,041,699,416,504.3414 TU in the contract on BNB Chain again, and that it takes messages from here."
+  claims: "d927d0adc3b833176af3f718b28bf9f3a73357b95241c40834511759aa8d63fa"
 related: []
 ---
 
@@ -213,3 +219,4 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
 - 2027-01-02: front corrected: two forged verifier keys on the route from BNB Chain, or one forged key of the delegate 0xf9b6e6ae, which can switch the verifiers first; names the 120.0 trillion TU locked on BNB Chain (#7194, #7302, #7528).
+- 2027-01-02: confirmed (#7546).
