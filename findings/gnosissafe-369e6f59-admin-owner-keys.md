@@ -749,6 +749,95 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c39599b59f80282f3c6f8a38dd689b0c9ccd0af9/token-controllers/code/README.md"
   says: "the supply, its price at the block's time, and the path"
   for: [notes]
+- id: nine-key-1-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x0376a5b564706b64eeaad0128a167c0123843281b9870eedeb42baaf1f5b97ae000000000000000000000000000000000000000000000000000000000000001b95acd3f5b4d379590ba335f26d1b3c994c333233071724e5d640a1361386c372746c1844c7e1a5e6af3a4b167ee1eca12fe3f2b17c21f4fa15609e593d42d338"
+  is: "0x00000000000000000000000017919fac7024d5b770322e5cb81607d247654116"
+  says: "an owner's signature in a transaction the nine-key Safe ran, 0x4c7db2cd, shows its key"
+  for: [what, notes]
+- id: nine-key-2-sent
+  nonce: "0x34c37613e1680efd9e203c979658e1d058b4b2bc"
+  min: 1
+  says: "an owner of the nine-key Safe that has sent transactions, so its public key is known"
+  for: [what, notes]
+- id: nine-key-3-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x651e33d08af8f28de9887bb6f04d3dc7394beadbb21d4b74df6d482c5b818780000000000000000000000000000000000000000000000000000000000000001bf5e929b2607d17d06d06393509938fd4acae7172a26484d4294c8e053b7d8e8d2978aea656c40c49e5b0655e4131160c377efadaec1f3a00e484eb8595a5e4c4"
+  is: "0x00000000000000000000000072ff26d9517324eefa89a48b75c5df41132c4f54"
+  says: "an owner's signature in a transaction the nine-key Safe ran, 0x636dac38, shows its key"
+  for: [what, notes]
+- id: nine-key-5-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x000084a634b49261a83fc81e18b1d8e6c1aa35ab0bc61a2ecbd11d4306df074e000000000000000000000000000000000000000000000000000000000000001c8511aaadf78a4ca7a945181eb51f031789f76a0db51527e6da55c3fc23922fcd7b1b8432c7fc06fc751e3b07dffceda593dbb82a4b9e5dbf722447936aa92770"
+  is: "0x000000000000000000000000ed732deb32034e603beeeda84605dabb8933594b"
+  says: "an owner's signature in a transaction the nine-key Safe ran, 0x3d25de95, shows its key"
+  for: [what, notes]
+- id: nine-key-6-sent
+  nonce: "0x97b4a6e0471a7c5906ff1cc2a5970ed569b04815"
+  min: 1
+  says: "an owner of the nine-key Safe that has sent transactions, so its public key is known"
+  for: [what, notes]
+- id: nine-key-7-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x651e33d08af8f28de9887bb6f04d3dc7394beadbb21d4b74df6d482c5b818780000000000000000000000000000000000000000000000000000000000000001ca096c69c61e6e7c39a90a7a86de7e9243561a2ee5ee82d647049327871e99e97157a0ed4547d3a7c97605609de3730d953f3e61c731879393747ea46abda4f13"
+  is: "0x00000000000000000000000065c4799061c0d1e3e87addb65b02e92a558f842f"
+  says: "an owner's signature in a transaction the nine-key Safe ran, 0x636dac38, shows its key"
+  for: [what, notes]
+- id: nine-key-8-sent
+  nonce: "0xe37756beddc89e94a8d557fd5b95a4d2a57e9d60"
+  min: 1
+  says: "an owner of the nine-key Safe that has sent transactions, so its public key is known"
+  for: [what, notes]
+- id: nine-key-9-sent
+  nonce: "0x8ffcf07a59631f0578f3e84b51c48cf0deadcd95"
+  min: 1
+  says: "an owner of the nine-key Safe that has sent transactions, so its public key is known"
+  for: [what, notes]
+- id: nine-key-10-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x651e33d08af8f28de9887bb6f04d3dc7394beadbb21d4b74df6d482c5b818780000000000000000000000000000000000000000000000000000000000000001bed5e68e17a5de53e7c785cab5dc39913225a8a7c04d3ec7d79b64ed397821a460b6a8271b04f6421c1964c75bd998bcc3614611f08e6d4fce0bbfab31b493699"
+  is: "0x000000000000000000000000af4d94cd299211de542530399290877e2c85f061"
+  says: "an owner's signature in a transaction the nine-key Safe ran, 0x636dac38, shows its key"
+  for: [what, notes]
+- id: nine-key-11-sent
+  nonce: "0xe8f09a9d42aea0a3b393ad06f25cf512ea51707e"
+  min: 1
+  says: "an owner of the nine-key Safe that has sent transactions, so its public key is known"
+  for: [what, notes]
+- id: nine-key-12-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x651e33d08af8f28de9887bb6f04d3dc7394beadbb21d4b74df6d482c5b818780000000000000000000000000000000000000000000000000000000000000001b3d7d52e2c5ab6f3f9fce35fecd65fa6a95b7f8c7e50e79a0d810a52fe9429d3f5a6cff25c960461592d5a1531d4ad2ecd1dad01cf59235781b11ef6d3d79b0fa"
+  is: "0x0000000000000000000000006a662c5ddce0b76bd081b8a4ec3a4f8a671b0b1f"
+  says: "an owner's signature in a transaction the nine-key Safe ran, 0x636dac38, shows its key"
+  for: [what, notes]
+- id: nine-key-13-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x56c2153261d64a5a7f2b27ffaf126ab072307d902cdb430dfb0fcc85217419a7000000000000000000000000000000000000000000000000000000000000001c5be367b0bbb4658fdd207e48583289fd87bc3926ab18134a7ed89f01f7e7a0c05e28251a82a07701a63d19a67b5aee5fa33fbde269e47ed33c9bba947fac7723"
+  is: "0x00000000000000000000000033e816008e7bc7798a73d0eaa640cc24f34d1626"
+  says: "an owner's signature in a transaction the nine-key Safe ran, 0x4c7db2cd, shows its key"
+  for: [what, notes]
+- id: three-key-1-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x5ef1674f1d97bd883a3929a8332d413c09baae5207db6b6755d02f72beb73e8a000000000000000000000000000000000000000000000000000000000000001c705b63c648b41d347a2893fe49ef70f29a26b2176f66c7abc120138ba264ef2e1bb65e8c654dbf0b4278e0df953cc53f4d76ae99cdbe532bddd8fb66d44ff5fc"
+  is: "0x000000000000000000000000ae4aba6838d4622af1ad024eb351ea4d4fde22b3"
+  says: "an owner's signature in a transaction the three-key Safe ran, 0xf5cdad33, shows its key"
+  for: [what, notes]
+- id: three-key-2-sent
+  nonce: "0x9229c290f60f303884073f28eb8e81f9b82506d5"
+  min: 1
+  says: "an owner of the three-key Safe that has sent transactions, so its public key is known"
+  for: [what, notes]
+- id: three-key-4-sent
+  nonce: "0xc5280e368648b0e192b355c7d8330593ba7af700"
+  min: 1
+  says: "an owner of the three-key Safe that has sent transactions, so its public key is known"
+  for: [what, notes]
+- id: three-key-5-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0xc32ac046ffab8cec6f0662ddc61c215c6a163ef8947791bbeff765a906537e3b000000000000000000000000000000000000000000000000000000000000001bbd2496de36a10ae92b3d37d2cbcb305d33d6b3408521005a605917e1a1541bd424f598ff4fcb8676f31f6da2f769c513d6079b485289b925deffe6357404de7e"
+  is: "0x00000000000000000000000010d6ce86113d00ccf071d02c5289e420a14c963f"
+  says: "an owner's signature in a transaction the three-key Safe ran, 0x4dc0d2af, shows its key"
+  for: [what, notes]
 sources:
 - who: "parithosh:01a25a43-beea, Claude"
   date: 2026-12-30
