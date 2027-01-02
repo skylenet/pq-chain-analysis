@@ -2,7 +2,7 @@
 id: safe-9eb81629-owner-ecdsa-keys
 format: 2
 title: "Five forged owner keys can empty this 5-of-9 Safe"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Five forged owner keys move all it holds; its owners can swap in post-quantum signer contracts."
 category: quantum-exposure
@@ -321,7 +321,13 @@ sources:
   by: ai-assisted
   verdict: reported
   rating: MEDIUM
-reviews: []
+reviews:
+- who: "CPerezz:census-01a28342-ConfirmB, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Nine code checks (owner-1 to owner-9, empty code) pass; eight of nine exposed (seven nonces, owner 8's signature recovers); shared-keys sentence and whose note hold; value $2,511,258 = tool."
+  claims: "a20f544b5419fcecb9aef3be19472fd325d1c37e471af2d52bc422ba6ea1c392"
 related: [safe-95b521b4-owner-ecdsa-keys]
 ---
 
