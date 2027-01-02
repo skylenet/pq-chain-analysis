@@ -2,7 +2,7 @@
 id: bsuoft-5243c496-dvn-mint
 format: 2
 title: "Forged bridge messages mint BSU without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -158,12 +158,38 @@ checks:
   reverts: true
   says: "from another account it refuses"
   for: [notes]
+- id: "pause-stops"
+  source: "0x5243c4961917c33d71f1c1765f2e87e9def2f741"
+  file: "contracts/BsuOFT.sol"
+  line: 104
+  has: 'require(!paused(), "BSU: token transfer while paused");'
+  says: "a paused token mints and moves nothing"
+  for: [notes]
+- id: "pause-who"
+  source: "0x5243c4961917c33d71f1c1765f2e87e9def2f741"
+  file: "contracts/BsuOFT.sol"
+  line: 95
+  has: "function pause() external onlyOwner"
+  says: "its owner can pause it"
+  for: [notes]
+- id: "paused-now"
+  call: "0x5243c4961917c33d71f1c1765f2e87e9def2f741"
+  fn: "paused()(bool)"
+  is: false
+  says: "it is not paused at the block"
+  for: [notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "parithosh:01a25a43-beea, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Read in full with its verified source: OFT line 85 mints the amount of a delivered message; one verifier with quorum 2 on the BNB Chain route, and a plain-key delegate that can set the verifiers, both read at the block. The fork run shows two forged keys mint and one verifier short is refused. I read the 28.000000388872845037 BSU and the token's pause on BNB Chain again. The owner's pause here is now named in the notes."
+  claims: "3099fad679d5f7bd768cbf4c14554f5238c61f4c8d698889d2f40867470b7696"
 related: ["bsuoft-5243c496-signed-shortcut-lost"]
 ---
 
@@ -189,7 +215,7 @@ A shorter way in: one forged key of that account switches the verifiers first (s
 
 Where forged BSU can go: the contract on BNB Chain locks 28.000000388872845037 BSU and pays it out on a genuine message from here once the BSU token is unpaused (home-lock). The token is paused today; its owner Safe 0x625248f6 (3 of 4) can unpause it, and the lockbox owner Safe 0x9a7517af (3 of 4, same owners) can clear its route back.
 
-Guards: no pause, cap or rate limit on the bridge mint; the team can clear a route with setPeer (route-close).
+Guards: the owner 0x4a35fcb4 can pause this token, which stops every mint and transfer (pause-stops, pause-who); it isn't paused (paused-now). He can freeze accounts and clear a route with setPeer (route-close). There is no cap or rate limit. One forged key of that owner undoes a pause.
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -204,8 +230,8 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - `value.usd` is what the contract itself holds. The run minted 1,000 new tokens, the supply here being 0; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
 - Routes read at block 26,740,000: BNB Chain, Klaytn, Base and Story need two keys; Sui six. The fewest is two (peer, verifiers, quorum-589dedbd); the delegate 0x4a35fcb4 needs one key (delegate, switch).
-- Not run: a pause by the team.
-- Where forged BSU can go: the contract on BNB Chain locks 28.000000388872845037 BSU and pays it out when BSU is sent home once the BSU token is unpaused (home-lock, run on 2 January 2027). The token is paused today; its owner Safe 0x625248f6 (3 of 4) can unpause it, and the lockbox owner Safe 0x9a7517af (3 of 4) can clear its route back.
+- Not run: a pause.
+- The payout on BNB Chain was run on 2 January 2027 with the pause lifted (home-lock).
 - Closing the route: 0x4a35fcb4 can clear it in one call (route-owner, route-close).
 
 ### History
@@ -213,3 +239,4 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
 - 2027-01-02: front corrected: two forged verifier keys on the route from BNB Chain, or one forged key of the delegate 0x4a35fcb4, which can switch the verifiers first; names the 28.000 BSU locked on BNB Chain, paused today (#7194, #7302, #7528).
+- 2027-01-02: confirmed; the notes said that nothing can pause the mint, and the owner can (#7546).
