@@ -2,7 +2,7 @@
 id: gnosissafe-60e0cf4b-owner-ecdsa-keys
 format: 2
 title: "One forged owner key can empty this 1-of-1 Safe"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "One forged owner key moves all it holds; its owner can swap in post-quantum signer contracts."
 category: quantum-exposure
@@ -220,7 +220,13 @@ sources:
   by: ai-assisted
   verdict: reported
   rating: MEDIUM
-reviews: []
+reviews:
+- who: "CPerezz:census-01a28342-ConfirmA, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: 1-of-1 Safe: the owner is a plain key with nonce 234; value $1,770,003 equals the tool; mixed holds (owners 88-94%, about $160k from other accounts untied); run checks pass."
+  claims: "57f1b5cc153385fabe8d95be3920cc34b76e2434fdef4b0e81024484cc7a2195"
 related: []
 ---
 

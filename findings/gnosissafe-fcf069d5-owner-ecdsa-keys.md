@@ -2,7 +2,7 @@
 id: gnosissafe-fcf069d5-owner-ecdsa-keys
 format: 2
 title: "Three forged owner keys can empty this 3-of-7 Safe"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Three forged owner keys move all it holds; its owners can swap in post-quantum signer contracts."
 category: quantum-exposure
@@ -287,7 +287,13 @@ sources:
   by: ai-assisted
   verdict: reported
   rating: MEDIUM
-reviews: []
+reviews:
+- who: "CPerezz:census-01a28342-ConfirmB, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: 3 of 7, all seven code-empty; five exposed (nonces on owners 5 and 7, ecrecover on 3, 4 and 6), at least the three needed; value $1,724,091 = tool; owners' 71-83%, rest untied: mixed fits."
+  claims: "dacdce0c54993a5a4496b2119b97de35df1074abc6c3559d83a6a6f7dd203dd5"
 related: []
 ---
 

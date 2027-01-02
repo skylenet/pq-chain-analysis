@@ -2,7 +2,7 @@
 id: safeproxy-fdf31ed0-owner-ecdsa-keys
 format: 2
 title: "Two forged owner keys can empty this 2-of-3 Safe"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Two forged owner keys move all it holds; its owners can swap in post-quantum signer contracts."
 category: quantum-exposure
@@ -257,7 +257,13 @@ sources:
   by: ai-assisted
   verdict: reported
   rating: MEDIUM
-reviews: []
+reviews:
+- who: "CPerezz:census-01a28342-StampD, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Safe 1.5.0, 2 of 3 plain keys, all three with nonce above 0; owners' share 3.6%, 2.0%, 2.0% with $2.0M untied, so mixed holds; value.usd equals the tool."
+  claims: "95e105949ef08a48a104a082285e4b367aba092faab13e2729e91efa7e4eef5d"
 related: []
 ---
 
