@@ -2,7 +2,7 @@
 id: safe-a0526349-owner-ecdsa-keys
 format: 2
 title: "Four forged owner keys can empty this 4-of-7 Safe"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Four forged owner keys move all it holds; its owners can swap in post-quantum signer contracts."
 category: quantum-exposure
@@ -299,7 +299,13 @@ sources:
   by: ai-assisted
   verdict: reported
   rating: MEDIUM
-reviews: []
+reviews:
+- who: "CPerezz:census-01a28342-ConfirmA, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Four owner keys are now backed: nonces of 0x519d04b3, 0xd8da6bf2 and 0xdf8adc09, and an ecrecover call returning 0xc836f655; the decimals note is added; $0 value, whose and the Safe checks pass."
+  claims: "341a168738a50580ecd038cf93e430db90accbe1066145035be707d103340730"
 related: []
 ---
 
