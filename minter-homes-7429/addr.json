@@ -1,0 +1,22 @@
+{
+  "cards": {
+    "linda-039d2e8f-dvn-mint": {"token": "LINDA", "eth_app": "0x039d2e8f097331278bd6c1415d839310e0d5ece4", "eth_token": "0x039d2e8f097331278bd6c1415d839310e0d5ece4", "eid": 30183},
+    "techoft-835f2eb9-dvn-mint": {"token": "TECH", "eth_app": "0x835f2eb9b3dd2913f59019bfbc7b61a12ef96cd6", "eth_token": "0x835f2eb9b3dd2913f59019bfbc7b61a12ef96cd6", "eid": 30106},
+    "testcrosstoken-7bbcf1b6-dvn-mint": {"token": "PRFI", "eth_app": "0x7bbcf1b600565ae023a1806ef637af4739de3255", "eth_token": "0x7bbcf1b600565ae023a1806ef637af4739de3255", "eid": 30110},
+    "twinbridgeadapter-932e9a0c-dvn-mint": {"token": "COLt", "eth_app": "0x932e9a0c0a1e8356cc96e01084245bfa348293f1", "eth_token": "0xf016413834e6d1a14f3d628b11d6ef725a6bdbdd", "eid": 30109}
+  },
+  "peers": [
+    {"card": "linda-039d2e8f-dvn-mint", "chain": "linea", "eid": 30183, "rpc": "https://linea-rpc.publicnode.com", "peer": "0xf2dd6dd5410f15e0e7b5cfff6a655d70484e3099"},
+    {"card": "techoft-835f2eb9-dvn-mint", "chain": "avalanche", "eid": 30106, "rpc": "https://avalanche-c-chain-rpc.publicnode.com", "peer": "0xe9a3b326c5b06fa848b11e07080c3ac926fbe787"},
+    {"card": "techoft-835f2eb9-dvn-mint", "chain": "arbitrum", "eid": 30110, "rpc": "https://arbitrum-one-rpc.publicnode.com", "peer": "0x488ef48ff9d803087cc96b347fc250244a9e8260"},
+    {"card": "techoft-835f2eb9-dvn-mint", "chain": "mantle", "eid": 30181, "rpc": "https://mantle-rpc.publicnode.com", "peer": "0xc752f7ceffd8a52e541b256d2c73e65f8bac60c7"},
+    {"card": "techoft-835f2eb9-dvn-mint", "chain": "base", "eid": 30184, "rpc": "https://base-rpc.publicnode.com", "peer": "0xe9a3b326c5b06fa848b11e07080c3ac926fbe787"},
+    {"card": "testcrosstoken-7bbcf1b6-dvn-mint", "chain": "arbitrum", "eid": 30110, "rpc": "https://arbitrum-one-rpc.publicnode.com", "peer": "0x7bbcf1b600565ae023a1806ef637af4739de3255"},
+    {"card": "testcrosstoken-7bbcf1b6-dvn-mint", "chain": "base", "eid": 30184, "rpc": "https://base-rpc.publicnode.com", "peer": "0x7bbcf1b600565ae023a1806ef637af4739de3255"},
+    {"card": "testcrosstoken-7bbcf1b6-dvn-mint", "chain": "xdc", "eid": 30365, "rpc": "https://rpc.xinfin.network", "peer": "0x81b244d0be055ef3bef1b09b7826cc2b108b2cbd"},
+    {"card": "testcrosstoken-7bbcf1b6-dvn-mint", "chain": "hyperliquid", "eid": 30367, "rpc": "https://rpc.hyperliquid.xyz/evm", "peer": "0x7bbcf1b600565ae023a1806ef637af4739de3255"},
+    {"card": "twinbridgeadapter-932e9a0c-dvn-mint", "chain": "polygon", "eid": 30109, "rpc": "https://polygon-bor-rpc.publicnode.com", "peer": "0x8de321951074d8e3e42bd8f82f93901ad94618e1"},
+    {"card": "twinbridgeadapter-932e9a0c-dvn-mint", "chain": "arbitrum", "eid": 30110, "rpc": "https://arbitrum-one-rpc.publicnode.com", "peer": "0xe9c1ed112c6eb25020996ccc0b8bef1102dd9221"},
+    {"card": "twinbridgeadapter-932e9a0c-dvn-mint", "chain": "base", "eid": 30184, "rpc": "https://base-rpc.publicnode.com", "peer": "0xb560fc4f5b550f798f29f74d47484af8cf9947b4"}
+  ]
+}
