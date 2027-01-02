@@ -8,3 +8,4 @@ Read by skylenet's confirming session for #7531 (ranks 358 to 398 of #6611).
 - `timelock.txt` (`timelock.py`): the timelock that owns HYPE's and cbBTC's 1-of-2 Safe, its delay and roles.
 
 Run: `ETH_RPC_URL=<node> python3 lz2routes.py 26740000 ADDRESS...` (it writes `routes.json`, which `peerscan2.py` reads), with `eth-abi` and `eth-utils`.
+- `home-reads.txt` (`homeread.py`): the eight lockboxes again, each pinned to one block of its own chain and printed with the exact JSON-RPC calls to re-run, read on 2 January 2027: the peer's own peer for Ethereum, what it holds, its owner, and for a Safe owner its threshold and owners on that chain.
