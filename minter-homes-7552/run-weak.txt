@@ -1,0 +1,45 @@
+
+Ran 2 tests for Weak7552.t.sol:Weak7552
+[PASS] test_194f360d_sonic() (gas: 1575551)
+Logs:
+  supply, whole tokens: 11775046
+  held, whole tokens: 0
+  required: 2
+  optional needed: 0
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+  one verifier short: refused
+  held, whole tokens: 0
+  required: 2
+  optional needed: 0
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+    DVN forged: 0x8FafAE7Dd957044088b3d0F67359C327c6200d18
+      quorum: 2
+  signer keys forged: 2
+  every verifier forged from keys: 1
+  forger got, whole tokens: 11775046
+  RAW GOT: 11775046257338000000000000
+  supply grew, raw: 11775046257338000000000000
+
+[PASS] test_57558cb8_botanix() (gas: 1156335)
+Logs:
+  supply, whole tokens: 43
+  held, whole tokens: 0
+  required: 1
+  optional needed: 0
+  one verifier short: refused
+  held, whole tokens: 0
+  required: 1
+  optional needed: 0
+    DVN forged: 0x38654142F5E672Ae86a1b21523AAfC765E6A1e08
+      quorum: 2
+  signer keys forged: 2
+  every verifier forged from keys: 1
+  forger got, whole tokens: 43
+  RAW GOT: 43439470000000000000
+  supply grew, raw: 43439470000000000000
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 80.18s (72.57s CPU time)
+
+Ran 1 test suite in 80.18s (80.18s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

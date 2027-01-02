@@ -1,0 +1,12 @@
+glvtoken-oft-3c218941 30110 balance slot 0x59150d42864a83efb6c5ff6c907f83f5a83816885f064edb3dac17c423cae03c amount 1286.536033 fee ETH 0.001001445219737889 SENT
+gblueshareoft-afd518bf 30324 balance slot 0x59150d42864a83efb6c5ff6c907f83f5a83816885f064edb3dac17c423cae03c amount 0.939028 fee ETH 0.000222064740068514 SENT
+mellowoft-e42215bd 30388 balance slot 0x59150d42864a83efb6c5ff6c907f83f5a83816885f064edb3dac17c423cae03c amount 14607513.865395 fee ETH 0.000327538911657921 SENT
+yieldxyzshareoft-4213afaa 30184 balance slot 0x59150d42864a83efb6c5ff6c907f83f5a83816885f064edb3dac17c423cae03c amount 1053007.706634 fee ETH 0.000985152420743722 SENT
+yieldxyzshareoft-774cb773 30184 balance slot 0x59150d42864a83efb6c5ff6c907f83f5a83816885f064edb3dac17c423cae03c amount 1513355.397975 fee ETH 0.000985152420743722 SENT
+ainti-686c5961 30168 quote without options refused {'code': 3, 'message': 'execution reverted', 'data': '0x6592671c0000000000000000000000000000000000000000000000000000000000000000'}
+ainti-686c5961 30168 balance slot 0x59150d42864a83efb6c5ff6c907f83f5a83816885f064edb3dac17c423cae03c amount 159145.128663 fee ETH 0.000507117990391542 SENT
+honk-6612c68a 30168 balance slot 0x59150d42864a83efb6c5ff6c907f83f5a83816885f064edb3dac17c423cae03c amount 871229.0 fee ETH 0.000721245897970672 SENT
+# LISTA caps each transfer home (TransferLimiterV2: 200,000 per transfer, 400,000 per address a day, 8,000,000 a day): the whole supply is refused (0x3525bb0b, TransferLimitExceeded), the largest single transfer passes, one more unit is refused
+listaoftv2-11632069 30102 balance slot 0x898d0c6feb70cecf8374794c4f0b3b142e02dfb9dcec1fcf8491edf22b8df0f7 amount 2000451.082465 fee ETH 0.000997133122596382 ('refused', {'code': 3, 'message': 'execution reverted', 'data': '0x3525bb0b'})
+listaoftv2-11632069 30102 balance slot 0x898d0c6feb70cecf8374794c4f0b3b142e02dfb9dcec1fcf8491edf22b8df0f7 amount 200000.0 fee ETH 0.000997133122596382 SENT
+listaoftv2-11632069 30102 balance slot 0x898d0c6feb70cecf8374794c4f0b3b142e02dfb9dcec1fcf8491edf22b8df0f7 amount 200001.0 fee ETH 0.000997133122596382 ('refused', {'data': '0x3525bb0b', 'code': 3, 'message': 'execution reverted'})

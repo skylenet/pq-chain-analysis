@@ -1,0 +1,16 @@
+
+Ran 1 test for Weak7552.t.sol:Gov7552
+[PASS] test_194f360d_governor() (gas: 1115850)
+Logs:
+  a stranger may not set the governor's verifiers
+  before the switch, the new verifier's word is refused
+  the key set one verifier of its own for the governor's route from Base
+  that verifier's word alone: the governor queued the switch in the timelock
+  timelock delay, seconds: 86400
+  not executable before the delay
+  a day later a stranger executed it
+  forger got, whole tokens: 1000000
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 93.83s (87.58s CPU time)
+
+Ran 1 test suite in 93.83s (93.83s CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)
