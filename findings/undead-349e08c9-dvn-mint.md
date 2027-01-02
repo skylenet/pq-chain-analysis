@@ -2,7 +2,7 @@
 id: undead-349e08c9-dvn-mint
 format: 2
 title: "Forged bridge messages mint uDEAD without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -141,23 +141,62 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/MintersBelow42.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "owner-key"
+  code: "0x6f8b4f05434df0f1af51f3e27a34b36dc8fbbac3"
+  is: "empty"
+  says: "the owner is a plain key"
+  for: [what, evidence-2, notes]
+- id: "owner-sent"
+  nonce: "0x6f8b4f05434df0f1af51f3e27a34b36dc8fbbac3"
+  min: 1
+  says: "transactions the owner has sent"
+  for: [what, evidence-2, notes]
+- id: "owner-setdelegate"
+  call: "0x349e08c9ef98ba3e1398c19a469bc6942f64a32f"
+  data: "0xca5eb5e10000000000000000000000006f8b4f05434df0f1af51f3e27a34b36dc8fbbac3"
+  from: "0x6f8b4f05434df0f1af51f3e27a34b36dc8fbbac3"
+  is: "0x"
+  says: "called by the owner, it names itself delegate, which sets the verifiers"
+  for: [what, evidence-2, notes]
+- id: "owner-setdelegate-other"
+  call: "0x349e08c9ef98ba3e1398c19a469bc6942f64a32f"
+  data: "0xca5eb5e10000000000000000000000006f8b4f05434df0f1af51f3e27a34b36dc8fbbac3"
+  from: "0x1111111111111111111111111111111111111111"
+  reverts: true
+  says: "from another account it refuses"
+  for: [notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "every open route's verifier set and the fewest keys each app needs"
+  for: [what, notes]
+- id: "peers"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "every peer is the token itself; its own balances sit at the token contracts, not in lockboxes"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5fd-af62-70d6-9e9f-158174d9f9ef, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: All checks re-read at block 26,740,000: all four routes need six keys, the delegate 0x8a30bb4c or its owner 0x6f8b4f05 switches with one, and no peer holds a lockbox."
+  claims: "5669515edafbd16d9eb07277f1e872b66c2a51f4ac3d237597d2b90722fe186b"
 related: []
 ---
 
+
 ## What happens
 
-This contract is the LayerZero bridge of uDEAD: it mints uDEAD when a message from BNB Chain says so. The message counts once four verifiers have signed it with ECDSA keys. A quantum attacker who recovers six keys mints uDEAD at will.
+This LayerZero bridge mints uDEAD on a message from BNB Chain, Arbitrum, Optimism or Base. Six forged verifier keys are enough, or one forged key of the delegate 0x8a30bb4c or its owner 0x6f8b4f05, plain keys, which can switch the verifiers first. Either way a quantum attacker mints uDEAD at will.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0x349e08c9ef98ba3e1398c19a469bc6942f64a32f#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once four verifiers have signed it.
+- [One key](https://etherscan.io/address/0x8a30bb4cfe019957b7fb7395386d6705fa5f455b) may replace the verifiers. As they stand, [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once four verifiers have signed it.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/run-1.txt), test keys in the verifiers' place mint 4,039,817 uDEAD, the whole supply here again; one verifier short, the message is refused.
 
 ## Reviewer notes
@@ -166,7 +205,11 @@ This contract is the LayerZero bridge of uDEAD: it mints uDEAD when a message fr
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 85.
 
-Peers are set for 4 chains; the run uses BNB Chain. Who can change it: 0x8a30bb4c, a plain account that has sent 11 transactions, sets the verifiers.
+Peers are set for 4 chains, BNB Chain, Arbitrum, Optimism and Base; the run uses BNB Chain. Every route needs six keys: four required verifiers (38027580 quorum 2, 589dedbd quorum 2, a4fe5a5b quorum 1, a59ba433 quorum 1). Who can change it: 0x8a30bb4c, a plain account that has sent 11 transactions, is the delegate and sets the verifiers; its owner 0x6f8b4f05, another plain account that has sent 430 transactions, sets the senders and the delegate.
+
+A shorter way in: one forged key of the delegate switches the verifiers at once, and one forged key of the owner makes itself delegate first (switch, owner-setdelegate).
+
+Where forged uDEAD could go: every peer is the token itself; its own balances sit at the token contracts (64,628.3085 on BNB Chain, 39,604.1684 on Arbitrum, 39,604.0788 on Optimism, 7,816.4528 on Base), not in lockboxes.
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -180,9 +223,12 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted the supply again; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Not run: a pause by the team.
+- Routes read at block 26,740,000: BNB Chain, Arbitrum, Optimism and Base, each six keys (peer, library, verifiers, quorum-38027580, quorum-589dedbd, quorum-a4fe5a5b, quorum-a59ba433, routes); the delegate 0x8a30bb4c needs one key and the owner 0x6f8b4f05 makes itself delegate with one (delegate, owner-setdelegate, switch).
+- Peers on other chains (peers): on all four chains token() is the peer itself; its own balances sit at the token contracts, not in lockboxes.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: front corrected: six forged verifier keys on each of its four routes, or one forged key of the delegate 0x8a30bb4c or its owner 0x6f8b4f05, which can switch the verifiers first (#7194, #7528).

@@ -2,7 +2,7 @@
 id: oftburnmint-b2e605d6-dvn-mint
 format: 2
 title: "Forged bridge messages mint USDX without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -129,23 +129,49 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/MintersBelow42.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "proxy-admin"
+  code: "0xeec6f7554a673e7a85712d2c387e61ac659c599d"
+  is: "contract"
+  says: "the proxy admin is a contract"
+  for: [notes]
+- id: "proxy-admin-owner"
+  call: "0xeec6f7554a673e7a85712d2c387e61ac659c599d"
+  fn: "owner()(address)"
+  is: "0xefcc67e01cac823907e78d0b1e8d755d60dfff34"
+  says: "the proxy admin is owned by the delegate"
+  for: [notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "every open route's verifier set and the fewest keys each app needs"
+  for: [what, notes]
+- id: "peers"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "the Solana store is Native with tvl 0.000253 USDX of fees; the Morph peer holds 0 USDX"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5fd-af62-70d6-9e9f-158174d9f9ef, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: All checks re-read at block 26,740,000: both routes need three keys, the delegate 0xefcc67e0 is one plain key that also owns the proxy admin, and nothing is locked."
+  claims: "d649c45ac4749f6be11ffc389a6c453d176a68a67de6fdc082e90fc5f6be0581"
 related: []
 ---
 
+
 ## What happens
 
-This contract is the LayerZero bridge of USDX: it mints USDX when a message from Solana says so. The message counts once two verifiers have signed it with ECDSA keys. A quantum attacker who recovers three keys mints USDX at will.
+This LayerZero bridge mints USDX on a message from Solana or Morph. Three forged verifier keys are enough, or one forged key of the delegate 0xefcc67e0, a plain key that also owns the proxy admin, which can switch the verifiers first. Either way a quantum attacker mints USDX at will.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0x2a0412fe533b3917a4d68c98e9a9e1d3a86cc52c#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from Solana through once two verifiers have signed it.
+- [One key](https://etherscan.io/address/0xefcc67e01cac823907e78d0b1e8d755d60dfff34) may replace the verifiers. As they stand, [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from Solana through once two verifiers have signed it.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/run-1.txt), test keys in the verifiers' place mint 1.375 USDX, the whole supply here again; one verifier short, the message is refused.
 
 ## Reviewer notes
@@ -154,7 +180,11 @@ This contract is the LayerZero bridge of USDX: it mints USDX when a message from
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The adapter then checks the sender it has on file for that chain and mints at OFTBurnMintExtendedRBACUpgradeable.sol line 131.
 
-Peers are set for 2 chains; the run uses Solana. Who can change it: 0xefcc67e0, a plain account that has sent 41 transactions, sets the verifiers.
+Peers are set for 2 chains, Solana and Morph; the run uses Solana. Both routes need three keys: two required verifiers (589dedbd quorum 2, 90569665 quorum 1). Who can change it: 0xefcc67e0, a plain account that has sent 41 transactions, is the delegate and sets the verifiers; it also owns the proxy admin 0xeec6f755 (proxy-admin, proxy-admin-owner).
+
+A shorter way in: one forged key of the delegate switches the verifiers at once, fewer than the three the verifiers need (switch).
+
+Where forged USDX could go: the Solana OFT Store is a Native store that burns and mints, its escrow does not exist and tvl is 0.000253 USDX of fees; the Morph peer holds 0 USDX. Nothing is locked.
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -168,9 +198,12 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted the supply again; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Not run: a pause by the team.
+- Routes read at block 26,740,000: Solana and Morph, each three keys (peer, library, verifiers, quorum-589dedbd, quorum-90569665, routes); the delegate 0xefcc67e0 needs one key and owns the proxy admin (delegate, switch, proxy-admin-owner).
+- Peers on other chains (peers): the Solana OFT Store is a Native store whose escrow account does not exist (tvl 0.000253 USDX); the Morph peer holds 0 USDX.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: front corrected: three forged verifier keys on Solana or Morph, or one forged key of the delegate 0xefcc67e0, which can switch the verifiers first (#7194, #7528).

@@ -2,7 +2,7 @@
 id: baseoft-4b3f0123-dvn-mint
 format: 2
 title: "Forged bridge messages mint SOPHIA without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -25,7 +25,7 @@ contract:
 value:
   usd: 0
   whose:
-  basis: held
+  basis: escrow
 activity:
   txs_90d:
   last:
@@ -130,23 +130,73 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/MintersBelow42.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "delegate-owners"
+  call: "0x56398b89d53e8731bca8c1b06886cfb14bd6b654"
+  fn: "getOwners()(address[])"
+  is: ["0x0bfda3970a72557a5c785c90b0d85aad092d5a3a", "0xcbc616d595d38483e6adc45c7e426f44bf230928", "0x17e06ce6914e3969f7bd37d8b2a563890ca1c96e", "0x9feab70f3c4a944b97b7565bac4991df5b7a69ff", "0xc8de9f45601da8c76158b8caf3e56e8a037f2228"]
+  says: "the Safe's five owners"
+  for: [what, notes]
+- id: "owner-sent-1"
+  nonce: "0x0bfda3970a72557a5c785c90b0d85aad092d5a3a"
+  min: 1
+  says: "owner 0x0bfda397 has sent transactions"
+  for: [what, notes]
+- id: "owner-sent-2"
+  nonce: "0xcbc616d595d38483e6adc45c7e426f44bf230928"
+  min: 1
+  says: "owner 0xcbc616d5 has sent transactions"
+  for: [what, notes]
+- id: "owner-sent-3"
+  nonce: "0x17e06ce6914e3969f7bd37d8b2a563890ca1c96e"
+  min: 1
+  says: "owner 0x17e06ce6 has sent transactions"
+  for: [what, notes]
+- id: "owner-sent-4"
+  nonce: "0x9feab70f3c4a944b97b7565bac4991df5b7a69ff"
+  min: 1
+  says: "owner 0x9feab70f has sent transactions"
+  for: [what, notes]
+- id: "owner-sent-5"
+  nonce: "0xc8de9f45601da8c76158b8caf3e56e8a037f2228"
+  min: 1
+  says: "owner 0xc8de9f45 has sent transactions"
+  for: [what, notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "every open route's verifier set and the fewest keys each app needs"
+  for: [what, notes]
+- id: "peers"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "the Fraxtal lockbox holds 0.004301 SOPHIA and pays it out on a genuine message"
+  for: [what, notes]
+- id: "home-lock"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "the contract on Fraxtal locks 0.004301 SOPHIA and pays it out on a message from here; the Ethereum send to Fraxtal passes"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5fd-af62-70d6-9e9f-158174d9f9ef, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Every check re-read at block 26,740,000: both routes need four keys, the 3-of-5 Safe switches with three, and the Fraxtal lockbox pays 0.004301 SOPHIA on a return message."
+  claims: "ac8896c5e87620e2637b8cc0f36659884e7758acf8a6b598071cc1b021c0d07e"
 related: []
 ---
 
+
 ## What happens
 
-This contract is the LayerZero bridge of SOPHIA: it mints SOPHIA when a message from Base says so. The message counts once two verifiers have signed it with ECDSA keys. A quantum attacker who recovers four keys mints SOPHIA at will.
+This LayerZero bridge mints SOPHIA on a message from Base or Fraxtal. Four forged verifier keys are enough, or three keys of the Safe that can switch the verifiers first. Either way a quantum attacker mints SOPHIA at will.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0x4b3f01234998bc352fa6da07bdfcb65dedb8ec34#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from Base through once two verifiers have signed it.
+- [Three keys](https://etherscan.io/address/0x56398b89d53e8731bca8c1b06886cfb14bd6b654) of the Safe may replace the verifiers. As they stand, [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from Base through once two verifiers have signed it.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/run-1.txt), test keys in the verifiers' place mint 0.000201 SOPHIA, the whole supply here again; one verifier short, the message is refused.
 
 ## Reviewer notes
@@ -155,7 +205,11 @@ This contract is the LayerZero bridge of SOPHIA: it mints SOPHIA when a message 
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 85.
 
-Peers are set for 2 chains; the run uses Base. Who can change it: 0x56398b89, a Safe that needs 3 of 5 owners, sets the verifiers.
+Peers are set for 2 chains, Base and Fraxtal; the run uses Base. Both routes need four keys: two required verifiers (38654142 quorum 2, 589dedbd quorum 2). Who can change it: 0x56398b89, a Safe that needs 3 of its 5 owners, is both the owner and the delegate and sets the verifiers; each of its five owners has sent transactions (delegate-owners, owner-sent-1 to owner-sent-5).
+
+A shorter way in: three keys of the Safe switch the verifiers first, fewer than the four the verifiers need (switch).
+
+Where forged SOPHIA can go: the contract on Fraxtal locks 0.004301 SOPHIA and pays it out on a genuine message from here (home-lock).
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -169,9 +223,12 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted the supply again; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Not run: a pause by the team.
+- Routes read at block 26,740,000: Base and Fraxtal, each four keys (peer, library, verifiers, quorum-38654142, quorum-589dedbd, routes); the Safe 0x56398b89 needs three keys of its five owners (delegate-owners, delegate-threshold, owner-sent-1 to owner-sent-5, switch).
+- Where forged SOPHIA can go: the contract on Fraxtal locks 0.004301 SOPHIA and pays it out when SOPHIA is sent home (home-lock, run on 2 January 2027); the outbound send passes.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: front corrected: four forged verifier keys on Base or Fraxtal, or three keys of the Safe that can switch the verifiers first; the Fraxtal lockbox holds 0.004301 SOPHIA (#7194, #7302, #7528).

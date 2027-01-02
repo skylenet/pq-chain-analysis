@@ -2,7 +2,7 @@
 id: pharosoft-ed11b975-dvn-mint
 format: 2
 title: "Forged bridge messages mint PHTEST without backing"
-status: candidate
+status: confirmed
 severity: HIGH
 justification: "Forged verifier keys mint at will and dilute holders; the launch factory pinned the verifiers for good."
 category: quantum-exposure
@@ -136,27 +136,38 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/MintersBelow42.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
-- id: peers-read
-  ref: "https://github.com/ethereum/pq-chain-analysis/blob/07c173175442207c6ae42c2fe82cc9c609414582/message-minters-below-42/peers.md"
-  says: "on every EVM peer token() is the peer itself with a balance of 0"
-  for: [notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "every open route's verifier set and the fewest keys each app needs"
+  for: [what, notes]
+- id: "peers"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "on every EVM peer token() is the peer itself, with a balance of 0; no peer holds the token"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5fd-af62-70d6-9e9f-158174d9f9ef, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: All checks re-read at block 26,740,000: each of the three routes needs three keys, the launch factory pins them, and the owner has no setDelegate or setPeer."
+  claims: "f8268fc4e7fa456e3db3187088d6fdc75c9bf6c7887303442e9741d12ac502fc"
 related: []
 ---
 
+
 ## What happens
 
-This contract is the LayerZero bridge of PHTEST: it mints PHTEST when a message from BNB Chain says so. The message counts once two verifiers have signed it with ECDSA keys. A quantum attacker who recovers three keys mints PHTEST at will.
+This LayerZero bridge mints PHTEST on a message from BNB Chain, Base or Robinhood Chain. Each route needs two of three optional verifiers: three forged ECDSA keys are enough. Nobody can change the verifiers, so a quantum attacker mints PHTEST at will.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0xed11b975352072379416d307ec26cb90917163b2#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once two verifiers have signed it.
+- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once two of three optional verifiers have signed it.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/run-1.txt), test keys in the verifiers' place mint 999,999,191 PHTEST; the balances on Ethereum add up to 249,999,651.
 
 ## Reviewer notes
@@ -165,7 +176,9 @@ This contract is the LayerZero bridge of PHTEST: it mints PHTEST when a message 
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 85.
 
-Peers are set for 3 chains; the run uses BNB Chain. Who can change it: nobody. The endpoint lets the delegate, the launch factory 0x50038b42, set the verifiers; its source says it pins each route at launch and cannot change one afterwards. The owner, a PharosTokenOwner contract 0x45d3b573, has no setDelegate and no setPeer.
+Peers are set for 3 chains, BNB Chain, Base and Robinhood Chain; the run uses BNB Chain. Each route needs three keys: no required verifier, and two of three optional (38027580 quorum 2, 589dedbd quorum 2, a59ba433 quorum 1), the quorum-1 verifier and one quorum-2 verifier the cheapest. Who can change it: nobody. The endpoint lets the delegate, the launch factory 0x50038b42, set the verifiers; its source says it pins each route at launch and cannot change one afterwards. The owner, a PharosTokenOwner contract 0x45d3b573, has no setDelegate and no setPeer.
+
+Where forged PHTEST could go: every peer is the token itself and holds 0, so nothing is locked.
 
 Rating: the token holds nothing; a forged mint creates new units, so the loss falls on holders by dilution and on whoever buys the minted tokens. Nothing in the token's administration can change the verifiers, and the only fix is a new token holders move to: HIGH, as for PANGEA (pangeaoft-6434e57e). The verifiers' own admins are outside the token's administration, which is no fix.
 
@@ -179,11 +192,13 @@ Rating: the token holds nothing; a forged mint creates new units, so the loss fa
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted the supply the platform reports; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
-- Peers on other chains (record: check peers-read), read with public RPCs on 2027-01-02: on BNB Chain, Base and Robinhood, token() is the peer itself and its own balance is 0, so those peers burn and mint and hold no escrow.
+- Not run: a pause by the team.
+- Routes read at block 26,740,000: BNB Chain, Base and Robinhood Chain each need three keys (peer, library, verifiers, quorum-38027580, quorum-589dedbd, quorum-a59ba433, routes).
+- Peers on other chains (peers): on BNB Chain, Base and Robinhood, token() is the peer itself and its own balance is 0, so those peers burn and mint and hold no escrow.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
 - 2027-01-02: peers on other chains read for the home-lockbox rule (#7524): no EVM peer escrows the token.
+- 2027-01-02: front corrected: three forged verifier keys on each of its three routes; nobody can change the verifiers (#7194, #7528).

@@ -2,7 +2,7 @@
 id: tipstokenoft-8f038951-dvn-mint
 format: 2
 title: "Forged bridge messages mint TPTP without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -25,7 +25,7 @@ contract:
 value:
   usd: 0
   whose:
-  basis: held
+  basis: escrow
 activity:
   txs_90d:
   last:
@@ -141,23 +141,66 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/MintersBelow42.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "owner-key"
+  code: "0xbb380801eb7e2f1beb4f1f3bc849db940784b6b4"
+  is: "empty"
+  says: "the owner is a plain key"
+  for: [what, evidence-2, notes]
+- id: "owner-sent"
+  nonce: "0xbb380801eb7e2f1beb4f1f3bc849db940784b6b4"
+  min: 1
+  says: "transactions the owner has sent"
+  for: [what, evidence-2, notes]
+- id: "owner-setdelegate"
+  call: "0x8f038951a86040cef6e7a1af6e4fd0e5b265ed3b"
+  data: "0xca5eb5e1000000000000000000000000bb380801eb7e2f1beb4f1f3bc849db940784b6b4"
+  from: "0xbb380801eb7e2f1beb4f1f3bc849db940784b6b4"
+  is: "0x"
+  says: "called by the owner, it names itself delegate, which sets the verifiers"
+  for: [what, evidence-2, notes]
+- id: "owner-setdelegate-other"
+  call: "0x8f038951a86040cef6e7a1af6e4fd0e5b265ed3b"
+  data: "0xca5eb5e1000000000000000000000000bb380801eb7e2f1beb4f1f3bc849db940784b6b4"
+  from: "0x1111111111111111111111111111111111111111"
+  reverts: true
+  says: "from another account it refuses"
+  for: [notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "every open route's verifier set and the fewest keys each app needs"
+  for: [what, notes]
+- id: "peers"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "the BNB Chain lockbox holds 2 TPTP and pays it out on a genuine message"
+  for: [what, notes]
+- id: "home-lock"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "the contract on BNB Chain locks 2 TPTP and pays it out on a message from here; the Ethereum send to BNB Chain passes"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5fd-af62-70d6-9e9f-158174d9f9ef, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: All checks re-read at block 26,740,000: both routes need six keys, the delegate 0x84cf2342 or its owner 0xbb380801 switches with one, and the BNB Chain lockbox pays 2 TPTP."
+  claims: "06c13c760024f2181e954429cc0bb8fef4e3dc9cb65f16ebc1a68d6323c8a4a2"
 related: []
 ---
 
+
 ## What happens
 
-This contract is the LayerZero bridge of TPTP: it mints TPTP when a message from BNB Chain says so. The message counts once four verifiers have signed it with ECDSA keys. A quantum attacker who recovers six keys mints TPTP at will.
+This LayerZero bridge mints TPTP on a message from BNB Chain or Polygon. Six forged verifier keys are enough, or one forged key of the delegate 0x84cf2342 or its owner 0xbb380801, plain keys, which can switch the verifiers first. Either way a quantum attacker mints TPTP at will.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0x8f038951a86040cef6e7a1af6e4fd0e5b265ed3b#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once four verifiers have signed it.
+- [One key](https://etherscan.io/address/0x84cf2342315903583086cf5762c996873f7c1a03) may replace the verifiers. As they stand, [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once four verifiers have signed it.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/run-1.txt), test keys in the verifiers' place mint 1,000 TPTP, with no supply here before; one verifier short, the message is refused.
 
 ## Reviewer notes
@@ -166,7 +209,11 @@ This contract is the LayerZero bridge of TPTP: it mints TPTP when a message from
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 85.
 
-Peers are set for 2 chains; the run uses BNB Chain. Who can change it: 0x84cf2342, a plain account that has sent 22 transactions, sets the verifiers.
+Peers are set for 2 chains, BNB Chain and Polygon; the run uses BNB Chain. Both routes need six keys: four required verifiers (38027580 quorum 2, 589dedbd quorum 2, a4fe5a5b quorum 1, a59ba433 quorum 1). Who can change it: 0x84cf2342, a plain account that has sent 22 transactions, is the delegate and sets the verifiers; its owner 0xbb380801, another plain account that has sent 2 transactions, sets the senders and the delegate.
+
+A shorter way in: one forged key of the delegate switches the verifiers at once, and one forged key of the owner makes itself delegate first (switch, owner-setdelegate).
+
+Where forged TPTP can go: the contract on BNB Chain locks 2 TPTP and pays it out on a genuine message from here (home-lock).
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -180,9 +227,12 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted 1,000 new tokens, the supply here being 0; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Not run: a pause by the team.
+- Routes read at block 26,740,000: BNB Chain and Polygon, each six keys (peer, library, verifiers, quorum-38027580, quorum-589dedbd, quorum-a4fe5a5b, quorum-a59ba433, routes); the delegate 0x84cf2342 needs one key and the owner 0xbb380801 makes itself delegate with one (delegate, owner-setdelegate, switch).
+- Where forged TPTP can go: the contract on BNB Chain locks 2 TPTP and pays it out when TPTP is sent home (home-lock, run on 2 January 2027); the outbound send passes.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: front corrected: six forged verifier keys on BNB Chain or Polygon, or one forged key of the delegate 0x84cf2342 or its owner 0xbb380801, which can switch the verifiers first; the BNB Chain lockbox holds 2 TPTP (#7194, #7302, #7528).

@@ -25,7 +25,7 @@ contract:
 value:
   usd: 0
   whose:
-  basis: held
+  basis: escrow
 activity:
   txs_90d:
   last:
@@ -123,6 +123,18 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/MintersBelow42.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "every open route's verifier set and the fewest keys each app needs"
+  for: [what, notes]
+- id: "peers"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "the Solana OFT Store is an Adapter store whose escrow holds 2,999.999916 CDCSOL"
+  for: [what, notes]
+- id: "home-lock"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "the Solana Adapter store locks 2,999.999916 CDCSOL, names this token for 30101, and the Ethereum send to Solana passes"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
@@ -132,14 +144,15 @@ reviews: []
 related: []
 ---
 
+
 ## What happens
 
-This contract is the LayerZero bridge of CDCSOL: it mints CDCSOL when a message from Solana says so. The message counts once one verifier has signed it with two ECDSA keys. A quantum attacker who recovers two keys mints CDCSOL at will.
+This LayerZero bridge mints CDCSOL on a message from Solana or Cronos EVM. Two forged verifier keys are enough. The owner can switch the verifiers, but it has sent no transaction, so its key is not known on chain.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0xa5fad32b0cd62a5d211c556399ff51d09891f54f#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from Solana through once one verifier has signed it.
+- [The owner](https://etherscan.io/address/0x2563217458770ad619ec57e73f826eb790da4f15), a plain account, may replace the verifiers. As they stand, [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from Solana through once one verifier has signed it.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/run-1.txt), test keys in the verifiers' place mint 0.000107 CDCSOL, the whole supply here again; one verifier short, the message is refused.
 
 ## Reviewer notes
@@ -148,7 +161,9 @@ This contract is the LayerZero bridge of CDCSOL: it mints CDCSOL when a message 
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 85.
 
-Peers are set for 2 chains; the run uses Solana. Who can change it: 0x25632174, a plain account that has sent 0 transactions, sets the verifiers.
+Peers are set for 2 chains, Solana and Cronos EVM; the run uses Solana. Both routes need two keys: one required verifier (589dedbd quorum 2). Who can change it: 0x25632174, a plain account that has sent no transaction, is both the owner and the delegate and can set the verifiers; its key has not signed anything on chain, so it is not counted among the keys a forger can recover.
+
+Where forged CDCSOL can go: the Solana OFT Store 43vuebeQJyjhvh4bJAawvXf5GGRE5Cz6LKkAjoexLaci is an Adapter store whose escrow holds 2,999.999916 CDCSOL and pays it out on a genuine message from here (home-lock).
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -162,9 +177,12 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted the supply again; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Not run: a pause by the team.
+- Routes read at block 26,740,000: Solana and Cronos EVM, each two keys (peer, library, verifiers, quorum-589dedbd, routes).
+- Where forged CDCSOL can go: the Solana Adapter store locks 2,999.999916 CDCSOL and names the Ethereum token for 30101 (peers, home-lock); the outbound send to Solana passes.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: front corrected: two forged verifier keys on Solana or Cronos EVM; the owner can switch the verifiers but has sent no transaction, so its key is not counted; the Solana Adapter store locks 2,999.999916 CDCSOL (#7194, #7302, #7528).

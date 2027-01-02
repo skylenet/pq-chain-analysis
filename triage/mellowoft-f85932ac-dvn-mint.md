@@ -25,7 +25,7 @@ contract:
 value:
   usd: 0
   whose:
-  basis: held
+  basis: escrow
 activity:
   txs_90d:
   last:
@@ -130,6 +130,24 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/MintersBelow42.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "delegate-owners"
+  call: "0xa62243c7a36e74d8280781242a3b0e019ce74e64"
+  fn: "getOwners()(address[])"
+  is: ["0x185111c113d9b19ea4c424d3cd8628a1ee09be6a", "0x06c3992a6067bea8fb3af7f004edebc13656761f", "0x44a388bbd782ae1d7f4542aeb6c3569e2cfdf5a1", "0x8888843c607f4bbd6ad72128f478085256bdd15d", "0x93db2e90f8b2b073010b425f9350202330bd923e", "0xe83e43af6a8290ad77d0717c496841dd88e1d869", "0xa563feea4028fada193f1c1f454d446eeaa6cfd7", "0xf602d3816bc63fc5f5dc87bb56c537d0d0078532"]
+  says: "the Safe's eight owners"
+  for: [what, notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "every open route's verifier set and the fewest keys each app needs"
+  for: [what, notes]
+- id: "peers"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "the Fraxtal lockbox holds 85.563811 WFRAX and pays it out on a genuine message"
+  for: [what, notes]
+- id: "home-lock"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "the contract on Fraxtal locks 85.563811 WFRAX and pays it out on a message from here; the Ethereum send to Fraxtal passes"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
@@ -139,9 +157,10 @@ reviews: []
 related: []
 ---
 
+
 ## What happens
 
-This contract is the LayerZero bridge of rstFRAX-OFT: it mints rstFRAX-OFT when a message from Fraxtal says so. The message counts once two verifiers have signed it with ECDSA keys. A quantum attacker who recovers four keys mints rstFRAX-OFT at will.
+This LayerZero bridge mints rstFRAX-OFT on a message from Fraxtal. Four forged verifier keys are enough. The Safe that can change the verifiers needs five of its eight owners, more than four. A quantum attacker who recovers four keys mints rstFRAX-OFT at will.
 
 ## Evidence
 
@@ -155,7 +174,9 @@ This contract is the LayerZero bridge of rstFRAX-OFT: it mints rstFRAX-OFT when 
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 85.
 
-A sender is set for one chain, Fraxtal. Who can change it: 0xa62243c7, a Safe that needs 5 of 8 owners, sets the verifiers.
+A sender is set for one chain, Fraxtal. The route needs four keys: two required verifiers (38654142 quorum 2, 589dedbd quorum 2). Who can change it: 0xa62243c7, a Safe that needs 5 of 8 owners, is both the owner and the delegate and sets the verifiers; five keys, more than the four.
+
+Where forged rstFRAX-OFT can go: the contract on Fraxtal locks 85.563811 WFRAX and pays it out on a genuine message from here (home-lock).
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -169,9 +190,12 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted the supply again; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Not run: a pause by the team.
+- Routes read at block 26,740,000: Fraxtal needs four keys (peer, library, verifiers, quorum-38654142, quorum-589dedbd, routes); the Safe 0xa62243c7 needs five keys of its eight owners (delegate-owners, delegate-threshold, switch).
+- Where forged rstFRAX-OFT can go: the contract on Fraxtal locks 85.563811 WFRAX and pays it out when rstFRAX-OFT is sent home (home-lock, run on 2 January 2027); the outbound send passes.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: front corrected: four forged verifier keys on Fraxtal, the Safe needs five keys to switch, and the Fraxtal lockbox holds 85.563811 WFRAX (#7194, #7302, #7528).

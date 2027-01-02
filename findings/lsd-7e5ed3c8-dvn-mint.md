@@ -2,7 +2,7 @@
 id: lsd-7e5ed3c8-dvn-mint
 format: 2
 title: "Forged bridge messages mint LSD without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -25,7 +25,7 @@ contract:
 value:
   usd: 0
   whose:
-  basis: held
+  basis: escrow
 activity:
   txs_90d:
   last:
@@ -141,23 +141,42 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/MintersBelow42.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "every open route's verifier set and the fewest keys each app needs"
+  for: [what, notes]
+- id: "peers"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "the BNB Chain lockbox holds 1.1 LSD and pays it out on a genuine message"
+  for: [what, notes]
+- id: "home-lock"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "the contract on BNB Chain locks 1.1 LSD and pays it out on a message from here; the Ethereum send to BNB Chain passes"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5fd-af62-70d6-9e9f-158174d9f9ef, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: All checks re-read at block 26,740,000: both routes need six keys, the delegate 0xf4aebe14 is one plain key that switches them, and the BNB Chain lockbox pays 1.1 LSD."
+  claims: "e7b0056294887cb8c5b1d2d73e3a2f6f53b095a9dd2b50ef1b84fa3f5c826bf2"
 related: []
 ---
 
+
 ## What happens
 
-This contract is the LayerZero bridge of LSD: it mints LSD when a message from BNB Chain says so. The message counts once four verifiers have signed it with ECDSA keys. A quantum attacker who recovers six keys mints LSD at will.
+This LayerZero bridge mints LSD on a message from BNB Chain or Base. Six forged verifier keys are enough, or one forged key of the delegate 0xf4aebe14, a plain key, which can switch the verifiers first. Either way a quantum attacker mints LSD at will.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0x7e5ed3c8b3b58e963a2c1871aa950cad1b357d7b#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once four verifiers have signed it.
+- [One key](https://etherscan.io/address/0xf4aebe14f5a65edcd10e9aa2ed474e217e1c72cb) may replace the verifiers. As they stand, [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once four verifiers have signed it.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/run-1.txt), test keys in the verifiers' place mint 1,000 LSD, with no supply here before; one verifier short, the message is refused.
 
 ## Reviewer notes
@@ -166,7 +185,11 @@ This contract is the LayerZero bridge of LSD: it mints LSD when a message from B
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 96.
 
-Peers are set for 2 chains; the run uses BNB Chain. Who can change it: 0xf4aebe14, a plain account that has sent 9 transactions, sets the verifiers.
+Peers are set for 2 chains, BNB Chain and Base; the run uses BNB Chain. Both routes need six keys: four required verifiers (38027580 quorum 2, 589dedbd quorum 2, a4fe5a5b quorum 1, a59ba433 quorum 1). Who can change it: 0xf4aebe14, a plain account that has sent 9 transactions, is both the owner and the delegate and sets the verifiers.
+
+A shorter way in: one forged key of the delegate switches the verifiers at once, fewer than the six the verifiers need (switch).
+
+Where forged LSD can go: the contract on BNB Chain locks 1.1 LSD and pays it out on a genuine message from here (home-lock).
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -180,9 +203,12 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted 1,000 new tokens, the supply here being 0; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Not run: a pause by the team.
+- Routes read at block 26,740,000: BNB Chain and Base, each six keys (peer, library, verifiers, quorum-38027580, quorum-589dedbd, quorum-a4fe5a5b, quorum-a59ba433, routes); the delegate 0xf4aebe14 needs one key (delegate, switch).
+- Where forged LSD can go: the contract on BNB Chain locks 1.1 LSD and pays it out when LSD is sent home (home-lock, run on 2 January 2027); the outbound send passes.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: front corrected: six forged verifier keys on BNB Chain or Base, or one forged key of the delegate 0xf4aebe14, which can switch the verifiers first; the BNB Chain lockbox holds 1.1 LSD (#7194, #7302, #7528).

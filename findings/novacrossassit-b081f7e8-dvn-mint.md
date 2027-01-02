@@ -2,7 +2,7 @@
 id: novacrossassit-b081f7e8-dvn-mint
 format: 2
 title: "Forged bridge messages mint BYTE without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -141,23 +141,38 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/MintersBelow42.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "every open route's verifier set and the fewest keys each app needs"
+  for: [what, notes]
+- id: "peers"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "both peers are the token itself and hold no lockbox; the BNB Chain contract holds its own balance"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5fd-af62-70d6-9e9f-158174d9f9ef, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: All checks re-read at block 26,740,000: both routes need six keys, the delegate 0xab09a226 is one plain key that switches them, and no peer holds a lockbox."
+  claims: "4223e3c8b9b42fc208f7a3679be73ad140d02fd62f7da963f449ebc3a073822a"
 related: []
 ---
 
+
 ## What happens
 
-This contract is the LayerZero bridge of BYTE: it mints BYTE when a message from BNB Chain says so. The message counts once four verifiers have signed it with ECDSA keys. A quantum attacker who recovers six keys mints BYTE at will.
+This LayerZero bridge mints BYTE on a message from BNB Chain or Base. Six forged verifier keys are enough, or one forged key of the delegate 0xab09a226, a plain key, which can switch the verifiers first. Either way a quantum attacker mints BYTE at will.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0xb081f7e880ccd4988fe415b7d79fdf03972328b8#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once four verifiers have signed it.
+- [One key](https://etherscan.io/address/0xab09a226a3e308c5b785cc292f04ec726f36e173) may replace the verifiers. As they stand, [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once four verifiers have signed it.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/run-1.txt), test keys in the verifiers' place mint 1,000 BYTE, with no supply here before; one verifier short, the message is refused.
 
 ## Reviewer notes
@@ -166,7 +181,11 @@ This contract is the LayerZero bridge of BYTE: it mints BYTE when a message from
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 85.
 
-Peers are set for 2 chains; the run uses BNB Chain. Who can change it: 0xab09a226, a plain account that has sent 6 transactions, sets the verifiers.
+Peers are set for 2 chains, BNB Chain and Base; the run uses BNB Chain. Both routes need six keys: four required verifiers (38027580 quorum 2, 589dedbd quorum 2, a4fe5a5b quorum 1, a59ba433 quorum 1). Who can change it: 0xab09a226, a plain account that has sent 6 transactions, is both the owner and the delegate and sets the verifiers.
+
+A shorter way in: one forged key of the delegate switches the verifiers at once, fewer than the six the verifiers need (switch).
+
+Where forged BYTE could go: both peers are the token itself; 3,436,015.61343 BYTE sit at the BNB Chain token contract, not in a lockbox, and the Base peer holds 0.
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -180,9 +199,12 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted 1,000 new tokens, the supply here being 0; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Not run: a pause by the team.
+- Routes read at block 26,740,000: BNB Chain and Base, each six keys (peer, library, verifiers, quorum-38027580, quorum-589dedbd, quorum-a4fe5a5b, quorum-a59ba433, routes); the delegate 0xab09a226 needs one key (delegate, switch).
+- Peers on other chains (peers): on BNB Chain and Base token() is the peer itself; 3,436,015.61343 BYTE sit at the BNB Chain token contract, not in a lockbox.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: front corrected: six forged verifier keys on BNB Chain or Base, or one forged key of the delegate 0xab09a226, which can switch the verifiers first (#7194, #7528).

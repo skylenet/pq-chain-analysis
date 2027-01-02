@@ -2,7 +2,7 @@
 id: stonebtclayerzeroadapter-8e38a978-dvn-mint
 format: 2
 title: "Forged bridge messages mint SSBTC without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -129,23 +129,38 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/MintersBelow42.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "every open route's verifier set and the fewest keys each app needs"
+  for: [what, notes]
+- id: "peers"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/ed46811d6f1c90cd7a3381de83a8a6a357df7758/minter-routes-7622/README.md"
+  says: "the BNB Chain and Scroll peers hold 0 SSBTC and mint on receive; nothing is locked"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5fd-af62-70d6-9e9f-158174d9f9ef, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: All checks re-read at block 26,740,000: both routes need two keys, the delegate 0xc1364ad8 is one plain key that switches them, and both peers hold 0 SSBTC."
+  claims: "0e991efd5a7eb4f324ee7da1737c2acc7e6465c458997432d67c85e1f50e0eb4"
 related: []
 ---
 
+
 ## What happens
 
-This contract is the LayerZero bridge of SSBTC: it mints SSBTC when a message from BNB Chain says so. The message counts once one verifier has signed it with two ECDSA keys. A quantum attacker who recovers two keys mints SSBTC at will.
+This LayerZero bridge mints SSBTC on a message from BNB Chain or Scroll. Two forged verifier keys are enough, or one forged key of the delegate 0xc1364ad8, a plain key, which can switch the verifiers first. Either way a quantum attacker mints SSBTC at will.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0x8e38a978f7d14ad01f8e78573c1e5017a80ea48d#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once one verifier has signed it.
+- [One key](https://etherscan.io/address/0xc1364ad857462e1b60609d9e56b5e24c5c21a312) may replace the verifiers. As they stand, [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once one verifier has signed it.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0489e78684c364830b8bd9df3352384f7368fdd/message-minters-below-42/run-1.txt), test keys in the verifiers' place mint 2e-05 SSBTC, the whole supply here again; one verifier short, the message is refused.
 
 ## Reviewer notes
@@ -154,7 +169,11 @@ This contract is the LayerZero bridge of SSBTC: it mints SSBTC when a message fr
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The adapter then checks the sender it has on file for that chain and mints at StoneBTCLayerZeroAdapter.sol line 3565.
 
-Peers are set for 2 chains; the run uses BNB Chain. Who can change it: 0xc1364ad8, a plain account that has sent 1,290 transactions, sets the verifiers.
+Peers are set for 2 chains, BNB Chain and Scroll; the run uses BNB Chain. Both routes need two keys: one required verifier (589dedbd quorum 2). Who can change it: 0xc1364ad8, a plain account that has sent 1,290 transactions, is both the owner and the delegate and sets the verifiers.
+
+A shorter way in: one forged key of the delegate switches the verifiers at once, fewer than the two the verifiers need (switch).
+
+Where forged SSBTC could go: the BNB Chain and Scroll peers hold 0 SSBTC and mint on receive; nothing is locked.
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -168,9 +187,12 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted the supply again; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Not run: a pause by the team.
+- Routes read at block 26,740,000: BNB Chain and Scroll, each two keys (peer, library, verifiers, quorum-589dedbd, routes); the delegate 0xc1364ad8 needs one key (delegate, switch).
+- Peers on other chains (peers): on BNB Chain and Scroll token() is SSBTC and the peer holds 0; each peer's lzReceive with one unit pays, so it mints on receive and nothing is locked.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: front corrected: two forged verifier keys on BNB Chain or Scroll, or one forged key of the delegate 0xc1364ad8, which can switch the verifiers first (#7194, #7528).
