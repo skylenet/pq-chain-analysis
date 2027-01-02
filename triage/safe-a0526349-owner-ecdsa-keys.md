@@ -168,6 +168,27 @@ checks:
   is: 2
   says: "the signatures that Safe needs"
   for: [action, notes]
+- id: owner-1-sent
+  nonce: "0x519d04b37bfff9667f03ea83d3346d6d85301ccb"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-sent
+  nonce: "0xd8da6bf26964af9d7eed9e03e53415d37aa96045"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-5-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x377d7cbc6e9ddb07403a91262942cda91c584e2b01acbfd575cb99efe25d483e000000000000000000000000000000000000000000000000000000000000001caf402f5e63d4003f108693b8a39957da4a786c7fb1233b597745b5d7278832fa3e13fabbe2f824ab4d185e392a52bbf7e1b4fd77c2006880cff9eba555fac65b"
+  is: "0x000000000000000000000000c836f65589cbfff17d0a0e790ec376325686015b"
+  says: "this owner's signature in a transaction the Safe ran, 0x9ffff8fe, shows its public key"
+  for: [what, evidence-2, notes]
+- id: owner-7-sent
+  nonce: "0xdf8adc09a51166375c72479985d9242d0b9b68cf"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xa0526349a100618ee4f981b016a51c53ff0dec07"
   fn: "VERSION()(string)"
@@ -311,7 +332,8 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - An owner that is itself a Safe is not needed for the attack: the plain keys are enough. Its own owners have to swap their keys too, or the owners replace it.
 - No module and no guard at the block, so no other key set moves the money.
-- What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: 390,645 TheDAO ($6.00M). The price is DefiLlama's for the time of block 26,740,000 (2026-12-30 02:00 UTC). `value.usd` counts none of it: our tool has no price for it. It also holds 49.3 SAI and 18.8 DGD.
+- What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts: 390,645 TheDAO ($6.00M). The price is DefiLlama's for the time of block 26,740,000 (2026-12-30 02:00 UTC). `value.usd` counts none of it: our tool has no price for it. TheDAO has no decimals() to read. The number of tokens takes 10^16 units as one, because one ETH (10^18 units) bought 100 tokens. It also holds 49.3 SAI and 18.8 DGD.
+- Known keys: four of the seven owners have signed on chain by the block, one of them only in a transaction of this Safe. Four are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. One former owner counts as owner. The DAO fund's own website code lists this Safe as `ogCuratorsMultisig` among its treasury addresses (check named-by). The TheDAO tokens came from the fund's other Safe, 0x5256d6d9, listed beside it (check paid-by). So it is read as the fund's own treasury.
 
@@ -319,3 +341,4 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 
 - 2027-01-01: filed for #6610, from the search of contracts by what they hold (#209).
 - 2027-01-02: what it holds outside our price list now has the number of tokens, and DefiLlama's price at the block's time (#7395).
+- 2027-01-02: names which owners have signed, and how the number of TheDAO tokens is read, after the census's reading (#7395).
