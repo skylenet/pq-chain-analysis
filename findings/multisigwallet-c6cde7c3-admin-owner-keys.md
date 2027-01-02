@@ -2,7 +2,7 @@
 id: multisigwallet-c6cde7c3-admin-owner-keys
 format: 2
 title: "Three forged keys can mint USDT, XAUt and LEO without limit from one wallet"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Three forged owner keys give any order, minting too; the owners can be replaced by post-quantum accounts."
 category: quantum-exposure
@@ -24,7 +24,7 @@ contract:
   admin:
 value:
   usd: 109165
-  whose:
+  whose: operator
   basis: held
 activity:
   txs_90d:
@@ -303,6 +303,102 @@ checks:
   is: 108983767000
   says: "the wallet itself holds 108,984 USDT"
   for: [notes]
+- id: "usdt-issue-guard"
+  source: "0xdac17f958d2ee523a2206206994597c13d831ec7"
+  file: "TetherToken.sol"
+  line: 402
+  has: "function issue(uint amount) public onlyOwner {"
+  says: "USDT's issue asks only that the caller be the owner, with no pause or cap"
+  for: [what, justification, notes]
+- id: "usdt-deprecate-guard"
+  source: "0xdac17f958d2ee523a2206206994597c13d831ec7"
+  file: "TetherToken.sol"
+  line: 383
+  has: "function deprecate(address _upgradedAddress) public onlyOwner {"
+  says: "deprecate asks the same"
+  for: [what, notes]
+- id: "xaut-mint-guard"
+  source: "0x4c0d2c74a8d26f1e4f5653021c521f5471f9e566"
+  file: "project:/contracts/Tether/TetherToken.sol"
+  line: 60
+  has: "function mint(address _destination, uint256 _amount) public onlyOwner {"
+  says: "XAUt's mint asks only that the caller be the owner"
+  for: [what, justification, notes]
+- id: "xaut-admin"
+  storage: "0x68749665ff8d2d112fa859aa293f07a622782f38"
+  slot: "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+  is: "0x000000000000000000000000856fcc085290ac1e40392442211e6a333afb873e"
+  says: "this ProxyAdmin can replace XAUt's code"
+  for: [what, notes]
+- id: "xaut-admin-owner"
+  call: "0x856fcc085290ac1e40392442211e6a333afb873e"
+  fn: "owner()(address)"
+  is: "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828"
+  says: "and the wallet owns it, so no other key set upgrades XAUt"
+  for: [what, notes]
+- id: "leo-issue-guard"
+  source: "0xf17ebb3a24dc6d6b56d38adf0df499c1cd9e5672"
+  file: "LEOController.sol"
+  line: 703
+  has: "function issueTokens(uint _amount) public onlyOwner returns (bool) {"
+  says: "the LEO controller's issueTokens asks only that the caller be its owner"
+  for: [what, justification, notes]
+- id: "leo-generate-guard"
+  source: "0x2af5d2ad76741191d15dfe7bf6ac92d4bd912ca3"
+  file: "LEO.sol"
+  lines: [456, 457]
+  has: "function generateTokens(address _owner, uint _amount ) public onlyController returns (bool) {"
+  says: "and LEO mints for its controller, checking only for overflow"
+  for: [what, notes]
+- id: "replace-stranger"
+  call: "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828"
+  data: "0xe20056e6000000000000000000000000ac3b242e2e561da9f4ce34746e67d004e6341fa0000000000000000000000000ca11bde05977b3631167028862be2a173976ca11"
+  from: "0x9999999999999999999999999999999999999999"
+  reverts: true
+  says: "from another account the wallet refuses to replace an owner"
+  for: [action, justification]
+- id: "paid-launch-owner"
+  call: "0xdac17f958d2ee523a2206206994597c13d831ec7"
+  fn: "owner()(address)"
+  at: 4634758
+  is: "0x36928500bc1dcd7af6a2b4008875cc336b927d57"
+  says: "when USDT's current contract went live, this account was its owner"
+  for: [whose, notes]
+- id: "paid-empty"
+  call: "0xdac17f958d2ee523a2206206994597c13d831ec7"
+  fn: "balanceOf(address)(uint256)"
+  args: ["0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828"]
+  at: 4638567
+  is: 0
+  says: "the wallet held no USDT before then"
+  for: [whose, notes]
+- id: "paid-by-owner"
+  logs: "0xdac17f958d2ee523a2206206994597c13d831ec7"
+  topic: "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+  topics: ["0x00000000000000000000000036928500bc1dcd7af6a2b4008875cc336b927d57", "0x000000000000000000000000c6cde7c39eb2f0f0095f41570af89efc2c1ea828"]
+  from: 4638560
+  to: 4638590
+  count: 2
+  says: "USDT's owner at launch sent the wallet 100 and 99,900 USDT"
+  for: [whose, notes]
+- id: "paid-outside"
+  logs: "0xdac17f958d2ee523a2206206994597c13d831ec7"
+  topic: "0xddf252ad1be2c89b69c2b068fc378daa952ba7f163c4a11628f55a4df523b3ef"
+  topics: ["0x000000000000000000000000f5437e158090b2a2d68f82b54a5864b95dd6dbea", "0x000000000000000000000000c6cde7c39eb2f0f0095f41570af89efc2c1ea828"]
+  from: 4814010
+  to: 4814010
+  count: 1
+  has: "0000000000000000000000000000000000000000000000000000000007ed6b40"
+  says: "the one outside payment, 133 USDT"
+  for: [whose, notes]
+- id: "paid-by-2018"
+  call: "0xdac17f958d2ee523a2206206994597c13d831ec7"
+  fn: "balanceOf(address)(uint256)"
+  args: ["0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828"]
+  at: 5000000
+  is: 108983000000
+  says: "by January 2018 the wallet held 108,983 USDT, all but 0.767 of today's"
+  for: [whose, notes]
 - id: replace-run
   call: "0xc6cde7c39eb2f0f0095f41570af89efc2c1ea828"
   data: "0xe20056e6000000000000000000000000ac3b242e2e561da9f4ce34746e67d004e6341fa0000000000000000000000000ca11bde05977b3631167028862be2a173976ca11"
@@ -328,7 +424,13 @@ sources:
   by: ai-assisted
   verdict: reported
   rating: MEDIUM
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5d4-447e-70b9-86b6-7ea9fe4868e6, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: 3 of 6 plain keys (nonces) own USDT, XAUt and its ProxyAdmin, and LEO's controller; each mint guard is onlyOwner; whose operator: USDT came from Tether's launch owner, 0.12% untied"
+  claims: "0f270968e615868fbaa5b73451d3933477d4e725e90d329f2e3a29aa48503d22"
 related: []
 ---
 
@@ -353,15 +455,14 @@ Rating: owners replace owners, by an order of the wallet itself, and a new owner
 ### Checks
 
 - `value.usd` is what the wallet itself holds, $109,165, almost all USDT. **The tokens it can mint are not held and not counted.**
+- Whose: operator, Tether's own. Read on the node: USDT's balance at sampled blocks, each change between USDT's launch and block 5,000,000 found by bisection, and the logs at each change. USDT's owner at launch sent 100,000 (paid-launch-owner, paid-empty, paid-by-owner), and its issue added 10,000 (a later 30 million left again). One outside account sent 133 (paid-outside), and 0.767 of dust came after 2018 (paid-by-2018). The untied part is 0.12%, under 1%. A pair that came in and left between two reads would not show; it changes nothing held.
+- Guards: each mint asks only for the owner (usdt-issue-guard, xaut-mint-guard, leo-issue-guard, leo-generate-guard), with overflow checks and no pause, cap or delay. XAUt's ProxyAdmin is the wallet's too (xaut-admin, xaut-admin-owner), so no path needs fewer than three keys. All six owners have sent transactions.
 - Up to the token's supply, holders could lose: USDT $80.2B, LEO $5.9B, XAUt $2.9B (80,277,818,764, 660,000,000 and 827,418 units; DefiLlama at the block's time: $0.9993, $8.98, $3,541.64). That is a ceiling and not what an attacker gets.
 - The run sends each confirmation from a real owner's account, which stands for a transaction signed with its forged key. Two confirmations leave the order waiting; a stranger's call is refused.
 - What could stop it: only this wallet can freeze a USDT address, so the real owners could try with their own keys. Three forged keys can remove the other three owners first (run). No contract pays out for the made-up units: USDT's redeem destroys the wallet's own units and pays nothing. What they bring on markets was not counted.
 - The wallet also owns aUSD₮, two versions of EURT, CNHT and MXNT, each with 20 to 50 million units, and the gold vault behind aUSD₮, which held 0.0139 XAUt (read).
 
-### Questions
-
-- Whose are the 108,984 USDT that the wallet holds: Tether's own, or sent there by others? That was not read. The rating does not depend on it.
-
 ### History
 
 - 2027-01-02: filed for #7194, from the search of who controls the large tokens.
+- 2027-01-02: confirmed by skylenet:T-01a2d5d4-447e-70b9-86b6-7ea9fe4868e6 (#7611): `whose` operator from where the USDT came from; each mint guard read; three keys is the front.
