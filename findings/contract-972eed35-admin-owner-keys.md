@@ -2,7 +2,7 @@
 id: contract-972eed35-admin-owner-keys
 format: 2
 title: "Six forged owner keys can take over WBTC's minting from this 6-of-10 wallet"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Six forged owner keys give any order, a new minter too; the owners can be replaced by post-quantum accounts."
 category: quantum-exposure
@@ -12,7 +12,7 @@ as_of: 2026-12-30
 block: 26740000
 contract:
   address: "0x972eed35781f09987a5c40f761f6a24623c570de"
-  name:
+  name: "MultiSigWalletWithDailyLimit"
   project:
   label:
   code: bytecode
@@ -33,6 +33,27 @@ impact: funds-loss
 action: "Replace the owners with post-quantum accounts that confirm by calling, and put a delay before WBTC's factory can be changed."
 evidence_level: executed
 checks:
+- id: same-code
+  call: "0x000000000000000000000000000000000000c0de"
+  data: "0x000000000000000000000000972eed35781f09987a5c40f761f6a24623c570de"
+  override: {"0x000000000000000000000000000000000000c0de": {"code": "0x600035803b8060006000843c60205b8036111561002b57806020013563ffffffff82353760400161000e565b5060002060005260206000f3"}}
+  is: "0x71ad179f924d3ce55a61d22204d28bffc8a2555f946610a0ac80e9fdf52bf14a"
+  says: "this wallet's code hashes to this"
+  for: [name, notes]
+- id: same-code-twin
+  call: "0x000000000000000000000000000000000000c0de"
+  data: "0x0000000000000000000000002d579b8620203fee4de30581967de8511977d4a0"
+  override: {"0x000000000000000000000000000000000000c0de": {"code": "0x600035803b8060006000843c60205b8036111561002b57806020013563ffffffff82353760400161000e565b5060002060005260206000f3"}}
+  is: "0x71ad179f924d3ce55a61d22204d28bffc8a2555f946610a0ac80e9fdf52bf14a"
+  says: "so does the code of the verified contract that Etherscan gives as its Similar Match"
+  for: [name, notes]
+- id: name-twin
+  source: "0x2d579b8620203fee4de30581967de8511977d4a0"
+  file: "MultiSigWalletWithDailyLimit.sol"
+  line: 420
+  has: "contract MultiSigWalletWithDailyLimit is MultiSigWallet {"
+  says: "the contract's name in its verified source, which is that of the same code at another address"
+  for: [name]
 - id: required
   call: "0x972eed35781f09987a5c40f761f6a24623c570de"
   fn: "required()(uint256)"
@@ -54,7 +75,7 @@ checks:
   nonce: "0x512fce9b07ce64590849115ee6b32fd40ec0f5f3"
   is: 9949
   says: "owner 1 has sent transactions, so its public key is known"
-  for: [evidence-1, notes]
+  for: [what, evidence-1, notes]
 - id: owner-2
   code: "0x157b1e5ba2302308461f64a8606f2d5970df129e"
   is: contract
@@ -69,7 +90,7 @@ checks:
   nonce: "0xcbf19d8f01146e3ec89aed604485fabefa66b268"
   is: 18
   says: "owner 3 has sent transactions, so its public key is known"
-  for: [evidence-1, notes]
+  for: [what, evidence-1, notes]
 - id: owner-4
   code: "0x65ce9dc44591d3b35c6c47b0a42baeb7191a9d11"
   is: contract
@@ -80,6 +101,72 @@ checks:
   is: contract
   says: "owner 5 is a contract"
   for: [notes]
+- id: owner-4-need
+  call: "0x65ce9dc44591d3b35c6c47b0a42baeb7191a9d11"
+  fn: "getThreshold()(uint256)"
+  is: 3
+  says: "owner 4, a Safe, needs three signatures of its own"
+  for: [notes]
+- id: owner-5-need
+  call: "0xa9e777d56c0ad861f6a03967e080e767ad8d39b6"
+  fn: "getThreshold()(uint256)"
+  is: 2
+  says: "owner 5, a Safe, needs two signatures of its own"
+  for: [notes]
+- id: owner-2-sender
+  source: "0x157b1e5ba2302308461f64a8606f2d5970df129e"
+  file: "WalletSimple.sol"
+  line: 128
+  has: ") public onlySigner {"
+  says: "owner 2, BitGo's WalletSimple, acts only when one of its signers sends the order"
+  for: [notes]
+- id: owner-2-second
+  source: "0x157b1e5ba2302308461f64a8606f2d5970df129e"
+  file: "WalletSimple.sol"
+  lines: [220, 227]
+  has: "if (otherSigner == msg.sender) {"
+  says: "and it needs a second signer's signature, not the sender's own"
+  for: [notes]
+- id: owner-4-signers
+  call: "0x65ce9dc44591d3b35c6c47b0a42baeb7191a9d11"
+  fn: "getOwners()(address[])"
+  is: ["0x8f6f24775c010659069f2d62ad7178bd91531ce7", "0x157629ffc90482eac03bb2789f4ac765cf0dd342", "0xe062e7d123ac8df480c56147f911144f55c10f88", "0x326377a6b92ec69acbbfe2de1eb1d7c9008e4c89", "0x70f87d35ee377ecf33b1597f97a598cebcbc05d0"]
+  says: "owner 4's five signers, none of them an owner of this wallet"
+  for: [notes]
+- id: owner-5-signers
+  call: "0xa9e777d56c0ad861f6a03967e080e767ad8d39b6"
+  fn: "getOwners()(address[])"
+  is: ["0x45d11217458aee68a4d976a8f17e2e24fc5898a1", "0x320e8965d27522e64d134470264a9b4debc4c89d", "0x329c54289ff5d6b7b7dae13592c6b1eda1543ed4", "0xb647055a9915bf9c8021a684e175a353525b9890", "0x8659d0bb123da6d16d9394c7838ba286c2207d0e"]
+  says: "owner 5's five signers, none of them an owner of this wallet"
+  for: [notes]
+- id: owner-2-signer-1
+  call: "0x157b1e5ba2302308461f64a8606f2d5970df129e"
+  fn: "signers(uint256)(address)"
+  args: [0]
+  is: "0x002b4cf02f7620d92558a801dc8acbc5472e5e7f"
+  says: "owner 2's first signer, not an owner of this wallet"
+  for: [notes]
+- id: owner-2-signer-2
+  call: "0x157b1e5ba2302308461f64a8606f2d5970df129e"
+  fn: "signers(uint256)(address)"
+  args: [1]
+  is: "0x54834a3ec1d9560c82708e0d020456384c0ffe56"
+  says: "its second signer, not an owner of this wallet"
+  for: [notes]
+- id: owner-2-signer-3
+  call: "0x157b1e5ba2302308461f64a8606f2d5970df129e"
+  fn: "signers(uint256)(address)"
+  args: [2]
+  is: "0x7ae2ccba98e20daa6f6271cdf97a79c0274856f7"
+  says: "its third signer, not an owner of this wallet"
+  for: [notes]
+- id: owner-2-three
+  call: "0x157b1e5ba2302308461f64a8606f2d5970df129e"
+  fn: "signers(uint256)(address)"
+  args: [3]
+  reverts: true
+  says: "it has only those three signers"
+  for: [notes]
 - id: owner-6
   code: "0xd00e0079b8cab524f3fa20ea879a7736e512a5fc"
   is: empty
@@ -89,7 +176,7 @@ checks:
   nonce: "0xd00e0079b8cab524f3fa20ea879a7736e512a5fc"
   is: 287
   says: "owner 6 has sent transactions, so its public key is known"
-  for: [evidence-1, notes]
+  for: [what, evidence-1, notes]
 - id: owner-7
   code: "0x0940c5bcaae6e9fbd22e869c2a3cd7a21604ed8d"
   is: empty
@@ -99,7 +186,7 @@ checks:
   nonce: "0x0940c5bcaae6e9fbd22e869c2a3cd7a21604ed8d"
   is: 16
   says: "owner 7 has sent transactions, so its public key is known"
-  for: [evidence-1, notes]
+  for: [what, evidence-1, notes]
 - id: owner-8
   code: "0xd3a12abee178795b9ef94791168826933d9f08d4"
   is: empty
@@ -109,7 +196,7 @@ checks:
   nonce: "0xd3a12abee178795b9ef94791168826933d9f08d4"
   is: 3
   says: "owner 8 has sent transactions, so its public key is known"
-  for: [evidence-1, notes]
+  for: [what, evidence-1, notes]
 - id: owner-9
   code: "0xa2f5e57800da954be440fcafcb02bf2b3fb5adb7"
   is: empty
@@ -119,7 +206,7 @@ checks:
   nonce: "0xa2f5e57800da954be440fcafcb02bf2b3fb5adb7"
   is: 4
   says: "owner 9 has sent transactions, so its public key is known"
-  for: [evidence-1, notes]
+  for: [what, evidence-1, notes]
 - id: owner-10
   code: "0x7e25156df6cfc563b5811ef7214d092e660483c8"
   is: empty
@@ -129,7 +216,7 @@ checks:
   nonce: "0x7e25156df6cfc563b5811ef7214d092e660483c8"
   is: 3
   says: "owner 10 has sent transactions, so its public key is known"
-  for: [evidence-1, notes]
+  for: [what, evidence-1, notes]
 - id: wbtc-owner
   call: "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
   fn: "owner()(address)"
@@ -200,7 +287,13 @@ sources:
   by: ai-assisted
   verdict: reported
   rating: MEDIUM
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5ac-5df6-745c-addc-55cae3f229e9, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: All 40 checks re-read as stated at block 26,740,000. A 6-of-10 MultiSigWalletWithDailyLimit whose seven plain owners have all signed; its three contract owners need 3, 2 and 2 signers of their own, none a plain owner, so six keys is the fewest. It owns WBTC's controller, whose setFactory passes from it and is refused for a stranger, and the run mints with six and does nothing with five. The name is read from 0x2d579b86, whose runtime code hashes the same. The one failed fact, contract.code read as verified on Routescan, is Routescan serving the Similar Match's source; Etherscan shows only a Similar Match, so bytecode stays, as the census ruled on #7612 (8311278464)."
+  claims: "275b31e75c5e51b836229b0623434337cc8277c0bd982ba170d037111e0e767e"
 related: [wbtc-2260fac5-custodian-keys]
 ---
 
@@ -226,10 +319,12 @@ Rating: owners replace owners, by an order of the wallet itself, and a new owner
 
 - **The fewest keys are not here.** The custodian's wallet needs two of three signers, and with one merchant's key they mint WBTC: three keys (wbtc-2260fac5-custodian-keys). What six keys of this wallet add: they put a new factory in place, so that neither the custodian nor a merchant counts any more.
 - `value.usd` is $0: the wallet holds nothing our tool prices. **The WBTC it can have minted are not held and not counted.** Holders could lose up to the token's supply, 117,484.62 WBTC, $5.66 billion at DefiLlama's price for the block's time, $48,211. That is a ceiling and not what an attacker gets.
-- Three owners are contracts: two Safes that need three and two signatures, and an old BitGo wallet that needs two (read). So six plain keys is the fewest.
+- Three owners are contracts: two Safes that need three and two signatures (owner-4-need, owner-5-need), and an old BitGo wallet that needs two, the sender's and another signer's (owner-2-sender, owner-2-second). None of their signers is one of the plain owners. So six plain keys is the fewest.
 - The run sends each confirmation from a real owner's account, which stands for a transaction signed with its forged key.
-- The wallet's own code isn't verified at this address; Etherscan shows a Similar Match, a 2018 MultiSigWalletWithDailyLimit. So its behaviour is taken from calls and the run, not from source lines.
+- The wallet's own code isn't verified at this address. Etherscan shows it only as a Similar Match of 0x2d579b86, a verified MultiSigWalletWithDailyLimit, and the two codes are the same (same-code, same-code-twin), so the name is read there (name-twin). Its behaviour is taken from calls and the run, not from source lines.
 
 ### History
 
 - 2027-01-02: filed for #7194, from the search of who controls the large tokens.
+- 2027-01-02: the contract owners' own thresholds and signers read: none is a plain owner, so six keys is the fewest (#7612).
+- 2027-01-02: contract.name filled in from the source of the contract with the same code (#7612).
