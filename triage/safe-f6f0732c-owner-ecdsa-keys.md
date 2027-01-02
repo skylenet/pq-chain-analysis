@@ -166,6 +166,53 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0x397ee87383787812fe0828ead2bcada6ae8fac6f"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-2-sent
+  nonce: "0x1aa35ee905b481b0497c597392fc41e2da92d74b"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0x3528a7b761a1eac8bb95c371cc05260e465f2347"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-sent
+  nonce: "0x59d07dc34b135b17b87840a86bff7302039e7edf"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-5-sent
+  nonce: "0x8ecd93982ffbb2f937ada6c6e50d1950974081c0"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-6-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0x63476f855e68a0a297cde049d46767acd4256e7728f3c99a421555e55571e88d000000000000000000000000000000000000000000000000000000000000001c4b9890d8ef542a349a449f10c186732486b422b48190e9a6fe6bb17a4fbba0077dd3e032561aa4cd26c5deb2933ef8bfeba8f7b49a6ee062c99630cb3c27b833"
+  is: "0x00000000000000000000000027a3fc3d99eace1fdca71900a72079f6c3a4b4f8"
+  says: "this owner's signature in a transaction the Safe ran, 0xa2635fa3, shows its public key"
+  for: [what, evidence-2, notes]
+- id: owner-7-sent
+  nonce: "0xb2578731f304cf96f1153315b84cf4cd74333d4e"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-8-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0xec08c44776ba7d59c6b6f0ac1a5794ad5ceaa05088213510b9b7af9a0b495c2c000000000000000000000000000000000000000000000000000000000000001c07c648c5710d4906aa4246572f5640fab2674c15857f5b2c904a297de2e8c8476bb51535ce3f232e5d059520b7cbf35127da760bed95c94dc175e74320a75347"
+  is: "0x00000000000000000000000028939ef21690fe8358e93d661d1ce6d7fa9154f3"
+  says: "this owner's signature in a transaction the Safe ran, 0xb3183a6a, shows its public key"
+  for: [what, evidence-2, notes]
+- id: owner-9-sent
+  nonce: "0x8d0855047b59a5f11262f095ee724b5a59a89710"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xf6f0732c1e9971497342c295141566e6f1a31e96"
   fn: "VERSION()(string)"
@@ -314,9 +361,11 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts, at the block's prices: stETH $691k. `value.usd` doesn't count earnETH $2.26M, earnUSD $2.10M.
 - Shared keys: one forgery of five keys reaches these Safes too, with holdings from our list of 1 January where they are on it: 0x87d93d9b, $1.5M.
+- Known keys: nine of the nine owners have signed on chain by the block, two of them only in a transaction of this Safe. Five are needed.
 - The simulation writes test keys into the owner list and changes nothing else.
 - Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. 0x87d93d9b, a wallet contract tied to the owners, paid in $5.9M; where that came from isn't read, so it doesn't count as theirs. Five former owners count as owners. Lido's own documentation names this Safe as the treasury of the DAO's assets for its Liquidity Observation Lab committee (check named-by). So the money is read as Lido's own.
 
 ### History
 
 - 2027-01-01: filed for #6610, from the search of contracts by what they hold (#209).
+- 2027-01-02: names which owners have signed, after the census's reading (#7395).

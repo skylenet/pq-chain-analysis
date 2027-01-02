@@ -166,6 +166,47 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0x2c1444892059c28b87b27228359d07eac64cf07a"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-2-sent
+  nonce: "0x912e21cda3d7012146da4df33309d860a9eb0beb"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0xcb408b2c5e45e43df0f3b2d665873f805d435598"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-sent
+  nonce: "0x992ce4eec8288274f60880c7770dda265fcce610"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-6-sent
+  nonce: "0x3528a7b761a1eac8bb95c371cc05260e465f2347"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-7-sent
+  nonce: "0xcddf6b6cfffa7b61b3048916c9c1262f6410c01f"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-8-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0xce043dbe6a0daef2b16f6b616582802147f6ab8d1b3be44745333d3b774e71c2000000000000000000000000000000000000000000000000000000000000001c45887599a41ba7f94ccc3586a444363c78869ae44cb72066302a0e0891aae00c5523e43f5c3bf45d6cb7f25bd13babfe8419973724f0f91edfa3803805d4044d"
+  is: "0x000000000000000000000000f15f39f29b2c57ab77745e73fd92f33ada024791"
+  says: "this owner's signature in a transaction the Safe ran, 0x6c4a5e8c, shows its public key"
+  for: [what, evidence-2, notes]
+- id: owner-9-sent
+  nonce: "0xb95fda03a90290bd5853c79796a768e37130d193"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0x9eb81629245c5248a8f4ffcdf11a73e0d0c74071"
   fn: "VERSION()(string)"
@@ -314,9 +355,11 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - No module and no guard at the block, so no other key set moves the money.
 - What it holds, read for every token it ever received and for positions in the main lending, staking and pool contracts, at the block's prices: sUSDS $2.51M, USDC $2k.
 - Shared keys: one forgery of five keys reaches these Safes too, with holdings from our list of 1 January where they are on it: 0x95b521b4 (safe-95b521b4-owner-ecdsa-keys), $3.6M.
+- Known keys: eight of the nine owners have signed on chain by the block, one of them only in a transaction of this Safe. Five are needed. All five owners shared with 0x95b521b4 are among the eight.
 - The simulation writes test keys into the owner list and changes nothing else.
-- Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. Four former owners count as owners. Lido's own documentation names this Safe as its Bug Bounty Reserve (check named-by). So the money is read as Lido's own.
+- Whose money: read from Etherscan's full lists up to block 26,740,000, by full address, not re-run here (table: check who-paid). No owner paid in. Four former owners count as owners. Lido's own documentation names this Safe as its Bug Bounty Reserve (check named-by). The most came from 0x95b521b4, Lido's own budget Safe (safe-95b521b4-owner-ecdsa-keys). So the money is read as Lido's own.
 
 ### History
 
 - 2027-01-01: filed for #6610, from the search of contracts by what they hold (#209).
+- 2027-01-02: names which owners have signed, and who the main payer is, after the census's reading (#7395).
