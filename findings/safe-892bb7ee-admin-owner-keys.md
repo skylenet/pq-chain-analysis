@@ -380,6 +380,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Both deposit lines are real and both contracts run that code, so users is backed for the bridge's tokens and the rollup's ETH; the diff adds only these checks and the whose line."
   claims: "f6923da9522a41d27051d253b5082612ec9a657d63aa742f666065f158ccc82a"
+- who: "CPerezz:census-01a28342-ConfirmB, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: LINEA's EIP-1967 admin is ProxyAdmin 0x0ccbf317, owned directly by this 5-of-9 Safe (no timelock); run: five keys make 10 billion, one fewer refused; supply 71.59B and $118.1M match; value unchanged."
+  claims: "2979e59642655ddee289351975c94d0da8fd083d7a2c6ee671025d780679f341"
 related: [linearollup-d19d4b5d-snark-proof-release, linearollup-d19d4b5d-blob-kzg-opening]
 ---
 

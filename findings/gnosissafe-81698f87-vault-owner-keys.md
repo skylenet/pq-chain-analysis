@@ -582,6 +582,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Shorter route: two role checks, both Safes 3-of-8 with seven shared owners, a run ref (3 keys, ~$54M, 2 refused). I read both Safes: 1.4.1, plain keys, no guard. MEDIUM stands."
   claims: "6ca1a5507af93363835ebe65fcd3af367a7880980b3e46c5537deedc1d98f644"
+- who: "CPerezz:census-01a28342-ConfirmA, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: earnETH's admin slot names a ProxyAdmin that the Safe owns; its 5-of-8 keys are already checked; a Safe call passes, a stranger's reverts; supply and price match; value, whose unchanged."
+  claims: "66a24985d9273bfa9e40cc80bb5d46f1605ae87118fe15f893b26c326f78bfc7"
 related: [safe-eb1cafbc-admin-owner-keys, safe-abe20d26-admin-owner-keys, safe-0dd73341-admin-owner-keys]
 ---
 
