@@ -37,7 +37,7 @@ The full store, mint, escrow and PeerConfig addresses are in `solana.json`.
 ## The thirteen Native stores
 
 `oft_type = 0` (Native): an inbound message **mints** on Solana and an outbound send **burns**. `tvl_ld` is 0
-and the escrow accounts hold only fees (the amounts above; zero on four). No originals are locked, so forged
+and the escrow accounts hold only fees (the amounts above; zero on three). No originals are locked, so forged
 Ethereum units sent to Solana only mint new Solana units: dilution, not a redemption. These thirteen stay HIGH.
 
 Some Native stores have no PeerConfig for Ethereum (MERLIN, PTEST4, JOSÉ); their Native type and zero `tvl_ld`
