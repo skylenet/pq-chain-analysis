@@ -23,9 +23,9 @@ contract:
   upgradeable: "yes"
   admin:
 value:
-  usd: 229672
-  whose: users
-  basis: escrow
+  usd: 3
+  whose: operator
+  basis: held
 activity:
   txs_90d:
   last:
@@ -308,7 +308,7 @@ checks:
 - id: run
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/KITE.txt"
   says: "the run on a fork: what the forged keys take, and who is refused"
-  for: [what, evidence-3, justification, whose, notes]
+  for: [what, evidence-3, justification, notes]
 - id: run-test
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/Seven.t.sol"
   says: "the test that made it"
@@ -325,6 +325,12 @@ checks:
   is: 9758817325838086000000000000
   says: "of which 9,758,817,325 exist"
   for: [notes]
+- id: paid-in
+  tx: "0x85bc57693a0156c038c0cd9d09793205488d56c18395c6f175e550ebd7950428"
+  to: "0x725e318e181d7e1bb26c0d77ddc58ff6ba463fd8"
+  ok: true
+  says: "an owner pays 0.003 ETH into this Safe"
+  for: [whose, notes]
 sources:
 - who: "parithosh:01a257b2-46d3, Claude"
   date: 2027-01-02
@@ -360,13 +366,14 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - Sourcify for 0x725e318e181d7e1bb26c0d77ddc58ff6ba463fd8: verified, name SafeProxy
 - Sourcify for 0x41675c099f32341bf84bfc5382af534df5c7461a: verified, name Safe
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $3
-- `value.usd` is $3 that the Safe holds, and what the run gets for new tokens in the exchange pools, at the price feeds: 229,727 USDC. Every Uniswap pool of KITE against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take KITE were not run.
+- `value.usd` is what the Safe holds: $3.
+- Market sales, not counted in `value.usd`: new KITE sold in the exchange pools pay 229,727 USDC in the run. Every Uniswap pool of KITE against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take KITE were not run.
 - Ceiling: new KITE have no limit beside the 9,765,375,577 that exist. Nobody's own KITE can be moved this way.
 - Two orders, no wait between them: no timelock, no module and no guard.
 - The keys can be forged: all six owners have sent transactions.
 - The other way to forge a message, through the keys of the verifiers in use, is on the card kite-118b70df-dvn-mint and needs five keys.
 - An index of ownership events also shows eight older KITE contracts of this Safe. One, 0x90456725, still has 9.76 billion in existence (old-kite, old-supply). They were not run.
-- What the pools pay is the money of those who put it in, so `whose` is users.
+- Who paid in: 0.003 ETH from an owner (paid-in). `whose` is operator.
 
 ### History
 

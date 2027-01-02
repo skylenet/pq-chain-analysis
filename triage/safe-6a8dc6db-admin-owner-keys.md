@@ -23,9 +23,9 @@ contract:
   upgradeable: "yes"
   admin:
 value:
-  usd: 3642550
-  whose: users
-  basis: escrow
+  usd: 0
+  whose:
+  basis: held
 activity:
   txs_90d:
   last:
@@ -275,7 +275,7 @@ checks:
 - id: run
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/USD1.txt"
   says: "the run on a fork: what the forged keys take, and who is refused"
-  for: [what, evidence-3, justification, whose, notes]
+  for: [what, evidence-3, justification, notes]
 - id: run-test
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/Seven.t.sol"
   says: "the test that made it"
@@ -326,6 +326,18 @@ checks:
   ok: true
   says: "an order of this Safe that two more owners signed, which shows their public keys"
   for: [what, notes]
+- id: owner-3-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0xe727c8fa0de1a84844da02ed9df496a08957ed3a90799e84f6e7b50c4d84cee9000000000000000000000000000000000000000000000000000000000000001beee0d30b39bb486ce9ec3eebc25260dda48a4b2963ad87af4ff8e4e93c60be662fa56c7467b8a80635f13c4c013c99286dde5a0843925fec412453e17356073a"
+  is: "0x0000000000000000000000001c62da7dea0dc205f3217c430ac0580fdfbd7910"
+  says: "this owner signed the order of transaction 0x6dca09ae, so its public key is known"
+  for: [what, notes]
+- id: owner-1-signed
+  call: "0x0000000000000000000000000000000000000001"
+  data: "0xe727c8fa0de1a84844da02ed9df496a08957ed3a90799e84f6e7b50c4d84cee9000000000000000000000000000000000000000000000000000000000000001bb650fef6d6d7f5358971ccad69eb3bc29961421de03d991f0fba32f5f66ad78551c18afd4946e8078096c4547aaf478fbf9124d95cdbcc058f83745df811191d"
+  is: "0x000000000000000000000000d057fb45c2653c9f55184802a22e1e43f6506be6"
+  says: "this owner signed the order of transaction 0x6dca09ae, so its public key is known"
+  for: [what, notes]
 sources:
 - who: "parithosh:01a257b2-46d3, Claude"
   date: 2027-01-02
@@ -338,7 +350,7 @@ related: [gnosissafe-5be9a495-safe-owner-ecdsa-keys, safe-0d190b74-admin-owner-k
 
 ## What happens
 
-This Safe can replace the code of USD1, World Liberty's dollar token. It obeys three of its five ECDSA keys. A quantum attacker who derives three takes any holder's USD1 and writes itself new ones, at once; selling them brings $3.6 million. To mint alone, one other key is enough.
+This Safe can replace the code of USD1, World Liberty's dollar token. It obeys three of its five ECDSA keys. A quantum attacker who derives three takes any holder's USD1 and writes itself new ones, at once; market sales bring $3.6 million. To mint alone, one other key is enough.
 
 ## Evidence
 
@@ -361,13 +373,13 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - Sourcify and Etherscan (a Similar Match only) for 0x6a8dc6dbf909f542f2536edf8676d52630cf59e1: not verified; Etherscan shows only a Similar Match of 0xbe6e7581935360ae1a562d4702c318e0978c932f, a lead
 - Sourcify for 0x41675c099f32341bf84bfc5382af534df5c7461a: verified, name Safe
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
-- `value.usd` is what the run gets for new tokens in the exchange pools, at the price feeds: 26,091,169 WLFI, 2,773,490 USDT, 691,105 USDC, 12.40 WETH, 0.02 ETH. Every Uniswap pool of USD1 against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take USD1 were not run.
+- `value.usd` is what the Safe holds: nothing the tool prices.
+- Market sales, not counted in `value.usd`: new USD1 sold in the exchange pools pay 26,091,169 WLFI, 2,773,490 USDT, 691,105 USDC, 12.40 WETH, 0.02 ETH in the run. Every Uniswap pool of USD1 against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take USD1 were not run.
 - Ceiling: all 565,814,857 USD1 in existence are within reach, and new ones without limit. That is the token's supply, not money this Safe holds, so it stays out of `value.usd`.
 - Nothing stands between the order and its effect: no timelock, no module and no guard. It is one transaction.
 - The keys can be forged: one owner has sent a transaction (owner-5-sent), and two more signed the order of this Safe in transaction 0x6dca09ae, which shows their public keys. Two have shown none.
 - World Liberty's other Safe, gnosissafe-5be9a495, holds 10.0 million USD1 and controls WLFI. The two share no owner (owners, other-owners), so forging one doesn't open the other. This one reaches that USD1 too, through the token's code.
-- USD1 is minted through its governor contract 0xee9b1a09 (mint-owner). One of its three minters is a plain key, 0x87e00175 (key-minter, key-mints), and another needs two keys: walletsimple-0f33afb0-usd1-minter-keys. The Safe that runs the governor is safe-0d190b74-admin-owner-keys; it counts the money of the same pools, so don't add the two.
-- What the pools pay is the money of those who put it in, so `whose` is users.
+- USD1 is minted through its governor contract 0xee9b1a09 (mint-owner). One of its three minters is a plain key, 0x87e00175 (key-minter, key-mints), and another needs two keys: walletsimple-0f33afb0-usd1-minter-keys. The Safe that runs the governor is safe-0d190b74-admin-owner-keys.
 
 ### History
 

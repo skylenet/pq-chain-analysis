@@ -23,9 +23,9 @@ contract:
   upgradeable: "no"
   admin:
 value:
-  usd: 3242113
-  whose: users
-  basis: escrow
+  usd: 8
+  whose: operator
+  basis: held
 activity:
   txs_90d:
   last:
@@ -255,11 +255,23 @@ checks:
 - id: run
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/USAT.txt"
   says: "the run on a fork: what the forged keys take, and who is refused"
-  for: [what, evidence-3, justification, whose, notes]
+  for: [what, evidence-3, justification, notes]
 - id: run-test
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/Seven.t.sol"
   says: "the test that made it"
   for: [notes]
+- id: paid-in
+  tx: "0xb4d5d254e401e77eae8294588841a3250ca07e34a5262de9d2300bd180cde042"
+  to: "0x62b3a0f6ffc5efd7692053a9040fe44f9ac8c5cb"
+  ok: true
+  says: "0x6cb5b593 pays 0.005 ETH into this wallet"
+  for: [whose, notes]
+- id: funds-sister
+  tx: "0x2271ee65f65d7b8eb30bba94848e4d3ba1caa5b88498f71ab85ad92bc7e053bf"
+  to: "0xad95327b6fe075e58adff44d570d372946a92879"
+  ok: true
+  says: "the same account funds the wallet with four of the same owners"
+  for: [whose, notes]
 sources:
 - who: "parithosh:01a257b2-46d3, Claude"
   date: 2027-01-02
@@ -291,13 +303,14 @@ Rating: replaceOwner puts another account in an owner's place, by an order of th
 ### Checks
 
 - value at block 26,740,000: 0.01 ETH + 0 priced tokens = $8
-- `value.usd` is $8 that the wallet holds, and what the run gets for new USAT in the exchange pools, at the price feeds: 3,243,852 USDT, 1,453 USDC, 10.58 USDS. Nearly all of it comes from one Curve pool. Every Uniswap pool of USAT against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take USAT were not run.
+- `value.usd` is what the wallet holds: $8.
+- Market sales, not counted in `value.usd`: new USAT sold in the exchange pools pay 3,243,852 USDT, 1,453 USDC, 10.58 USDS in the run. Nearly all of it comes from one Curve pool. Every Uniswap pool of USAT against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take USAT were not run.
 - Ceiling: all 213,782,640 USAT in existence are within reach, by new code, and new ones without limit. That is the token's supply, not money this wallet holds, so it stays out of `value.usd`.
 - No wait and no limit: the third confirmation runs the order.
 - The keys can be forged: all five owners have sent transactions.
 - The wallet also owns the contract that bridges USAT, 0x18171f31 (bridge), on the card oadapterupgradeable-18171f31-dvn-escrow. Another wallet, contract-ad95327b-owner-keys, has four of the same five owners (sister), so the same three keys can open both.
 - The simulation gives owner accounts a few bytes of code that pass on a call. That stands for a transaction each forged key would send.
-- What the pools pay is the money of those who put it in, so `whose` is users.
+- Who paid in: 0.005 ETH from 0x6cb5b593, which also funded the sister wallet with four of the same owners (paid-in, funds-sister), and dust from that wallet. `whose` is operator.
 
 ### History
 

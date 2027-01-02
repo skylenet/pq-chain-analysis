@@ -23,9 +23,9 @@ contract:
   upgradeable: "yes"
   admin:
 value:
-  usd: 47213
-  whose: mixed
-  basis: escrow
+  usd: 1545
+  whose: operator
+  basis: held
 activity:
   txs_90d:
   last:
@@ -321,7 +321,7 @@ checks:
 - id: run
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/USDY.txt"
   says: "the run on a fork: what the forged keys take, and who is refused"
-  for: [what, evidence-3, justification, whose, notes]
+  for: [what, evidence-3, justification, notes]
 - id: run-test
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/Seven.t.sol"
   says: "the test that made it"
@@ -409,6 +409,24 @@ checks:
   min: 12
   says: "it has sent 12 transactions, so its public key is known"
   for: [what, notes]
+- id: eth-paid
+  tx: "0xc89678fb3faffe09c41f4d6b197abb95e991d0168d08960e0233e25edfd47279"
+  to: "0x3d85c41e1a24a970a93436bf6379f53317272d6c"
+  ok: true
+  says: "the Safe 0x3d85c41e pays 1 ETH into this one"
+  for: [whose, notes]
+- id: usdc-paid
+  tx: "0xee350e8b41346bf277c1173a37d34d6d729cc59462d60c201e8d3e7410ade178"
+  to: "0x30c0727dac53eb6cab8e4f93cfc4e6e630e7bc58"
+  ok: true
+  says: "the Safe 0x30c0727d pays 500 USDC into this one"
+  for: [whose, notes]
+- id: same-hands
+  tx: "0xd3589a3660b726c57806162a52db1132e9c52a450542358f17c6df9b1874606f"
+  to: "0x3d85c41e1a24a970a93436bf6379f53317272d6c"
+  ok: true
+  says: "the account that created USDY sends an order of 0x3d85c41e"
+  for: [whose, notes]
 sources:
 - who: "parithosh:01a257b2-46d3, Claude"
   date: 2027-01-02
@@ -421,7 +439,7 @@ related: [ondomintburnadapter-a6275720-dvn-mint]
 
 ## What happens
 
-This Safe mints Ondo's USDY and can replace its code. It obeys four of its seven ECDSA keys. A quantum attacker with four takes any holder's USDY and makes new ones, at once. Selling them brings about $46,000. With a key of one of Ondo's registered customers too, its contract pays $10.0 million.
+This Safe mints Ondo's USDY and can replace its code. It obeys four of its seven ECDSA keys. A quantum attacker with four takes any holder's USDY and makes new ones, at once. Market sales bring about $46,000. With a key of one of Ondo's registered customers too, its contract pays $10.0 million.
 
 ## Evidence
 
@@ -444,13 +462,14 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - Sourcify for 0x1a694a09494e214a3be3652e4b343b7b81a73ad7: verified, name GnosisSafeProxy
 - Sourcify for 0xd9db270c1b5e3bd161e8c8503c55ceabee709552: verified, name GnosisSafe
 - value at block 26,740,000: 0.68 ETH + 1 priced token = $1,545
-- `value.usd` is what the Safe's own keys get: $1,545 that it holds, and $45,668 for new USDY in Uniswap's pools, at the price feeds: 45,453 USDC, 5.06 USDT, 0.14 ETH. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take USDY were not run.
+- `value.usd` is what the Safe holds: $1,545.
+- Market sales, not counted in `value.usd`: new USDY sold in the exchange pools pay 45,453 USDC, 5.06 USDT, 0.14 ETH in the run. Every Uniswap pool of USDY against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take USDY were not run.
 - Outside that value: with one more forged key, that of a customer registered with Ondo such as 0x4e057799 (registered, customer, customer-sent), Ondo's instant manager 0xa42613c2 paid 9,999,906 USDC for new USDY in the run. It pays one customer up to $10 million a day and all of them up to $15 million (redeem-limit).
 - Ceiling: all 1,087,802,813 USDY in existence are within reach, and new ones without limit. That is the token's supply, not money this Safe holds, so it stays out of `value.usd`.
 - Nothing stands between the order and its effect: no timelock, no module and no guard. It is one transaction.
 - The keys can be forged: six of the seven owners have sent transactions.
 - The Safe also owns Ondo's LayerZero bridge for USDY, on the card ondomintburnadapter-a6275720-dvn-mint, and is an admin of a price oracle of USDY, 0xbaec2b9f, and of its older manager, 0x25a103a1 (bridge, oracle-admin, manager-admin). What those allow was not run.
-- What the pools pay is the money of those who put it in. The $1,545 the Safe holds are the other 3% of the value; they count as the operator's, because no check shows otherwise. So `whose` is mixed.
+- Who paid in: 1 ETH and 500 USDC from two other Safes, 0x3d85c41e and 0x30c0727d. The accounts that created USDY and this Safe send those Safes' orders (eth-paid, usdc-paid, same-hands). `whose` is operator.
 
 ### History
 

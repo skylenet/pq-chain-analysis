@@ -23,9 +23,9 @@ contract:
   upgradeable: "yes"
   admin:
 value:
-  usd: 2745
-  whose: users
-  basis: escrow
+  usd: 0
+  whose:
+  basis: held
 activity:
   txs_90d:
   last:
@@ -273,7 +273,7 @@ checks:
 - id: run
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/U.txt"
   says: "the run on a fork: what the forged keys take, and who is refused"
-  for: [what, evidence-3, justification, whose, notes]
+  for: [what, evidence-3, justification, notes]
 - id: run-test
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/Seven.t.sol"
   says: "the test that made it"
@@ -338,7 +338,7 @@ related: []
 
 ## What happens
 
-This Safe mints U, the dollar token of United Stables, and can replace its code. It obeys two of its four ECDSA keys. A quantum attacker who derives two takes any holder's U and mints new ones without limit, at once. Few U trade on Ethereum: selling new ones brings about $2,700.
+This Safe mints U, the dollar token of United Stables, and can replace its code. It obeys two of its four ECDSA keys. A quantum attacker who derives two takes any holder's U and mints new ones without limit, at once. Few U trade on Ethereum: market sales bring about $2,700.
 
 ## Evidence
 
@@ -361,12 +361,12 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - Sourcify and Etherscan (a Similar Match only) for 0x59f94ade4f881f21ea608ad4448bf70b78e37187: not verified; Etherscan shows only a Similar Match of 0xbe6e7581935360ae1a562d4702c318e0978c932f, a lead
 - Sourcify for 0x41675c099f32341bf84bfc5382af534df5c7461a: verified, name Safe
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
-- `value.usd` is what the run gets for new tokens in the exchange pools, at the price feeds: 2,228 USDC, 450.00 USDT, 0.04 ETH. Every Uniswap pool of U against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take U were not run.
+- `value.usd` is what the Safe holds: nothing the tool prices.
+- Market sales, not counted in `value.usd`: new U sold in the exchange pools pay 2,228 USDC, 450.00 USDT, 0.04 ETH in the run. Every Uniswap pool of U against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take U were not run.
 - Ceiling: all 607,151,200 U in existence are within reach, and new ones without limit. That is the token's supply, not money this Safe holds, so it stays out of `value.usd`.
 - Nothing stands between the order and its effect: no timelock, no module and no guard. It is one transaction.
 - The keys can be forged: two owners have sent transactions, and two are enough.
 - A way with one key: 0x2e3cd271, which this Safe owns, lets its operator 0x2f012025, a plain key, mint U, at most 20,000,000 at a time and only to accounts this Safe has listed (auto-owner, operator, operator-key, limit). It was not run.
-- What the pools pay is the money of those who put it in, so `whose` is users.
 
 ### History
 

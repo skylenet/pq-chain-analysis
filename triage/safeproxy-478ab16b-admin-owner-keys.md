@@ -23,9 +23,9 @@ contract:
   upgradeable: "yes"
   admin:
 value:
-  usd: 94
-  whose: mixed
-  basis: escrow
+  usd: 8
+  whose:
+  basis: held
 activity:
   txs_90d:
   last:
@@ -304,7 +304,7 @@ checks:
 - id: run
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/XLA.txt"
   says: "the run on a fork: what the forged keys take, and who is refused"
-  for: [what, evidence-3, justification, whose, notes]
+  for: [what, evidence-3, justification, notes]
 - id: run-test
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/dfd855aaff65a072533b865de8b588ca948d7444/token-controllers/runs/Seven.t.sol"
   says: "the test that made it"
@@ -321,7 +321,7 @@ related: []
 
 ## What happens
 
-This Safe can replace the code of XLA, the token of Xsolla. It obeys three of its five ECDSA keys. A quantum attacker who derives three takes any holder's XLA and writes itself new ones without limit, at once. Few trade on Ethereum: selling new ones brings about $86.
+This Safe can replace the code of XLA, the token of Xsolla. It obeys three of its five ECDSA keys. A quantum attacker who derives three takes any holder's XLA and writes itself new ones without limit, at once. Few trade on Ethereum: market sales bring about $86.
 
 ## Evidence
 
@@ -342,12 +342,13 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - eth_getCode at block 26,740,000: 123 bytes
 - Sourcify for 0x478ab16b3129698623094a06c40ad7715cccd92a: verified, name SafeProxy
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $8
-- `value.usd` is $8 that the Safe holds, and what the run gets for new tokens in the exchange pools, at the price feeds: 43.60 USDT, 42.78 USDC. Every Uniswap pool of XLA against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take XLA were not run.
+- `value.usd` is what the Safe holds: $8.
+- Market sales, not counted in `value.usd`: new XLA sold in the exchange pools pay 43.60 USDT, 42.78 USDC in the run. Every Uniswap pool of XLA against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take XLA were not run.
 - Ceiling: all 1,000,000,000 XLA in existence are within reach, and new ones without limit. That is the token's supply, not money this Safe holds, so it stays out of `value.usd`.
 - Nothing stands between the order and its effect: no timelock, no module and no guard. It is one transaction.
 - The keys can be forged: four of the five owners have sent transactions.
 - The Safe also gives out the roles of XLA. Naming a minter makes no new tokens today: the supply is at the cap in the code, and a mint by a named minter was refused in a run (XLA_role.txt). New code has no such cap.
-- What the pools pay is the money of those who put it in. The $8 the Safe holds are the other 9% of the value; they count as the operator's, because no check shows otherwise. So `whose` is mixed.
+- Who paid in: 0.005 ETH from a wallet that pays out for many accounts, so nothing shows whose it was. `whose` is left open.
 
 ### History
 

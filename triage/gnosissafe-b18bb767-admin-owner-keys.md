@@ -23,9 +23,9 @@ contract:
   upgradeable: "yes"
   admin:
 value:
-  usd: 83234
-  whose: users
-  basis: escrow
+  usd: 18
+  whose: operator
+  basis: held
 activity:
   txs_90d:
   last:
@@ -306,7 +306,7 @@ checks:
 - id: run
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/STRK.txt"
   says: "the run on a fork: what the forged keys take, and who is refused"
-  for: [what, evidence-3, justification, whose, notes]
+  for: [what, evidence-3, justification, notes]
 - id: run-test
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/Seven.t.sol"
   says: "the test that made it"
@@ -337,6 +337,18 @@ checks:
   has: "_mint(account, amount);"
   says: "a minter mints any amount: the code has no cap"
   for: [what, notes]
+- id: paid-in
+  tx: "0xb1a87ba42bd29eb0a4c8fc7616f66b1935aa557b9d81547ddb5354324b52e1e7"
+  to: "0xb18bb767638bca324d158b7c7189e1a28aeb9eb4"
+  ok: true
+  says: "0x5751a831 pays 0.01 ETH into this Safe"
+  for: [whose, notes]
+- id: funds-creator
+  tx: "0x649f740a81e7e82001fbd04a8ccc7296ec211ebf70991fcf182b5b49a99c9b89"
+  to: "0x59232ac80e6d403b6381393e52f4665eca328558"
+  ok: true
+  says: "the same account funds the creator of this Safe"
+  for: [whose, notes]
 sources:
 - who: "parithosh:01a257b2-46d3, Claude"
   date: 2027-01-02
@@ -372,13 +384,14 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - Sourcify for 0xb18bb767638bca324d158b7c7189e1a28aeb9eb4: verified, name GnosisSafeProxy
 - Sourcify for 0xd9db270c1b5e3bd161e8c8503c55ceabee709552: verified, name GnosisSafe
 - value at block 26,740,000: 0.01 ETH + 0 priced tokens = $18
-- `value.usd` is $18 that the Safe holds, and what the run gets for new tokens in the exchange pools, at the price feeds: 22,922 USDC, 39.02 WETH, 37.80 USDT, 0.12 ETH. Every Uniswap pool of STRK against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take STRK were not run.
+- `value.usd` is what the Safe holds: $18.
+- Market sales, not counted in `value.usd`: new STRK sold in the exchange pools pay 22,922 USDC, 39.02 WETH, 37.80 USDT, 0.12 ETH in the run. Every Uniswap pool of STRK against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take STRK were not run.
 - Ceiling: the token has no cap, so new STRK have no limit beside the 10,211,900,000 that exist. Nobody's own STRK can be moved this way.
 - Nothing stands between the order and its effect: no timelock, no module and no guard. It is one transaction.
 - The keys can be forged: four of the six owners have sent transactions.
 - One more minter exists, the contract 0xca14076a, which its source names MintManager (other-minter). Who can make it mint was not read.
 - The contract 0xce5485cf, a deposit of Starknet's bridge, holds 4.44 billion STRK (bridge). Whether new STRK sent through it can be sold on Starknet was not run.
-- What the pools pay is the money of those who put it in, so `whose` is users.
+- Who paid in: gas money from 0x5751a831, which also funds the account that created this Safe (paid-in, funds-creator), and from 0x927e868f. `whose` is operator.
 
 ### History
 

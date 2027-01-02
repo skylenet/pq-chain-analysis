@@ -23,9 +23,9 @@ contract:
   upgradeable: "yes"
   admin:
 value:
-  usd: 3642550
-  whose: users
-  basis: escrow
+  usd: 0
+  whose:
+  basis: held
 activity:
   txs_90d:
   last:
@@ -318,7 +318,7 @@ checks:
 - id: run
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/USD1_mint.txt"
   says: "the run on a fork: what the forged keys take, and who is refused"
-  for: [what, evidence-3, justification, whose, notes]
+  for: [what, evidence-3, justification, notes]
 - id: run-test
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c52aa0a80fc9c8938cbb34f418924dd5ec9b074e/token-controllers/runs/Seven.t.sol"
   says: "the test that made it"
@@ -335,7 +335,7 @@ related: [safe-6a8dc6db-admin-owner-keys, walletsimple-0f33afb0-usd1-minter-keys
 
 ## What happens
 
-This Safe runs the contract that mints USD1, World Liberty's dollar token. It obeys three of its six ECDSA keys. A quantum attacker who derives three mints without limit, at once; selling them brings $3.6 million. An easier way exists: one other plain key may mint USD1 too.
+This Safe runs the contract that mints USD1, World Liberty's dollar token. It obeys three of its six ECDSA keys. A quantum attacker who derives three mints without limit, at once; market sales bring $3.6 million. An easier way exists: one other plain key may mint USD1 too.
 
 ## Evidence
 
@@ -358,13 +358,13 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 - Sourcify and Etherscan (a Similar Match only) for 0x0d190b74308669e8f4fe7dbce3466169b285289d: not verified; Etherscan shows only a Similar Match of 0xbe6e7581935360ae1a562d4702c318e0978c932f, a lead
 - Sourcify for 0x41675c099f32341bf84bfc5382af534df5c7461a: verified, name Safe
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
-- `value.usd` is what the run gets for new tokens in the exchange pools, at the price feeds: 26,091,169 WLFI, 2,773,490 USDT, 691,105 USDC, 12.40 WETH, 0.02 ETH. Every Uniswap pool of USD1 against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take USD1 were not run.
+- `value.usd` is what the Safe holds: nothing the tool prices.
+- Market sales, not counted in `value.usd`: new USD1 sold in the exchange pools pay 26,091,169 WLFI, 2,773,490 USDT, 691,105 USDC, 12.40 WETH, 0.02 ETH in the run. Every Uniswap pool of USD1 against a large token was read, and Curve's. Each sale stops once the price has moved far, so it is a lower bound. Lending markets that take USD1 were not run.
 - Ceiling: new USD1 have no limit beside the 565,814,857 that exist. That is the token's supply, not money this Safe holds, so it stays out of `value.usd`.
 - Nothing stands between the order and its effect: no timelock, no module and no guard. It is one transaction.
 - Fewest keys to mint USD1: one. The plain key 0x87e00175 is a minter and minted alone (key-minter, key-mints). The third minter needs two keys: walletsimple-0f33afb0-usd1-minter-keys. The admin can take either role away in one call.
 - The keys can be forged: four of the six owners have sent transactions.
-- USD1's code is changed by another Safe, safe-6a8dc6db-admin-owner-keys, with which this one shares no owner. Both cards count the money of the same pools, so don't add them.
-- What the pools pay is the money of those who put it in, so `whose` is users.
+- USD1's code is changed by another Safe, safe-6a8dc6db-admin-owner-keys, with which this one shares no owner.
 
 ### History
 
