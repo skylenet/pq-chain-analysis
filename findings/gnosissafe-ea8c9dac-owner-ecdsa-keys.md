@@ -289,6 +289,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: All checks re-ran at block 26,738,500; value.usd includes the senPYUSDmain vault shares at convertToAssets, senRLUSDv2 vault shares at convertToAssets, and the rest of the claims are unchanged."
   claims: "5284cfe933bb5006ac888851357f21f5e802f342d46176bc093352c7ad9c7d95"
+- who: "CPerezz:census-01a28342-ConfirmB, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: value.usd $2,151,517 equals the tool's figure (verify --value, deposits net of debt); senRLUSDv2 and senPYUSDmain come to about $2.15M; changed text matches; nothing else changed."
+  claims: "5284cfe933bb5006ac888851357f21f5e802f342d46176bc093352c7ad9c7d95"
 related: []
 ---
 

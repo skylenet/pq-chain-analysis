@@ -247,6 +247,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: All checks re-ran at block 26,738,500; value.usd includes the steakUSDC vault shares at convertToAssets, and the rest of the claims are unchanged."
   claims: "149436f34399fcbb9c45c7b6b43b14a990e396e1744155770a748b075688cb48"
+- who: "CPerezz:census-01a28342-StampD, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: verify.py --value gives $1,455,421 (was $0), equal to the file; only value, its words and a History line changed; selector fits the singleton."
+  claims: "149436f34399fcbb9c45c7b6b43b14a990e396e1744155770a748b075688cb48"
 related: []
 ---
 

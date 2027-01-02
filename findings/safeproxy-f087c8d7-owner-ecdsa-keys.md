@@ -293,6 +293,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: All checks re-ran at block 26,738,500; value.usd includes the Aave v3 deposit, spUSDT vault shares at convertToAssets, and the rest of the claims are unchanged."
   claims: "05c35cdfbdf6dc7cfdc3c547a36529dd47f36fb4a9cd1481c018cc00b2ebb4d5"
+- who: "CPerezz:census-01a28342-StampD, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: verify.py --value gives $1,740,982 (was $153), equal to the file; only value, its words and a History line changed; selector fits the singleton."
+  claims: "05c35cdfbdf6dc7cfdc3c547a36529dd47f36fb4a9cd1481c018cc00b2ebb4d5"
 related: []
 ---
 

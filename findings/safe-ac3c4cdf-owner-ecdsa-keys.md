@@ -264,6 +264,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: All checks re-ran at block 26,738,500; value.usd includes the Aave v3 deposit, and the rest of the claims are unchanged."
   claims: "de4a59892ee3d22dcd97cba66a0c01ec039465149029fe82fb7c49e36eb31f61"
+- who: "CPerezz:census-01a28342-StampD, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: verify.py --value gives $1,225,834 (was $28), equal to the file; only value, its words and a History line changed; selector fits the singleton."
+  claims: "de4a59892ee3d22dcd97cba66a0c01ec039465149029fe82fb7c49e36eb31f61"
 related: []
 ---
 
