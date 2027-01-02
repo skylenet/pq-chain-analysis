@@ -24,7 +24,7 @@ contract:
   admin:
 value:
   usd: 109165
-  whose:
+  whose: operator
   basis: held
 activity:
   txs_90d:
@@ -322,6 +322,21 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/913ef7c6db0c9469a9aaca6f63f0a2ff8174e28a/token-controllers/c6cde7c3/README.md"
   says: "the supplies with their prices, what could stop it, and everything else the wallet runs"
   for: [notes]
+- id: first-supply
+  tx: "0x2f1c5c2b44f771e942a8506148e256f94f1a464babc938ae0690c6e34cd79190"
+  ok: true
+  says: "0x36928500 creates USDT with a first supply of 100,000"
+  for: [whose, notes]
+- id: first-sent
+  tx: "0x4afc4e7f282e9de371199df62803ce1f51722f1c669fd69dda57eeceee2d7680"
+  to: "0xdac17f958d2ee523a2206206994597c13d831ec7"
+  ok: true
+  says: "the same account sends 99,900 of them to this wallet; 100 came just before"
+  for: [whose, notes]
+- id: usdt-in
+  ref: "https://github.com/ethereum/pq-chain-analysis/blob/6cd31c2f4c6fb32cfe82f7d307067f3bf6512d8a/token-controllers/c6cde7c3/usdt-in.md"
+  says: "every USDT the wallet ever issued, received, destroyed and sent, adding up to what it holds"
+  for: [whose, notes]
 sources:
 - who: "parithosh:01a25a43-beea, Claude"
   date: 2027-01-02
@@ -352,16 +367,13 @@ Rating: owners replace owners, by an order of the wallet itself, and a new owner
 
 ### Checks
 
-- `value.usd` is what the wallet itself holds, $109,165, almost all USDT. **The tokens it can mint are not held and not counted.**
+- `value.usd` is what the wallet itself holds, $109,165, almost all USDT. That money is Tether's own: 99.88% of the 108,984 USDT are units it made itself, the first supply of 100,000 and the rest of an early issue (first-supply, first-sent, usdt-in). The ETH here, 0.19, is another 0.3%. **The tokens it can mint are not held and not counted.**
 - Up to the token's supply, holders could lose: USDT $80.2B, LEO $5.9B, XAUt $2.9B (80,277,818,764, 660,000,000 and 827,418 units; DefiLlama at the block's time: $0.9993, $8.98, $3,541.64). That is a ceiling and not what an attacker gets.
 - The run sends each confirmation from a real owner's account, which stands for a transaction signed with its forged key. Two confirmations leave the order waiting; a stranger's call is refused.
 - What could stop it: only this wallet can freeze a USDT address, so the real owners could try with their own keys. Three forged keys can remove the other three owners first (run). No contract pays out for the made-up units: USDT's redeem destroys the wallet's own units and pays nothing. What they bring on markets was not counted.
 - The wallet also owns aUSD₮, two versions of EURT, CNHT and MXNT, each with 20 to 50 million units, and the gold vault behind aUSD₮, which held 0.0139 XAUt (read).
 
-### Questions
-
-- Whose are the 108,984 USDT that the wallet holds: Tether's own, or sent there by others? That was not read. The rating does not depend on it.
-
 ### History
 
 - 2027-01-02: filed for #7194, from the search of who controls the large tokens.
+- 2027-01-02: `whose` is `operator`: the source of its USDT was read (#7194).
