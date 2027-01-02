@@ -2,9 +2,9 @@
 id: astherusvault-604dd02d-rotate-signer-before-migrating
 format: 2
 title: Aster vault withdrawals stop unless two fixed signers migrate to the right code
-status: candidate
-severity: INFORMATIONAL
-justification: Breaks only if a signer moves to code that cannot answer the vault's check; only an upgrade replaces the two.
+status: confirmed
+severity: HIGH
+justification: If a signer takes real code, users' deposits lock until the Safe upgrades the vault or registers a validator set.
 category: migration-notice
 unfixed: third-party
 pattern: PQ-17
@@ -25,8 +25,8 @@ value:
   whose: users
   basis: held
 activity: {}
-impact: liveness
-action: Before either signer moves to real code, give that code a Safe's checkSignatures, or upgrade the vault to new signers.
+impact: funds-locked
+action: Upgrade the vault to new signers, or register a validator set, before either signer's account takes real code.
 evidence_level: source
 checks:
 - id: p2
@@ -138,15 +138,15 @@ checks:
   to: 26577796
   count: 1
   has: "5b27f4b3a264145f4decbca5cf5b3a407ed230172d38a35b7be691035815a528"
-  says: "that set, the only one ever added, was removed at block 26,577,796"
-  for: [what, notes]
+  says: "the set with this hash was removed at block 26,577,796"
+  for: [notes]
 - id: vset-power
   call: "0x604dd02d620633ae427888d41bfd15e38483736e"
   fn: availableValidators(bytes32)(uint256)
   args: ["0x5b27f4b3a264145f4decbca5cf5b3a407ed230172d38a35b7be691035815a528"]
   is: 0
-  says: "the set has no power left, so the first path accepts nobody until a new set is added"
-  for: [what, notes]
+  says: "the removed set has no power at the block"
+  for: [notes]
 - id: upgrade
   source: '0x2cc878ac49c3bf8b0f2b053af7845ba6590eec4f'
   file: contracts/AstherusVault.sol
@@ -195,6 +195,131 @@ checks:
   has: 'keccak256(bytes("Aster"))'
   says: "the signature domain of the withdrawals is named Aster"
   for: [project]
+- id: v-proxy-validator
+  call: '0x604dd02d620633ae427888d41bfd15e38483736e'
+  fn: WITHDRAW_VALIDATOR()(address)
+  is: '0x1006511304aada32ea80a259dcf140a6ecbd30dc'
+  says: through the proxy, the vault's withdraw validator is 0x10065113
+  for: [what, evidence-1, notes]
+- id: v-imm
+  source: '0x1006511304aada32ea80a259dcf140a6ecbd30dc'
+  file: contracts/AsterWithdrawValidator.sol
+  line: 15
+  has: address public immutable BUSINESS_SIGNER;
+  says: the business signer is immutable in the validator
+  for: [what, justification, notes]
+- id: v-imm-ledger
+  source: '0x1006511304aada32ea80a259dcf140a6ecbd30dc'
+  file: contracts/AsterWithdrawValidator.sol
+  line: 16
+  has: address public immutable LEDGER_SIGNER;
+  says: the ledger signer is immutable in the validator
+  for: [what, justification, notes]
+- id: v-biz-nonce
+  nonce: '0x71c91e0cff08242739ebc4411f36deb400523bd0'
+  is: 0
+  says: the business signer has sent no transaction
+  for: [notes]
+- id: v-ledger-nonce
+  nonce: '0xa35eb116bd85f05c56bfd7d62945b394ad744fbb'
+  is: 0
+  says: the ledger signer has sent no transaction
+  for: [notes]
+- id: tl-executor
+  call: '0x20f4e8cbf7c0062464e1496164b6847112ec41bf'
+  fn: hasRole(bytes32,address)(bool)
+  args:
+  - '0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63'
+  - '0x1FE3Fe2Ddd19AB58B0c56054a5AF217Afb27eCEA'
+  is: 'true'
+  says: the Safe can execute timelock operations
+  for: [evidence-3, action, notes]
+- id: safe-owners
+  call: '0x1fe3fe2ddd19ab58b0c56054a5af217afb27ecea'
+  fn: getOwners()(address[])
+  is:
+  - '0xe8a17d35ef62944463b54727a8794c56b9283cf7'
+  - '0x1b50157cbddc1a10605058c61782be828928b6ee'
+  - '0xedcb08f3359ebff9079aeeb1988522710e5b5524'
+  - '0x121af8ecbcdae0ebaed236401c3f0d72274ab992'
+  - '0x9fde8ab7bf1b72d3c472834186ae5499e2d3682c'
+  - '0x9f629c74617bcb41cc050ac7cf7fec36666686c4'
+  - '0x5cf079ed2f240646a26d05d26a11a5a2b1c2d09d'
+  says: the Safe has seven owners
+  for: [evidence-3, action, notes]
+- id: admin-safe
+  call: '0x604dd02d620633ae427888d41bfd15e38483736e'
+  fn: hasRole(bytes32,address)(bool)
+  args:
+  - '0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775'
+  - '0x1FE3Fe2Ddd19AB58B0c56054a5AF217Afb27eCEA'
+  is: 'true'
+  says: the Safe holds the vault's admin role
+  for: [evidence-3, action, notes]
+- id: admin-count
+  call: '0x604dd02d620633ae427888d41bfd15e38483736e'
+  fn: getRoleMemberCount(bytes32)(uint256)
+  args:
+  - '0xa49807205ce4d355092ef5a8a18f56e8913cf4a201fbe287825b095693c21775'
+  is: '1'
+  says: the Safe is the only member of the vault's admin role
+  for: [notes]
+- id: add-validator
+  source: '0x2cc878ac49c3bf8b0f2b053af7845ba6590eec4f'
+  file: contracts/AstherusVault.sol
+  line: 157
+  has: function addValidator(ValidatorInfo[] calldata validators) external onlyRole(ADMIN_ROLE) {
+  says: the vault's admin role can register a new validator set
+  for: [action, notes]
+- id: add-validator-power
+  source: '0x2cc878ac49c3bf8b0f2b053af7845ba6590eec4f'
+  file: contracts/AstherusVault.sol
+  line: 167
+  has: availableValidators[validatorHash] = totalPower;
+  says: registering a set gives it power for the first path
+  for: [action, notes]
+- id: first-path-check
+  source: '0x2cc878ac49c3bf8b0f2b053af7845ba6590eec4f'
+  file: contracts/AstherusVault.sol
+  line: 429
+  has: 'require(totalPower > 0, "validator illegal");'
+  says: the first path needs a registered set with power
+  for: [action, notes]
+- id: v-wc-biz
+  source: '0x1006511304aada32ea80a259dcf140a6ecbd30dc'
+  file: contracts/AsterWithdrawValidator.sol
+  line: 45
+  has: if (!checkBusinessSignature(businessInfo.withdrawId, userDigest, signatureInfo.businessSignature)) {
+  says: withdrawCheck reverts unless the business signature passes
+  for: [what, evidence-1, notes]
+- id: v-wc-ledger
+  source: '0x1006511304aada32ea80a259dcf140a6ecbd30dc'
+  file: contracts/AsterWithdrawValidator.sol
+  line: 48
+  has: if (!checkLedgerSignature(businessInfo.withdrawId, businessInfo.userAddress, businessInfo.tokenNameHash, amountHash, signatureInfo.ledgerSignature)) {
+  says: withdrawCheck reverts unless the ledger signature passes
+  for: [what, evidence-1, notes]
+- id: v-biz-check
+  source: '0x1006511304aada32ea80a259dcf140a6ecbd30dc'
+  file: contracts/AsterWithdrawValidator.sol
+  line: 172
+  has: return SignatureChecker.isValidSignatureNow(BUSINESS_SIGNER, MessageHashUtils.toEthSignedMessageHash(digest), signature);
+  says: the business check compares against BUSINESS_SIGNER
+  for: [what, evidence-1, notes]
+- id: v-ledger-check
+  source: '0x1006511304aada32ea80a259dcf140a6ecbd30dc'
+  file: contracts/AsterWithdrawValidator.sol
+  line: 191
+  has: return SignatureChecker.isValidSignatureNow(LEDGER_SIGNER, MessageHashUtils.toEthSignedMessageHash(digest), signature);
+  says: the ledger check compares against LEDGER_SIGNER
+  for: [what, evidence-1, notes]
+- id: op-only
+  source: '0x2cc878ac49c3bf8b0f2b053af7845ba6590eec4f'
+  file: contracts/AstherusVault.sol
+  line: 363
+  has: ') external whenNotPaused onlyRole(OPERATE_ROLE) nonReentrant {'
+  says: only an operator sends the second withdrawal
+  for: [what, notes]
 sources:
 - study: eip-8151-impact
   who: Claude (families read, judged from bytecode or placed by measured rules)
@@ -218,34 +343,41 @@ reviews:
     second path''s two signers are fixed in code. Register a replacement validator set with addValidator before
     any validator''s account moves to real code. INFORMATIONAL PQ-17 (confirmed), re-rated from the old unrated
     entry. Refuter agreed.'
+- who: "skylenet:01a2d687-489f-7108-adc0-00a8830a993c, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: withdrawCheck requires both immutable signers, replaceable only by the timelock Safe's upgrade or a new validator set; the $162.6M held is users' deposits."
+  claims: "833f3907dc26551bef1c646e2a033af42c8df219a664808368d5315c54545d1f"
 related: []
 ---
 
 ## What happens
 
-Aster's vault holds users' deposits. An operator pays a withdrawal when two signers fixed in a second contract sign it. A signer whose account takes real code can no longer sign with ECDSA. Withdrawals then stop, unless its new code answers the check that contract makes of a Safe.
+Aster's vault holds users' deposits. An operator pays withdrawals two fixed signers in a second contract sign. A signer whose account takes real code cannot sign with ECDSA. Withdrawals stop unless its new code answers the Safe check, or the team upgrades the vault or registers a validator set.
 
 ## Evidence
 
 - [withdrawCheck](https://etherscan.io/address/0x1006511304aada32ea80a259dcf140a6ecbd30dc#code) needs both the business and the ledger signer, set when the contract was deployed, and recovers a normal signature with ECDSA.
 - [SignatureChecker](https://etherscan.io/address/0x1006511304aada32ea80a259dcf140a6ecbd30dc#code) also asks a signer with code for checkSignatures: in a run, code that accepts the call passes and code that reverts does not.
-- [_authorizeUpgrade](https://etherscan.io/address/0x2cc878ac49c3bf8b0f2b053af7845ba6590eec4f#code) accepts only the timelock: a 4-of-7 Safe proposes there, with a one-day delay.
+- [_authorizeUpgrade](https://etherscan.io/address/0x2cc878ac49c3bf8b0f2b053af7845ba6590eec4f#code) accepts only the timelock: a 4-of-7 Safe proposes and executes there after one day, and holds the vault's admin role.
 
 ## Reviewer notes
 
 ### Mechanism
 
-The vault has two withdrawal paths. The first (AstherusVault.sol 328-348) needs a registered validator set. The only set ever added was removed at block 26,577,796, so nothing passes there until ADMIN_ROLE adds another. The second (358-389) asks the immutable WITHDRAW_VALIDATOR, 0x10065113, whose withdrawCheck needs a signature of the user, of BUSINESS_SIGNER and of LEDGER_SIGNER. Both signers are immutable there, and the validator is immutable in the vault's implementation, so replacing any of them takes new vault code.
+The vault has two withdrawal paths. The first (AstherusVault.sol 328-348) needs a registered validator set; the set removed at block 26,577,796 has no power at the block, and ADMIN_ROLE, the 4-of-7 Safe, can register another. The second (358-389) asks the immutable WITHDRAW_VALIDATOR, 0x10065113, whose withdrawCheck needs a signature of the user, of BUSINESS_SIGNER and of LEDGER_SIGNER. Both signers are immutable in that validator, and the validator is immutable in the vault's implementation: neither signer can be rotated in place. Replacing them takes a vault upgrade, which only the timelock accepts; the 4-of-7 Safe proposes and executes there, with a one-day delay.
 
 isValidSignatureNow (SignatureChecker.sol 30-81) recovers a 65-byte signature with ECDSA. A longer one starts with a type: 0 is ECDSA, and 1 calls checkSignatures(bytes32,bytes,bytes) on the signer, which passes when the call does not revert. Type 1 is refused for an account without code or with a 7702 delegation. So a signer keeps its say after it migrates, if its new code has that function.
 
-Unfixed, third-party: the depositors lose, and neither they nor the operator who sends the withdrawal can make a signer's account vouch. No direct call replaces a signer.
+Unfixed, third-party: the depositors lose, and neither they nor the operator who sends the withdrawal can make a signer's account vouch. No direct call replaces a signer. Rated HIGH: depositors would have their funds locked for good without an update, and the vault's own administration, the 4-of-7 Safe through the timelock or addValidator, can make one.
 
 ### Checks
 
-- Both signers have no code at the block, and have sent nothing.
-- Read from the vault's transactions: 2,482 withdrawals by the second path since the set was removed, and none by the first since block 26,200,000.
-- Ruled out: adding a validator set as the remedy, as this card said before. It would open the first path again and leave the second as it is.
+- Both signers have no code at the block and have sent nothing (nonce 0). Both are immutables of the validator, which has no setter.
+- Through the proxy at the block: WITHDRAW_VALIDATOR is 0x10065113 and TIMELOCK_ADDRESS is 0x20f4e8cb. The vault's ADMIN_ROLE is the Safe alone; the timelock's proposer and executor are the Safe, with a one-day delay; the Safe has seven owners and a threshold of four.
+- Ruled out: rotating either signer in place (no function writes them). Adding a validator set reopens the first path only; it does not change the second path's signers.
+- The last withdrawal (0x365c363b…, block 26,738,397) succeeded; the set removed at block 26,577,796 has no power at the block.
 - Not judged here: a user's own signature on the withdrawal, which the same function checks.
 
 ### History
@@ -253,3 +385,4 @@ Unfixed, third-party: the depositors lose, and neither they nor the operator who
 - 2026-11-19: reported by study eip-8151-impact.
 - 2026-12-02: reviewed again and rewritten from checks that were re-run.
 - 2026-12-29: out of `fixed/` and rewritten at block 26,738,500, by parithosh:01a257b2-46d3 (#209): the validator set it named was removed, and withdrawals use the second path.
+- 2027-01-02: confirmed and re-rated HIGH, from INFORMATIONAL: a signer's migration locks depositors' funds, not only the signer's, and the Safe can upgrade or reopen the path.
