@@ -211,8 +211,8 @@ checks:
   says: "every route read at block 26,740,000: its peer, verifier set, quorum keys and the delegate's keys"
   for: [what, notes]
 - id: "home-lock"
-  ref: "https://github.com/skylenet/pq-chain-analysis/blob/3645ab6784b673008879c6ed74e70fcf9834e8bc/minter-homes/pangea-launch-peers/README.md"
-  says: "Solana's adapter store, its 802,380,050.744415 THALASSA escrow, its peer and limit, and the admin who could close the route"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/a0cf462e5234214e20b5fd5862f7076ab50ed4a1/minter-homes/pangea-launch-peers/README.md"
+  says: "Solana's adapter store, its THALASSA escrow, its peer and limit, and its admin, the splitter's AUTHORITY PDA"
   for: [what, evidence-3, justification, notes]
 - id: "run"
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/8e809afa1e9fe08fabf05bcc14b68134f6ae5072/message-minters-below-24/run-1.txt"
@@ -234,6 +234,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Four routes need two keys; Solana's adapter locks 802,380,050.744415 THALASSA that forged units sent home redeem; the factory pins the routes and the store admin's switch is not a fix."
   claims: "85f5d6d65cf593704deb543803fe29891b491b9ac6530b52d34dd6e1fb7f5153"
+- who: "skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Every fact and check re-ran at block 26,740,000: the four routes need two keys each (0x5fa03555 with 0xa4fe5a5b or 0xa59ba433), the launch factory pins the routes and the LaunchOwner has no setDelegate and is sealed; Solana's adapter store locks 802,380,050.744415 THALASSA that forged units sent home redeem; its admin is the launch splitter's AUTHORITY PDA, not a plain key, the splitter has no instruction to pause a store or set a peer after launch, pauser and unpauser are none, and the OFT program has no upgrade authority; the splitter program's upgrade authority is a plain key and closing the route leaves holders stuck, so no fix can be counted on; CRITICAL holds."
+  claims: "0fb6eddcfcc259822e1da2abf03baa4306599157d0a1589d1e3009550b70224d"
 related: []
 ---
 
@@ -245,33 +251,31 @@ THALASSA is a LayerZero launch token: it mints on a message from BNB Chain, Base
 
 - [Its code](https://etherscan.io/address/0xa96a9a24d9d18471339419dd00ef896394abd6ea#code) mints whatever amount a delivered message states.
 - [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once two of five optional verifiers approve; the two cheapest need one signature each.
-- In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/8e809afa1e9fe08fabf05bcc14b68134f6ae5072/message-minters-below-24/run-1.txt), test keys in the verifiers' place mint 1,000,000,000 THALASSA; the balances on Ethereum add up to 200,812,996. [Solana's lock](https://github.com/skylenet/pq-chain-analysis/blob/3645ab6784b673008879c6ed74e70fcf9834e8bc/minter-homes/pangea-launch-peers/README.md) holds 802,380,050.744415 THALASSA.
+- In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/8e809afa1e9fe08fabf05bcc14b68134f6ae5072/message-minters-below-24/run-1.txt), test keys in the verifiers' place mint 1,000,000,000 THALASSA; the balances on Ethereum add up to 200,812,996. [Solana's lock](https://github.com/skylenet/pq-chain-analysis/blob/a0cf462e5234214e20b5fd5862f7076ab50ed4a1/minter-homes/pangea-launch-peers/README.md) holds 802,380,050.744415 THALASSA.
 
 ## Reviewer notes
 
 ### Mechanism
 
-The endpoint delivers a message once the receive library has the approvals asked for; the token checks its sender and mints at OFT.sol:85.
+The receive library passes a message once its verifiers sign; the token checks its sender and mints at OFT.sol:85.
 
-Peers: BNB Chain, Base, Solana and Robinhood Chain. Each route takes 0 required, 2 optional: 2 of 5 on the first three, 2 of 3 on Robinhood Chain. Verifiers: 0x38027580 (2 signers), 0x589dedbd (2), 0x5fa03555 (1), 0xa4fe5a5b (1), 0xa59ba433 (1). Two keys suffice: 0x5fa03555 with 0xa4fe5a5b or 0xa59ba433 (0xa59ba433 on Robinhood Chain). Who can change them: nobody. The delegate, launch factory 0xf7052a4e, pins each route at launch; the owner, LaunchOwner 0x0a36b771, has no setDelegate and is sealed.
+Peers: BNB Chain, Base, Solana, Robinhood Chain; 0 required, 2 optional each (2 of 5, 2 of 5, 2 of 5, 2 of 3). Verifiers: 0x38027580 (2), 0x589dedbd (2), 0x5fa03555 (1), 0xa4fe5a5b (1), 0xa59ba433 (1); two keys suffice (0x5fa03555 with 0xa4fe5a5b or 0xa59ba433). Who can change them: nobody; the delegate, factory 0xf7052a4e, pins each route; the owner, LaunchOwner 0x0a36b771, has no setDelegate and is sealed.
 
-The Solana peer is an adapter store, BezXTiYoTFZ8f5WwJuxQycoEyLuysoZY2bQdDfeS4zMz, locking 802,380,050.744415 THALASSA; a genuine return message unlocks it ([record](https://github.com/skylenet/pq-chain-analysis/blob/3645ab6784b673008879c6ed74e70fcf9834e8bc/minter-homes/pangea-launch-peers/README.md)). Its admin can pause the store or replace its peer; closing the route leaves holders stuck, so it is not a fix. Not matched to the deployed program.
+The Solana peer is an adapter store, BezXTiYoTFZ8f5WwJuxQycoEyLuysoZY2bQdDfeS4zMz, locking 802,380,050.744415 THALASSA; a genuine return message unlocks it ([record](https://github.com/skylenet/pq-chain-analysis/blob/a0cf462e5234214e20b5fd5862f7076ab50ed4a1/minter-homes/pangea-launch-peers/README.md)). Its admin is the launch splitter's AUTHORITY PDA 46orND2UWkrM1tDAVwUGTGJf96GerymaP4wVJXbir9Zo (PDA(["authority"], Hb5uTppRbNxc3RjVRqTWqfdU3E3GiZyGYKccxYf9tUej), bump 253), not a plain key: the splitter has no instruction to pause a store or set a peer after launch, pauser and unpauser are none, and the OFT program has no upgrade authority. The splitter program's upgrade authority 848jBDi9bJWoDwxhLGXsX3aXjSmdxsawSN3Tb32DyNgL is a plain key; none has acted; closing the route leaves holders stuck: not a fix. Source not matched.
 
-Rating: CRITICAL. Forged verifier keys mint THALASSA and the units redeem the 802,380,050.744415 locked on Solana (census #7302). Nobody can change the Ethereum verifiers, and the Solana admin's switch only closes the route and leaves funds stuck: not a fix. The token holds nothing; value.usd is $0, basis escrow.
+Rating: CRITICAL. Forged keys mint THALASSA and redeem the 802,380,050.744415 locked on Solana (#7302); nobody can change the Ethereum verifiers and closing the route is no fix. value.usd is $0, basis escrow.
 
 ### Checks
 
-- eth_getCode at block 26,740,000: 13,095 bytes; EIP-1967, EIP-1822, beacon and ZeppelinOS slots empty; not an EIP-1167 clone or proxy
+- eth_getCode at block 26,740,000: 13,095 bytes; not a proxy (EIP-1967, EIP-1822, beacon, ZeppelinOS slots empty; no DELEGATECALL)
 - owner() at block 26,740,000: 0x0a36b77179f3efcdecfdbff926914ce4380e8433
 - Sourcify for 0xa96a9a24d9d18471339419dd00ef896394abd6ea: verified, name PangeaOFTV2
-- All four routes at block 26,740,000: 0 required, 2 optional (2, 2, 1, 1, 1 keys on the first three; 2, 1, 1 on Robinhood Chain); two keys each. The run uses BNB Chain.
-- What is at stake: 802,380,050.744415 THALASSA in Solana's escrow; no feed prices it, so value.usd is $0 (basis escrow). The token holds no ETH or priced token; whose stays empty; the run minted the reported supply.
-- Who could stop it: Solana's store admin 46orND2UWkrM1tDAVwUGTGJf96GerymaP4wVJXbir9Zo, a plain key, can pause the store or replace its peer; none has acted; closing it leaves holders stuck, not a fix.
-- Refused in the run: the same message with one verifier missing. Not run: a team pause.
+- All four routes at block 26,740,000: 0 required, 2 optional (2, 2, 1, 1, 1 keys on the first three; 2, 1, 1 on Robinhood Chain); two keys each; the run uses BNB Chain.
+- What is at stake: 802,380,050.744415 THALASSA in Solana's escrow; no feed prices it, so value.usd is $0 (basis escrow); the token holds no ETH or priced token; whose stays empty.
+- Refused in the run: one verifier missing.
 
 ### History
 
-- 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
-- 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
-- 2027-01-02: front corrected for the census's front rule (#7194): two keys on every route, one each from two single-signer verifiers; nobody can change the verifiers.
-- 2027-01-02: HIGH to CRITICAL (step 3): Solana's adapter store locks 802,380,050.744415 THALASSA that forged units sent home redeem; the admin's pause or peer switch is no fix (#7302).
+- 2027-01-02: scaffolded at block 26740000; found in #6611's list of contracts that minted on a message from another chain (#209).
+- 2027-01-02: front corrected (#7194): two keys on every route, one each from two single-signer verifiers; nobody can change the verifiers.
+- 2027-01-02: HIGH to CRITICAL (step 3): the Solana adapter store locks 802,380,050.744415 THALASSA that forged units sent home redeem (#7302); corrected (#7568): its admin is the splitter's AUTHORITY PDA, not a plain key, no splitter instruction pauses a store or sets a peer, pauser and unpauser are none, the OFT program has no upgrade authority, the splitter program's is a plain key; CRITICAL stays.
