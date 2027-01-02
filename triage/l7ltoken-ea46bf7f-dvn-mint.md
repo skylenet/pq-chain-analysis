@@ -162,7 +162,7 @@ checks:
   for: [notes]
 - id: "run-keys"
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/13bed47bf44e7bd36d825f3fca368175e2768d08/message-minters-below-46/run-2.txt"
-  says: "a second run that forges every verifier from test keys, nine keys across six verifiers: minted the supply again, and refused with one verifier missing"
+  says: "a second run forging all six verifiers from nine test keys minted the supply again; one verifier short, it was refused"
   for: [what, evidence-3, justification, notes]
 - id: "run-keys-test"
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/13bed47bf44e7bd36d825f3fca368175e2768d08/message-minters-below-46/MintersBelow46b.t.sol"
