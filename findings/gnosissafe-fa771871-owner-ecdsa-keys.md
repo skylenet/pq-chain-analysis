@@ -162,29 +162,29 @@ checks:
   for: [what, evidence-2, justification, notes]
 - id: owner-1-sent
   nonce: "0x418dfc379bd6c0964d7b47f0c14fce71084811a6"
-  is: 6
+  min: 1
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-3-sent
   nonce: "0xd92b6fb17777a6e1bb7709250aa4e60472c77e7d"
-  is: 4
+  min: 1
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-4-sent
   nonce: "0x82a5aad82f309d476565ef20e9768fddd7c37231"
-  is: 642
+  min: 1
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-5-sent
   nonce: "0x1cd3586bac47e31c070fa5cdf54def0d1519daa9"
-  is: 1434
+  min: 1
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-6-sent
   nonce: "0x80eef36e9963b92373da348ce1543357cbaaac62"
-  is: 179
+  min: 1
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xfa771871d3d5c85e156d3d379e2ff7699c4d6a66"
   fn: "VERSION()(string)"
