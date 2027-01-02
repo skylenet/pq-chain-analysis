@@ -2,7 +2,7 @@
 id: yieldxyzoft-01e2bc28-dvn-mint
 format: 2
 title: "Forged bridge messages mint mwETH without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -135,23 +135,45 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0c79b0de9a33f198afe117a4697afa4c3e8a4e1/message-minters-below-38/MintersBelow38.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/routes.txt"
+  says: "every route read at block 26,740,000: its peer, verifier set, quorum keys and the delegate's keys"
+  for: [what, notes]
+- id: "peers-read-7590"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/peers.txt"
+  says: "what each peer is: burn-and-mint or an adapter, and what it holds"
+  for: [what, notes]
+- id: "home"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/README.md"
+  says: "where forged tokens can go: the originals locked at the other end, paid to whoever sends the token home"
+  for: [what, notes]
+- id: "home-release"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/release.txt"
+  says: "the lockbox pays the whole escrow on a message from the Ethereum token; one more unit, another sender and another caller are refused"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Every fact and check re-ran at block 26,740,000: the Base route needs three keys (0x06559ee3 1, 0x373a6e5c 1, 0xa4fe5a5b 1); one plain key, the delegate 0x6c0b98fb (nonce 82), can switch the verifiers first; the Base adapter holds 0.0001 mwETH and pays it on a message from the Ethereum token (the full escrow passes; one unit more, another sender and another caller are refused); about $0.16, under $1 million so value.basis stays held. MEDIUM holds."
+  claims: "c87fca3a761343c3100168eab7d6bf8a6766f50b057c1ae6c788c97c2b23ba4c"
 related: []
 ---
 
 ## What happens
 
-This contract is the LayerZero bridge of mwETH: it mints mwETH when a message from Base says so. The message counts once three verifiers have signed it with ECDSA keys. A quantum attacker who recovers three keys mints mwETH at will.
+mwETH is a LayerZero token minted on a message from Base. Its route needs three forged verifier keys, or one forged key of the delegate, which can switch the verifiers first. Sent home to Base, forged mwETH releases the 0.0001 mwETH locked there.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0x01e2bc28b91bff88f98951779ce6674d95ce2cba#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from Base through once three verifiers have signed it.
+- [One plain key](https://etherscan.io/address/0x6c0b98fb017a408be8722de266d97649a5456447) may replace the verifiers. As they stand, [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from Base through once three verifiers' quorums sign it: three keys.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0c79b0de9a33f198afe117a4697afa4c3e8a4e1/message-minters-below-38/run-1.txt), test keys in the verifiers' place mint 0.0001 mwETH, the whole supply here again; one verifier short, the message is refused.
 
 ## Reviewer notes
@@ -160,7 +182,9 @@ This contract is the LayerZero bridge of mwETH: it mints mwETH when a message fr
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 85.
 
-A sender is set for one chain, Base. Who can change it: 0x6c0b98fb, a plain account that has sent 82 transactions, sets the verifiers.
+Routes and the fewest keys each needs (routes): Base, three required verifiers, 0x06559ee3 (1 signer), 0x373a6e5c (1) and 0xa4fe5a5b (1): three keys. Who can change it: 0x6c0b98fb, a plain key that has sent 82 transactions, sets the verifiers (switch; refused from another account) and is the owner.
+
+Where forged mwETH can go: its adapter on Base locks 0.0001 mwETH and accepts this token as its Ethereum peer; a message from here pays it out (home-release). Its owner there is 0x6c0b98fb.
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -174,9 +198,14 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted the supply again; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Every mainnet LayerZero v2 chain id in LayerZero's list read for a peer at block 26,740,000 (routes): only Base.
+- Fewest keys: 3; the switch: one key, fewer than any route needs.
+- Runs: Base (run). Not run: a pause by the team.
+- Where forged mwETH can go: its adapter on Base (0x7e378850544863fde2e39e878957684a002073) locks 0.0001 mwETH and pays it on a message from here (home-release).
+- What it is worth: about $0.16 at a market price that no feed here checks, under $1 million, so `value.basis` stays `held`. `value.usd` leaves it out, because our price list has no feed for it.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: confirmed by skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb (#7590): every open route read; the front gives the fewest forged keys by either path, the weakest route or switching the verifiers first (#7194), and where forged tokens can go.

@@ -2,7 +2,7 @@
 id: shareoft-0c0104e3-dvn-mint
 format: 2
 title: "Forged bridge messages mint xBTC without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -142,23 +142,88 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0c79b0de9a33f198afe117a4697afa4c3e8a4e1/message-minters-below-38/MintersBelow38.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/routes.txt"
+  says: "every route read at block 26,740,000: its peer, verifier set, quorum keys and the delegate's keys"
+  for: [what, notes]
+- id: "peers-read-7590"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/peers.txt"
+  says: "what each peer is: burn-and-mint or an adapter, and what it holds"
+  for: [what, notes]
+- id: "home"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/README.md"
+  says: "where forged tokens can go: the originals locked at the other end, paid to whoever sends the token home"
+  for: [what, notes]
+- id: "home-release"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/release.txt"
+  says: "the lockbox pays the whole escrow on a message from the Ethereum token; one more unit, another sender and another caller are refused"
+  for: [what, notes]
+- id: "timelock-delay"
+  call: "0x6c745f4fb15f5b382593cde1c2227231c5478785"
+  fn: "getMinDelay()(uint256)"
+  is: 172800
+  says: "the owner Timelock waits two days"
+  for: [what, notes]
+- id: "timelock-proposer"
+  call: "0x6c745f4fb15f5b382593cde1c2227231c5478785"
+  fn: "hasRole(bytes32,address)(bool)"
+  args: ["0xb09aa5aeb3702cfd50b6b62bc4532604938f21248a27a1d5ca736082b6819cc1", "0xe4cf02d7657e4f3d124b24c7e574bdc99ebd4571"]
+  is: true
+  says: "the Safe is a proposer of the Timelock"
+  for: [what, notes]
+- id: "timelock-executor"
+  call: "0x6c745f4fb15f5b382593cde1c2227231c5478785"
+  fn: "hasRole(bytes32,address)(bool)"
+  args: ["0xd8aa0f3194971a2a116679f7c2090f6939c8d4e01a2a8d7e41d55e5351469e63", "0xe4cf02d7657e4f3d124b24c7e574bdc99ebd4571"]
+  is: true
+  says: "the Safe is an executor of the Timelock"
+  for: [what, notes]
+- id: "proxyadmin-owner"
+  call: "0xe5c6a6b3e6a71cd13f8cda825a0b97589bbb9334"
+  fn: "owner()(address)"
+  is: "0x6c745f4fb15f5b382593cde1c2227231c5478785"
+  says: "the proxy admin is owned by the Timelock"
+  for: [notes]
+- id: "safe-threshold"
+  call: "0xe4cf02d7657e4f3d124b24c7e574bdc99ebd4571"
+  fn: "getThreshold()(uint256)"
+  is: 2
+  says: "it is a Safe that needs 2 of its 3 owners"
+  for: [what, notes]
+- id: "safe-owners"
+  call: "0xe4cf02d7657e4f3d124b24c7e574bdc99ebd4571"
+  fn: "getOwners()(address[])"
+  is: ["0xcb7dee93b092f6b4a081a6f626670830dd17d2c5", "0x96255781592e1f7cd53cfe61654c2e4391a11eba", "0x3afd7a1a77bf9369654677de99388bd7620c8321"]
+  says: "the Safe's owners"
+  for: [what, notes]
+- id: "owner-sent-cb7d"
+  nonce: "0xcb7dee93b092f6b4a081a6f626670830dd17d2c5"
+  min: 1
+  says: "transactions this owner has sent"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Every fact and check re-ran at block 26,740,000: Arbitrum and HyperEVM each need five keys (0x589dedbd 2, 0xa4fe5a5b 1, 0xa59ba433 1 and one of two optional, 0x373a6e5c 1 or 0x38027580 2); the owner is the Timelock 0x6c745f4f (2-day delay, getMinDelay 172800), whose proposer and executor is the Safe 0xe4cf02d7 (2 of 3 owners, one has sent 155 transactions) and which owns the proxy admin 0xe5c6a6b3, so two keys of the Safe switch the verifiers after two days; the HyperEVM adapter holds 653.546063 xBTC and pays it on a message from the Ethereum token (full escrow passes; one unit more, another sender and another caller refused); the Arbitrum peer burns and mints; no market price found, value.basis held. MEDIUM holds."
+  claims: "04be254902fb9551393a6060faa576ebb5321792550d733b9b2e2f76c6bd6f70"
 related: []
 ---
 
 ## What happens
 
-This contract is the LayerZero bridge of xBTC: it mints xBTC when a message from Arbitrum says so. The message counts once four verifiers have signed it with ECDSA keys. A quantum attacker who recovers five keys mints xBTC at will.
+xBTC is a LayerZero token minted on a message from Arbitrum or HyperEVM. Each route needs five forged verifier keys; fewer, two keys of the Safe that controls its Timelock owner (2 of 3), can switch them after a two-day delay. Sent home to HyperEVM, forged xBTC releases the 653.55 locked there.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0xa06a65032b78106ea47d122387e40e1fbcba942d#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from Arbitrum through once four verifiers have signed it.
+- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from Arbitrum through once three required verifiers and one of two optional sign it: five keys. [Its owner](https://etherscan.io/address/0x6c745f4fb15f5b382593cde1c2227231c5478785) is a Timelock that can replace them after two days.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0c79b0de9a33f198afe117a4697afa4c3e8a4e1/message-minters-below-38/run-1.txt), test keys in the verifiers' place mint 52.95 xBTC, the whole supply here again; one verifier short, the message is refused.
 
 ## Reviewer notes
@@ -167,7 +232,9 @@ This contract is the LayerZero bridge of xBTC: it mints xBTC when a message from
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFTUpgradeable.sol line 94.
 
-Peers are set for 2 chains; the run uses Arbitrum. Who can change it: 0x6c745f4f, a contract, sets the verifiers.
+Routes and the fewest keys each needs (routes): Arbitrum and HyperEVM, three required verifiers, 0x589dedbd (2 signers), 0xa4fe5a5b (1) and 0xa59ba433 (1), and one of two optional, 0x373a6e5c (1) or 0x38027580 (2): five keys. Who can change it: 0x6c745f4f, a Timelock with a 2-day delay (getMinDelay 172800). Its proposer and executor is the Safe 0xe4cf02d7, 2 of 3 owners (nonces 155, 0, 0), which owns the proxy admin 0xe5c6a6b3; 0xcb7dee93 (an owner, nonce 155) is also a proposer and canceller, not an executor. Two keys of the Safe switch the verifiers after the delay (switch; refused from another account).
+
+Where forged xBTC can go: its adapter on HyperEVM locks 653.546063 xBTC and accepts this token as its Ethereum peer; a message from here pays it out (home-release). Its owner there is the same Timelock 0x6c745f4f. The Arbitrum peer burns and mints (peers-read-7590).
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -181,9 +248,14 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted the supply again; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Every mainnet LayerZero v2 chain id in LayerZero's list read for a peer at block 26,740,000 (routes): Arbitrum and HyperEVM.
+- Fewest keys: 5; the switch: two keys of the Safe (2 of 3) and two days.
+- Runs: Arbitrum (run). Not run: a pause by the team.
+- Where forged xBTC can go: its adapter on HyperEVM (0xc92cdd68986c268a468a3cb11894b9ebbb8c3914) locks 653.546063 xBTC and pays it on a message from here (home-release).
+- What it is worth: no market price was found for xBTC, so nothing shows it above $1 million; `value.basis` stays `held` and `value.usd` leaves it out.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: confirmed by skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb (#7590): every open route read; the front gives the fewest forged keys by either path, the weakest route or switching the verifiers first (#7194), and where forged tokens can go.

@@ -2,7 +2,7 @@
 id: sershtoken-cdc9ad7f-dvn-mint
 format: 2
 title: "Forged bridge messages mint SERSH without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -123,23 +123,45 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0c79b0de9a33f198afe117a4697afa4c3e8a4e1/message-minters-below-38/MintersBelow38.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/routes.txt"
+  says: "every route read at block 26,740,000: its peer, verifier set, quorum keys and the delegate's keys"
+  for: [what, notes]
+- id: "peers-read-7590"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/peers.txt"
+  says: "what each peer is: burn-and-mint or an adapter, and what it holds"
+  for: [what, notes]
+- id: "home"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/README.md"
+  says: "where forged tokens can go: the originals locked at the other end, paid to whoever sends the token home"
+  for: [what, notes]
+- id: "home-release"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/release.txt"
+  says: "the lockbox pays the whole escrow on a message from the Ethereum token; one more unit, another sender and another caller are refused"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Every fact and check re-ran at block 26,740,000: BNB Chain, Solana and Base each need two keys (0x589dedbd 2); one plain key, the delegate 0xe654c0f3 (nonce 26), can switch the verifiers first; the BNB Chain adapter holds 100,046.566515 SERSH and pays it on a message from the Ethereum token (the full escrow passes; one unit more, another sender and another caller are refused); the Base peer burns and mints and the Solana store is Native with an empty escrow; no market price found, value.basis held. MEDIUM holds."
+  claims: "f71bd5393983dc932b8e20f54d3afdb466887dfeccd3e325bbc9a5e12cbd0f94"
 related: []
 ---
 
 ## What happens
 
-This contract is the LayerZero bridge of SERSH: it mints SERSH when a message from BNB Chain says so. The message counts once one verifier has signed it with two ECDSA keys. A quantum attacker who recovers two keys mints SERSH at will.
+SERSH is a LayerZero token minted on a message from BNB Chain, Solana or Base. Each route needs two forged verifier keys, or one forged key of the delegate, which can switch the verifiers first. Sent home to BNB Chain, forged SERSH releases the 100,046.57 SERSH locked there.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0xcdc9ad7f29b1f40d8e4b6d90fd9596fbd3733155#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once one verifier has signed it.
+- [One plain key](https://etherscan.io/address/0xe654c0f3819784489cf368a4ce63feec7ea161d4) may replace the verifiers. As they stand, [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once one verifier's quorum signs it: two keys.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0c79b0de9a33f198afe117a4697afa4c3e8a4e1/message-minters-below-38/run-1.txt), test keys in the verifiers' place mint 0.05358 SERSH, the whole supply here again; one verifier short, the message is refused.
 
 ## Reviewer notes
@@ -148,7 +170,9 @@ This contract is the LayerZero bridge of SERSH: it mints SERSH when a message fr
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 85.
 
-Peers are set for 3 chains; the run uses BNB Chain. Who can change it: 0xe654c0f3, a plain account that has sent 26 transactions, sets the verifiers.
+Routes and the fewest keys each needs (routes): BNB Chain, Solana and Base, one required verifier each, 0x589dedbd (2 signers): two keys. Who can change it: 0xe654c0f3, a plain key that has sent 26 transactions, sets the verifiers (switch; refused from another account) and is the owner.
+
+Where forged SERSH can go: its adapter on BNB Chain locks 100,046.566515 SERSH and accepts this token as its Ethereum peer; a message from here pays it out (home-release). Its owner there is 0xe654c0f3. Solana's store is Native with an empty escrow; Base's peer burns and mints (peers-read-7590).
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -162,9 +186,14 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted the supply again; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Every mainnet LayerZero v2 chain id in LayerZero's list read for a peer at block 26,740,000 (routes): BNB Chain, Solana and Base.
+- Fewest keys: 2 on each route; the switch: one key, fewer than any route needs.
+- Runs: BNB Chain (run). Not run: a pause by the team.
+- Where forged SERSH can go: its adapter on BNB Chain (0x5bee56794c80ba67b63175a6eae345549aa01852) locks 100,046.566515 SERSH and pays it on a message from here (home-release).
+- What it is worth: no market price was found for SERSH, so nothing shows it above $1 million; `value.basis` stays `held` and `value.usd` leaves it out, because our price list has no feed for it.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: confirmed by skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb (#7590): every open route read; the front gives the fewest forged keys by either path, the weakest route or switching the verifiers first (#7194), and where forged tokens can go.

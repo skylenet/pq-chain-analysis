@@ -2,7 +2,7 @@
 id: ct-e3d89986-dvn-mint
 format: 2
 title: "Forged bridge messages mint CT without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -141,23 +141,37 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0c79b0de9a33f198afe117a4697afa4c3e8a4e1/message-minters-below-38/MintersBelow38.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/routes.txt"
+  says: "every route read at block 26,740,000: its peer, verifier set, quorum keys and the delegate's keys"
+  for: [what, notes]
+- id: "peers-read"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/peers.txt"
+  says: "what each peer is: burn-and-mint or an adapter, and what it holds"
+  for: [notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Every fact and check re-ran at block 26,740,000: the BNB Chain route needs six keys (0x38027580 2, 0x589dedbd 2, 0xa4fe5a5b 1, 0xa59ba433 1); one plain key, the delegate 0x55ee3ac7 (nonce 9), can switch the verifiers first (setConfig passes from it and is refused from another); the run mints with test keys and refuses one verifier short; the peer on BNB Chain burns and mints and holds no originals. MEDIUM holds."
+  claims: "8a26e5efadefec18ad8e600d7c3e4d853ac6a4e060491f12a067d907809cf74d"
 related: []
 ---
 
 ## What happens
 
-This contract is the LayerZero bridge of CT: it mints CT when a message from BNB Chain says so. The message counts once four verifiers have signed it with ECDSA keys. A quantum attacker who recovers six keys mints CT at will.
+CT is a LayerZero token: it mints CT when a message from BNB Chain says so. Its route needs six forged verifier keys; fewer, one forged key of the delegate that sets them, can switch the verifiers first and mint at will.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0xe3d89986cfedd75b428ff318a64afc4bd26d5308#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once four verifiers have signed it.
+- [One plain key](https://etherscan.io/address/0x55ee3ac7217875cd3fa2ae0e6bc04efc6c581c09) may replace the verifiers. As they stand, [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once four verifiers' quorums sign it: six keys.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0c79b0de9a33f198afe117a4697afa4c3e8a4e1/message-minters-below-38/run-1.txt), test keys in the verifiers' place mint 305,809,298 CT, the whole supply here again; one verifier short, the message is refused.
 
 ## Reviewer notes
@@ -166,7 +180,7 @@ This contract is the LayerZero bridge of CT: it mints CT when a message from BNB
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 85.
 
-A sender is set for one chain, BNB Chain. Who can change it: 0x55ee3ac7, a plain account that has sent 9 transactions, sets the verifiers.
+Routes and the fewest keys each needs (routes): BNB Chain, four required verifiers, 0x38027580 (2 signers), 0x589dedbd (2), 0xa4fe5a5b (1), 0xa59ba433 (1): six keys. Who can change it: 0x55ee3ac7, a plain key that has sent 9 transactions, sets the verifiers (switch; refused from another account) and is the owner.
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -180,9 +194,12 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted the supply again; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Every mainnet LayerZero v2 chain id in LayerZero's list read for a peer at block 26,740,000 (routes): only BNB Chain.
+- Fewest keys: 6; the switch: one key, fewer than any route needs.
+- Runs: BNB Chain (run). Not run: a pause by the team.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: confirmed by skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb (#7590): every open route read; the front gives the fewest forged keys by either path, the weakest route or switching the verifiers first (#7194), and where forged tokens can go.

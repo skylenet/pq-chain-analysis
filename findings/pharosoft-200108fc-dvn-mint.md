@@ -2,7 +2,7 @@
 id: pharosoft-200108fc-dvn-mint
 format: 2
 title: "Forged bridge messages mint PXT without backing"
-status: candidate
+status: confirmed
 severity: HIGH
 justification: "Forged verifier keys mint at will and dilute holders; the launch factory pinned the verifiers for good."
 category: quantum-exposure
@@ -140,23 +140,33 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/ce98d19b59824ba7485de5dd8490335a5230e423/message-minters-below-38/pxt-peers.md"
   says: "on every EVM peer token() is the peer itself with a balance of 0"
   for: [notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/routes.txt"
+  says: "every route read at block 26,740,000: its peer, verifier set, quorum keys and the delegate's keys"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Every fact and check re-ran at block 26,740,000: the three routes (BNB Chain, Base, Robinhood Chain) each take no required verifier and two of three optional (0x38027580 2, 0x589dedbd 2, 0xa59ba433 1), so three keys; the delegate is the PharosFactory 0x50038b42, whose source pins each route at launch, and the owner PharosTokenOwner 0x45d3b573 has no setDelegate and no setPeer, so nobody can change the verifiers; all three peers burn and mint; the run mints 999,986,836 PXT and refuses one verifier short. HIGH holds."
+  claims: "0c2d28eed83a51c7b5e4f0e6f61b942bfd48147eede136415752a96ccd6260fd"
 related: []
 ---
 
 ## What happens
 
-This contract is the LayerZero bridge of PXT: it mints PXT when a message from BNB Chain says so. The message counts once two verifiers have signed it with ECDSA keys. A quantum attacker who recovers three keys mints PXT at will.
+PXT is a LayerZero launch token: it mints PXT when a message from BNB Chain, Base or Robinhood Chain says so. Each route needs three forged verifier keys (two of three optional verifiers); nobody can change the verifiers.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0x200108fc3179fd7b8607f714a17139665472fc59#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once two verifiers have signed it.
+- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once two of three optional verifiers' quorums sign it: three keys. [The launch factory](https://etherscan.io/address/0x50038b42018712da36ae2629a9f399675e1c035b), the delegate, pins each route and cannot change one.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0c79b0de9a33f198afe117a4697afa4c3e8a4e1/message-minters-below-38/run-1.txt), test keys in the verifiers' place mint 999,986,836 PXT; the balances on Ethereum add up to 249,997,013.
 
 ## Reviewer notes
@@ -165,7 +175,7 @@ This contract is the LayerZero bridge of PXT: it mints PXT when a message from B
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 85.
 
-Peers are set for 3 chains; the run uses BNB Chain. Who can change it: nobody. The endpoint lets the delegate, the launch factory 0x50038b42, set the verifiers; its source says it pins each route at launch and cannot change one afterwards. The owner, a PharosTokenOwner contract 0x45d3b573, has no setDelegate and no setPeer.
+Routes and the fewest keys each needs (routes): BNB Chain, Base and Robinhood Chain, no required verifier and two of three optional, 0x38027580 (2 signers), 0x589dedbd (2), 0xa59ba433 (1): three keys (0xa59ba433 with one of the two-signer verifiers). Who can change it: nobody. The endpoint lets the delegate, the launch factory 0x50038b42, set the verifiers; its source says it pins each route at launch and cannot change one afterwards. The owner, a PharosTokenOwner contract 0x45d3b573, has no setDelegate and no setPeer.
 
 Rating: the token holds nothing; a forged mint creates new units, so the loss falls on holders by dilution and on whoever buys the minted tokens. Nothing in the token's administration can change the verifiers, and the only fix is a new token holders move to: HIGH, as for PANGEA (pangeaoft-6434e57e). The verifiers' own admins are outside the token's administration, which is no fix.
 
@@ -179,7 +189,9 @@ Rating: the token holds nothing; a forged mint creates new units, so the loss fa
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted the supply the platform reports; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Every mainnet LayerZero v2 chain id in LayerZero's list read for a peer at block 26,740,000 (routes): BNB Chain, Base and Robinhood Chain.
+- Fewest keys: 3 on each route; nobody can switch the verifiers.
+- Runs: BNB Chain (run). Not run: a pause by the team.
 - Peers on other chains (record: check peers-read), read with public RPCs on 2027-01-02: on BNB Chain, Base and Robinhood, token() is the peer itself and its own balance is 0, so those peers burn and mint and hold no escrow.
 
 ### History
@@ -187,3 +199,4 @@ Rating: the token holds nothing; a forged mint creates new units, so the loss fa
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
 - 2027-01-02: peers on other chains read for the home-lockbox rule (#7524): no EVM peer escrows the token.
+- 2027-01-02: confirmed by skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb (#7590): every open route read; the front gives the fewest forged keys by either path, the weakest route or switching the verifiers first (#7194), and where forged tokens can go.

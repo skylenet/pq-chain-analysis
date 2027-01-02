@@ -2,7 +2,7 @@
 id: zgeth-oft-b6a3ad99-dvn-mint
 format: 2
 title: "Forged bridge messages mint TASSHUB without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -124,23 +124,45 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0c79b0de9a33f198afe117a4697afa4c3e8a4e1/message-minters-below-38/MintersBelow38.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/routes.txt"
+  says: "every route read at block 26,740,000: its peer, verifier set, quorum keys and the delegate's keys"
+  for: [what, notes]
+- id: "peers-read-7590"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/peers.txt"
+  says: "what each peer is: burn-and-mint or an adapter, and what it holds"
+  for: [what, notes]
+- id: "home"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/README.md"
+  says: "where forged tokens can go: the originals locked at the other end, paid to whoever sends the token home"
+  for: [what, notes]
+- id: "home-solana"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/release.txt"
+  says: "Solana's store is an adapter (type 1) holding the escrow, accepts this token as its Ethereum peer, not paused, no rate limit"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Every fact and check re-ran at block 26,740,000: the Solana route needs two keys (0x589dedbd 2); one key, the delegate 0x104755b3 with an EIP-7702 delegation (nonce 11), can switch the verifiers first; its Solana store holds 4,696.02297 TASSHUB in its token account and its peer account carries this token; no market price found, value.basis held. MEDIUM holds."
+  claims: "e07c3d75df35db59903c11c6db894ab7d6ed6fb5510cc8fdf27ff3fc8c9b7211"
 related: []
 ---
 
 ## What happens
 
-This contract is the LayerZero bridge of TASSHUB: it mints TASSHUB when a message from Solana says so. The message counts once one verifier has signed it with two ECDSA keys. A quantum attacker who recovers two keys mints TASSHUB at will.
+TASSHUB is a LayerZero token minted on a message from Solana. Its route needs two forged verifier keys, or one forged key of the delegate (a key with an EIP-7702 delegation), which can switch the verifiers first. Sent home to Solana, forged TASSHUB releases the 4,696 TASSHUB locked there.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0xb6a3ad997d597e30eab9aeade4fb5ec8be44919c#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from Solana through once one verifier has signed it.
+- [A key with a delegation](https://etherscan.io/address/0x104755b3bdc96cc79c685c54b267355b1bc73b8b) may replace the verifiers. As they stand, [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from Solana through once one verifier's quorum signs it: two keys.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0c79b0de9a33f198afe117a4697afa4c3e8a4e1/message-minters-below-38/run-1.txt), test keys in the verifiers' place mint 4,696 TASSHUB, the whole supply here again; one verifier short, the message is refused.
 
 ## Reviewer notes
@@ -149,7 +171,9 @@ This contract is the LayerZero bridge of TASSHUB: it mints TASSHUB when a messag
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at ZGETH_OFT.sol line 3296.
 
-A sender is set for one chain, Solana. Who can change it: 0x104755b3, a key with an EIP-7702 delegation that has sent 11 transactions, sets the verifiers.
+Routes and the fewest keys each needs (routes): Solana, one required verifier, 0x589dedbd (2 signers): two keys. Who can change it: 0x104755b3, a key with an EIP-7702 delegation that has sent 11 transactions, sets the verifiers (switch; refused from another account) and is the owner.
+
+Where forged TASSHUB can go: its store on Solana (9NwhpmcGBHB4noXV3h3veEBfiLGDcQh2hsqzrhJpfQwZ) holds 4,696.02297 TASSHUB in its token account DCcyPiWdkYc6TXx4WJc5Vk3DLB51AzNo3LcmbyeeqyeV, and its peer account Wrnfu8wYZpD9rGytcif1w6L8j24kZ88rVTfwrwVDWwL carries this token; the store's byte 8 is 1 (adapter) (home-solana). Its program XS1q1Wgwfvu4RohwXHrCFJ3JsR2jYH9WZPp8e8nytbB is a different OFT program (179-byte store), and its programdata account was not found.
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -163,9 +187,14 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted the supply again; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Every mainnet LayerZero v2 chain id in LayerZero's list read for a peer at block 26,740,000 (routes): only Solana.
+- Fewest keys: 2; the switch: one key, fewer than the route needs.
+- Runs: Solana (run). Not run: a pause by the team.
+- Where forged TASSHUB can go: its Solana store holds 4,696.02297 TASSHUB and its peer account carries this token (home-solana).
+- What it is worth: no market price was found for TASSHUB, so nothing shows it above $1 million; `value.basis` stays `held` and `value.usd` leaves it out.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: confirmed by skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb (#7590): every open route read; the front gives the fewest forged keys by either path, the weakest route or switching the verifiers first (#7194), and where forged tokens can go.

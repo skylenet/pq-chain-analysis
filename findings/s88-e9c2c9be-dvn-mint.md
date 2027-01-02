@@ -2,7 +2,7 @@
 id: s88-e9c2c9be-dvn-mint
 format: 2
 title: "Forged bridge messages mint S88 without backing"
-status: candidate
+status: confirmed
 severity: MEDIUM
 justification: "Forged verifier keys mint tokens at will; a setting switches verifiers, but none resists a quantum computer."
 category: quantum-exposure
@@ -129,23 +129,37 @@ checks:
   ref: "https://github.com/ethereum/pq-chain-analysis/blob/c0c79b0de9a33f198afe117a4697afa4c3e8a4e1/message-minters-below-38/MintersBelow38.t.sol"
   says: "the test that made it"
   for: [evidence-3, notes]
+- id: "routes"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/routes.txt"
+  says: "every route read at block 26,740,000: its peer, verifier set, quorum keys and the delegate's keys"
+  for: [what, notes]
+- id: "peers-read-7590"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/89ed52e84ad092574d33c9539a4254bb04117dbc/minter-homes-7590/peers.txt"
+  says: "what each peer is: burn-and-mint or an adapter, and what it holds"
+  for: [what, notes]
 sources:
 - who: "CPerezz:helper-01a2b9b9, Claude"
   date: 2027-01-02
   by: ai-assisted
   verdict: reported
-reviews: []
+reviews:
+- who: "skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Every fact and check re-ran at block 26,740,000: BNB Chain, Arbitrum and Base each need four keys (0x589dedbd 2, 0xd56e4eab 2) and Robinhood Chain needs three (0x589dedbd 2, 0xa59ba433 1), the weakest; one plain key, the delegate 0x039d08bc (nonce 104), can switch the verifiers first (setConfig passes from it and is refused from another); all four peers burn and mint. MEDIUM holds."
+  claims: "073e25c51b42c51077f65f521cfab29bfd5f60554907a842956e133dde0d8074"
 related: []
 ---
 
 ## What happens
 
-This contract is the LayerZero bridge of S88: it mints S88 when a message from BNB Chain says so. The message counts once two verifiers have signed it with ECDSA keys. A quantum attacker who recovers four keys mints S88 at will.
+S88 is a LayerZero token minted on a message from BNB Chain, Arbitrum, Base or Robinhood Chain. Its weakest route, Robinhood Chain, needs three forged verifier keys (four on the others), or one forged key of the delegate, which can switch the verifiers first.
 
 ## Evidence
 
 - [Its code](https://etherscan.io/address/0xe9c2c9be78ad0a06151295192549bf7789aa4114#code) mints whatever amount a delivered message states.
-- [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once two verifiers have signed it.
+- [One plain key](https://etherscan.io/address/0x039d08bc43aaec8b6f1baa00a7ddb870f58a3fc8) may replace the verifiers. As they stand, [LayerZero's library](https://etherscan.io/address/0xc02ab410f0734efa3f14628780e6e695156024c2#readContract) lets a message from BNB Chain through once two verifiers' quorums sign it: four keys; Robinhood Chain needs three.
 - In [a simulation](https://github.com/ethereum/pq-chain-analysis/blob/c0c79b0de9a33f198afe117a4697afa4c3e8a4e1/message-minters-below-38/run-1.txt), test keys in the verifiers' place mint 48,348,362,699 S88, the whole supply here again; one verifier short, the message is refused.
 
 ## Reviewer notes
@@ -154,7 +168,7 @@ This contract is the LayerZero bridge of S88: it mints S88 when a message from B
 
 The LayerZero endpoint delivers a message once the receive library has the approvals the settings ask for. The token then checks the sender it has on file for that chain and mints at OFT.sol line 85.
 
-Peers are set for 4 chains; the run uses BNB Chain. Who can change it: 0x039d08bc, a plain account that has sent 104 transactions, sets the verifiers.
+Routes and the fewest keys each needs (routes): BNB Chain, Arbitrum and Base, two required verifiers each, 0x589dedbd (2 signers) and 0xd56e4eab (2): four keys; Robinhood Chain, 0x589dedbd (2) and 0xa59ba433 (1): three keys, the weakest. Who can change it: 0x039d08bc, a plain key that has sent 104 transactions, sets the verifiers (switch; refused from another account); its owner is 0x9b3ba6b5, a plain key that has sent 276 transactions.
 
 Rating: that is one setting, but no verifier checks post-quantum signatures today ("A setting with nothing to switch to"): MEDIUM.
 
@@ -168,9 +182,12 @@ Rating: that is one setting, but no verifier checks post-quantum signatures toda
 - value at block 26,740,000: 0.00 ETH + 0 priced tokens = $0
 - `value.usd` is what the contract itself holds. The run minted the supply again; what the tokens would sell for was not measured.
 - Refused in the run: the same message with one verifier missing.
-- Not run: the other routes, and a pause by the team.
+- Every mainnet LayerZero v2 chain id in LayerZero's list read for a peer at block 26,740,000 (routes): BNB Chain, Arbitrum, Base and Robinhood Chain.
+- Fewest keys: 3 on Robinhood Chain, 4 on the others; the switch: one key, fewer than any route needs.
+- Runs: BNB Chain (run). Not run: a pause by the team.
 
 ### History
 
 - 2027-01-02: scaffolded by tools/new_finding.py at block 26740000.
 - 2027-01-02: found in the list of contracts that minted on a message from another chain (#209, #6611); judgment, checks and run written.
+- 2027-01-02: confirmed by skylenet:T-01a2d5ba-ed74-7567-b273-5eba497448bb (#7590): every open route read; the front gives the fewest forged keys by either path, the weakest route or switching the verifiers first (#7194), and where forged tokens can go.
