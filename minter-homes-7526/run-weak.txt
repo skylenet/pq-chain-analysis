@@ -1,0 +1,56 @@
+Compiling 1 files with Solc 0.8.39
+Solc 0.8.39 finished in 580.46ms
+Compiler run successful!
+
+Ran 2 tests for Weak7526.t.sol:Weak7526
+[PASS] test_474ed38c_solana() (gas: 2029144)
+Logs:
+  supply, whole tokens: 35998852
+  held, whole tokens: 1
+  required: 0
+  optional needed: 3
+    DVN forged: 0x373a6E5c0C4E89E24819f00AA37ea370917AAfF4
+      quorum: 1
+    DVN forged: 0x380275805876Ff19055EA900CDb2B46a94ecF20D
+      quorum: 2
+  one verifier short: refused
+  held, whole tokens: 1
+  required: 0
+  optional needed: 3
+    DVN forged: 0x373a6E5c0C4E89E24819f00AA37ea370917AAfF4
+      quorum: 1
+    DVN forged: 0x380275805876Ff19055EA900CDb2B46a94ecF20D
+      quorum: 2
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+  signer keys forged: 2
+  every verifier forged from keys: 1
+  forger got, whole tokens: 35998852
+  RAW GOT: 35998852776399000000000000
+  supply grew, raw: 35998852776399000000000000
+
+[PASS] test_5824d908_fantom() (gas: 1516685)
+Logs:
+  supply, whole tokens: 119084
+  held, whole tokens: 0
+  required: 2
+  optional needed: 0
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+  one verifier short: refused
+  held, whole tokens: 0
+  required: 2
+  optional needed: 0
+    DVN forged: 0x589dEDbD617e0CBcB916A9223F4d1300c294236b
+      quorum: 2
+    DVN forged: 0xD56e4eAb23cb81f43168F9F45211Eb027b9aC7cc
+      quorum: 2
+  signer keys forged: 2
+  every verifier forged from keys: 1
+  forger got, whole tokens: 119084
+  RAW GOT: 119084709148000000000000
+  supply grew, raw: 119084709148000000000000
+
+Suite result: ok. 2 passed; 0 failed; 0 skipped; finished in 102.49s (88.88s CPU time)
+
+Ran 1 test suite in 102.49s (102.49s CPU time): 2 tests passed, 0 failed, 0 skipped (2 total tests)

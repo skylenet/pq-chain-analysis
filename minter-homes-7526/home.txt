@@ -1,0 +1,78 @@
+== agatech-5824d908-dvn-mint 0x5824d908411fb531ffb47e05950eb194f41e7da1
+   30102 BNB Chain 0x76be34f0eb70088c2d6890a78758bcc4e1c8553a code 22736 token 0xb427e47e8fdd678278d2a91eeac014ffcddaf029 approvalRequired 1 holds 132410.213268 of supply 10000000.0 native 0.0 peer back to Ethereum True
+   30106 Avalanche 0xe61a449300a40794e92e6d6291e0a7f6658a7a88 code 21401 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30109 Polygon 0x86564008be7c84e4aeedc55598d7a0a5bdaefe83 code 21401 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30110 Arbitrum 0xda315aad0c080b40a3859b0b039fec4f28b56797 code 21401 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30111 Optimism 0x3b29f94a99f198c5de418c11a6ded4b355b9530c code 21401 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30112 Fantom 0xadc989d0c03f385754991e06d90acab936a2e0a6 code 21401 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30116 Harmony 0x86564008be7c84e4aeedc55598d7a0a5bdaefe83 code 21792 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30125 Celo 0x3b29f94a99f198c5de418c11a6ded4b355b9530c code 21401 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30145 Gnosis 0x3b29f94a99f198c5de418c11a6ded4b355b9530c code 21401 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30150 30150 route blocked, not read
+   30151 30151 route blocked, not read
+   30153 30153 route blocked, not read
+   30177 30177 route blocked, not read
+   30181 Mantle 0x3b29f94a99f198c5de418c11a6ded4b355b9530c code 21401 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30183 Linea 0x3b29f94a99f198c5de418c11a6ded4b355b9530c code 21401 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30184 Base 0x45aab2f68c70a75f21bcb77b5893f913bbed696f code 21401 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+== asptoken-ad8c7879-dvn-mint 0xad8c787992428cd158e451aab109f724b6bc36de
+   30102 BNB Chain 0xad8c787992428cd158e451aab109f724b6bc36de code 12493 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30168 Solana store CoL5BhP22WU4Nu1kUAawJ2snMF5nRqjELrVZDxsfY9cx owner program Bw624yARghoJPoBUPMBHo3QaW8XMc5XiiBbZrNwK8V4t type 0 (0 mints, 1 locks) mint DJ7vji2BU7RjNgktPAKN4L42CiXTFHEt4Eeeyr5FiTmy escrow m8hAofagbVQoBf6GQJcASjRmGFeQjmV2qQJzyZN5gdn escrow balance 0 tvl_ld 0
+   30184 Base 0xad8c787992428cd158e451aab109f724b6bc36de code 12493 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+== bchethoft-0c3a7b39-dvn-mint 0x0c3a7b39a3f54c9642e41739c0f0ba8c898fd9b6
+   30184 Base 0xf2397c2ac66a668623a956c36d169747580c0177 code 15761 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+== benchmarktoken-f4e21623-dvn-mint 0xf4e21623496ad3cf88a58b5e3a6b1fd22fdbe3e4
+   30184 Base 0xf4e21623496ad3cf88a58b5e3a6b1fd22fdbe3e4 code 15761 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+== bonsai3-31ea904a-dvn-mint 0x31ea904a7eca45122890deb8da3473a2081bc9d1
+   30184 Base 0x31ea904a7eca45122890deb8da3473a2081bc9d1 code 12205 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+== chillhouse-cc72a244-dvn-mint 0xcc72a24452cdae7889c90f654db47f66b646931d
+   30168 Solana store CoBzRKr2YZb4BzAKLGgQTARMkbrgzcJZf9cg7H7ESdkB owner program 9SFU2obpHc5rxsRPJuK2Rs6sVNmK5FVnEr4xwVCdgnqx type 1 (0 mints, 1 locks) mint GkyPYa7NnCFbduLknCfBfP7p8564X1VZhwZYJ6CZpump escrow 274WxKL3GmLTdV1zTorC7j28VD4GbPWxrmsS6Cj6XMpH escrow balance 222502.34407 tvl_ld 222502344070
+== cortexadapter-00000d49-dvn-mint 0x00000d4900d72e000000fb00c004fe9abc7ca600
+   30102 BNB Chain 0x00000d4900d72e000000fb00c004fe9abc7ca600 code 13120 token 0x000000000000012def132e61759048be5b5c6033 approvalRequired 1 holds 0.0 of supply 4221259.506147857 native 0.0 peer back to Ethereum True
+   30106 Avalanche 0x00000d4900d72e000000fb00c004fe9abc7ca600 code 13120 token 0x000000000000012def132e61759048be5b5c6033 approvalRequired 1 holds 0.0 of supply 405358.16324529285 native 0.0 peer back to Ethereum True
+   30109 Polygon 0x00000d4900d72e000000fb00c004fe9abc7ca600 code 13120 token 0x000000000000012def132e61759048be5b5c6033 approvalRequired 1 holds 0.0 of supply 96588.18916822704 native 0.0 peer back to Ethereum True
+   30110 Arbitrum 0x00000d4900d72e000000fb00c004fe9abc7ca600 code 13120 token 0x000000000000012def132e61759048be5b5c6033 approvalRequired 1 holds 0.0 of supply 745801.7022549688 native 0.0 peer back to Ethereum True
+   30111 Optimism 0x00000d4900d72e000000fb00c004fe9abc7ca600 code 13120 token 0x000000000000012def132e61759048be5b5c6033 approvalRequired 1 holds 0.0 of supply 395052.08643975935 native 0.0 peer back to Ethereum True
+   30168 Solana store 4tBESUfoCQ3S5UPBg77w2aVia4PmnqxP93Wgx8oGrd7a owner program 696Kq6Vyza95pby6G73EZ6HzMqezmDffin3FivRmDcYD type 0 (0 mints, 1 locks) mint CortexFv3fRcLKTgACr7aLqckGh5eP7TP3z9JHoKqMc6 escrow 39TJ9G29z6Z7RP5qcU6CVeXpGiM3iyrJzV2hKmUpvDK3 escrow balance 0 tvl_ld 0
+   30184 Base 0x00000d4900d72e000000fb00c004fe9abc7ca600 code 13120 token 0x000000000000012def132e61759048be5b5c6033 approvalRequired 1 holds 0.0 of supply 14825071.821659807 native 0.0 peer back to Ethereum True
+== eagleshareoft-474ed38c-dvn-mint 0x474ed38c256a7fa0f3b8c48496ce1102ab0ea91e
+   30102 BNB Chain 0x474ed38c256a7fa0f3b8c48496ce1102ab0ea91e code 12731 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30106 Avalanche 0x474ed38c256a7fa0f3b8c48496ce1102ab0ea91e code 12731 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30110 Arbitrum 0x474ed38c256a7fa0f3b8c48496ce1102ab0ea91e code 12731 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30168 Solana store 9XaE6hCwLAZnh57xPS5ZEUjs1jVKDHRKfsfJB4WL1eGT owner program 6ste36Y7fcbzJXkVQj3ApEqYb3wFZsZX63gT6wymhy3s type 0 (0 mints, 1 locks) mint HMo6rZFoXZZuT6kyVgoUaxQZkFou4hH1KdWN5teAGLE escrow 34xoqqhSMSP8AJi3hc9DV315remJcx1TRF7oNLmVM66R escrow balance 0 tvl_ld 0
+   30184 Base 0x474ed38c256a7fa0f3b8c48496ce1102ab0ea91e code 12731 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30332 Sonic 0x474ed38c256a7fa0f3b8c48496ce1102ab0ea91e code 12731 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30367 HyperEVM 0x474ed38c256a7fa0f3b8c48496ce1102ab0ea91e code 12731 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30390 Monad 0x474ed38c256a7fa0f3b8c48496ce1102ab0ea91e code 12731 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+== harambeoftfractionalizer-959181d1-dvn-mint 0x959181d19f4d2cdb95224160a45f0558f0afb00a
+   30102 BNB Chain 0xb3cd019f3923a7c06775e193239056d8bebc3bd4 code 12205 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30110 Arbitrum 0x959181d19f4d2cdb95224160a45f0558f0afb00a code 12205 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30184 Base 0x959181d19f4d2cdb95224160a45f0558f0afb00a code 12205 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+== hodloft-ca72d38a-dvn-mint 0xca72d38a497883f29c0fa1e3b2704e0a27d5c38a
+   30168 Solana store 6VV2S5FGEwAmwW1BcQXHLKBKkP2DNKQiWvbtpU2kDioG owner program 6dGMaRjKwS9jAqLa4P5Z8ZSCQ5gHHw4e6MzkY73Bymsu type 1 (0 mints, 1 locks) mint Hh3oTaqDCKKfdBgsQEvxp9sUwyNf8x9qmKqEMLBWpump escrow 3v8rBMSZdoRzCUA4wsM6XrNCFPCBm4zuJnWSytiG1LKt escrow balance 35138200.798188 tvl_ld 35138200798188
+== myoft-425beab2-dvn-mint 0x425beab215ad7620d053e47e59802dd6bc6d65cf
+   30168 Solana store 14bobEaEsrLaKudR1SdFUm1aXmfwHYUPeSWwkA3VMFKD owner program 656VQzrJCYVj9k3gjySFMJCm6eFg2HCq2CkmuktCWEh9 type 1 (0 mints, 1 locks) mint FThrNpdic79XRV6i9aCWQ2UTp7oRQuCXAgUWtZR2cs42 escrow BoMoM4z3hA7eupGgqtAMxbcCQNRn432EMwuNPstvbqF9 escrow balance 735933.786175 tvl_ld 735933786175
+== myoft-4a66e9a4-dvn-mint 0x4a66e9a448bcbc34f9c646416be348dd5a054b2f
+   30102 BNB Chain 0xbd5e670e7c696ce264bb74f82d98ddbe7ec82caf code 12600 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+== ofttoken-e81941c1-dvn-mint 0xe81941c13678a6396e438490601a40a34bf90dd2
+   30110 Arbitrum 0x1b7ad346b6ff2d196daa8e78aed86baa6d7e3b02 code 16039 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30184 Base 0xe81941c13678a6396e438490601a40a34bf90dd2 code 12010 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+== phavercoin-d3c68968-dvn-mint 0xd3c68968137317a57a9babeacc7707ec433548b4
+   30168 Solana store A9iqmohkUVKyAFVQNUeJVRf7Ywq1Jm82rws9BzEALj1q owner program GLJf5ETq8KTKYvTmiuhV41DDGvcASeZJMVdh7uwxxo1y type 0 (0 mints, 1 locks) mint 4WS7CeusWMwWGNALHDJtyxvN9yxydoB7pvM6Pwd9F2VA escrow AaJo3TXRwH5B7n9Uss8LgoPxMcYAK4AJ7NN4FRmK2rof escrow balance 0 tvl_ld 0
+   30184 Base 0xd3c68968137317a57a9babeacc7707ec433548b4 code 14700 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30283 Cyber 0xd3c68968137317a57a9babeacc7707ec433548b4 code 14700 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+== projekt-51a088ac-dvn-mint 0x51a088acf01ac9cb43d278de972026cf4a7c3fed
+   30102 BNB Chain 0x51a088acf01ac9cb43d278de972026cf4a7c3fed code 13328 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+== puffoft-31b6100f-dvn-mint 0x31b6100f5f4466e6daeb1edb2f2ce6e548cf8938
+   30168 Solana store F233b3UbwKFyPri1paHbuA9GHrnVPzf9j3VoFdMzQxoW owner program ETvVX3ECxWGgp22zQwSKH4mnufyxeUa1vM9V4UVyTF6H type 0 (0 mints, 1 locks) mint 2roCYDBxhnSPqwvU37Bp51wLHiqTLoXU1Am3fGGi5zPr escrow GXnKwpg7t8cZD3EMbYBSkuDTPiZBGTy5qQgF3svANaCJ escrow balance 0 tvl_ld 0
+   30181 Mantle 0xe6fa1be9daa660c99268f3f47fc193ba066a3aac code 11044 token 0x26a6b0dcdcfb981362afa56d581e4a7dba3be140 approvalRequired 1 holds 32782462.806129 of supply 888813046.545095 native 0.0 peer back to Ethereum True
+   30184 Base 0x823c9e9f4c51c1a169cef4bf7922f46beb493d11 code 12491 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+== successkid-e5140af7-dvn-mint 0xe5140af7e6e2180e328e62bf40f7db253f8fc4e0
+   30102 BNB Chain 0xe5140af7e6e2180e328e62bf40f7db253f8fc4e0 code 12443 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30109 Polygon 0xe5140af7e6e2180e328e62bf40f7db253f8fc4e0 code 12443 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30110 Arbitrum 0xe5140af7e6e2180e328e62bf40f7db253f8fc4e0 code 12443 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30184 Base 0xe5140af7e6e2180e328e62bf40f7db253f8fc4e0 code 12443 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+== token-687c2431-dvn-mint 0x687c24313c5f7b04fc4cca2764ac0f3e1d792e2a
+   30102 BNB Chain 0x687c24313c5f7b04fc4cca2764ac0f3e1d792e2a code 22431 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30109 Polygon 0x687c24313c5f7b04fc4cca2764ac0f3e1d792e2a code 22431 token self approvalRequired 0 holds None of supply None native 0.0 peer back to Ethereum True
+   30420 30420 route blocked, not read

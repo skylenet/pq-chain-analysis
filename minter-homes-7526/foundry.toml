@@ -1,0 +1,8 @@
+[profile.default]
+src = "."
+test = "."
+out = "/tmp/f7526/out"
+cache_path = "/tmp/f7526/cache"
+via_ir = true
+optimizer = true
+evm_version = "cancun"
