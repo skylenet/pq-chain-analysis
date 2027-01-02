@@ -155,6 +155,31 @@ checks:
   is: empty
   says: "this owner has no code: a plain ECDSA key"
   for: [what, evidence-2, justification, notes]
+- id: owner-1-sent
+  nonce: "0x6933bcc3e96f1c4d2cb73cb391d854b18ab7a4f2"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-2-sent
+  nonce: "0xcbc616d595d38483e6adc45c7e426f44bf230928"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-3-sent
+  nonce: "0x17e06ce6914e3969f7bd37d8b2a563890ca1c96e"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-4-sent
+  nonce: "0xc8de9f45601da8c76158b8caf3e56e8a037f2228"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
+- id: owner-5-sent
+  nonce: "0x6e74053a3798e0fc9a9775f7995316b27f21c4d2"
+  min: 1
+  says: "this owner has sent transactions, so its public key is known"
+  for: [what, evidence-2, notes]
 - id: version
   call: "0xb1748c79709f4ba2dd82834b8c82d4a505003f27"
   fn: "VERSION()(string)"
@@ -487,6 +512,67 @@ checks:
   is: 20011805086246
   says: "it owes Compound 20,011,805 USDT"
   for: [notes]
+- id: "ausd-minter"
+  call: "0xcacd6fd266af91b8aed52accc382b4e165586e29"
+  fn: "minters(address)(bool)"
+  args: ["0x537bed9200fc5a14ab56e554016753676eff12b0"]
+  is: true
+  says: "the AUSD reserve contract is a minter of frxUSD"
+  for: [what, notes]
+- id: "ausd-admin"
+  storage: "0x537bed9200fc5a14ab56e554016753676eff12b0"
+  slot: "0xb53127684a568b3173ae13b9f8a6016e243e63b6e8ee1178d6a717850b5d6103"
+  is: "0x000000000000000000000000f655414bfcd6f2b984474fe5d71ac62d19c98899"
+  says: "this ProxyAdmin can replace the AUSD reserve's code"
+  for: [what, notes]
+- id: "ausd-admin-owner"
+  call: "0xf655414bfcd6f2b984474fe5d71ac62d19c98899"
+  fn: "owner()(address)"
+  is: "0x8412ebf45bac1b340bbe8f318b928c466c4e39ca"
+  says: "and the two-day timelock owns it"
+  for: [what, notes]
+- id: "ausd-queue"
+  call: "0x8412ebf45bac1b340bbe8f318b928c466c4e39ca"
+  data: "0x3a66f901000000000000000000000000f655414bfcd6f2b984474fe5d71ac62d19c98899000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000006b3716c7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000849623609d000000000000000000000000537bed9200fc5a14ab56e554016753676eff12b0000000000000000000000000b418ddf761c53f31aca1a3fa98cad2bac7aa5da60000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  from: "0xb1748c79709f4ba2dd82834b8c82d4a505003f27"
+  is: "0x13be423977e3e16279eba8382e2277506ea49317452ce1ca5fd6fffdf5e45ad1"
+  says: "this Safe can queue an upgrade of the AUSD reserve"
+  for: [what, notes]
+- id: "ausd-queue-other"
+  call: "0x8412ebf45bac1b340bbe8f318b928c466c4e39ca"
+  data: "0x3a66f901000000000000000000000000f655414bfcd6f2b984474fe5d71ac62d19c98899000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000c0000000000000000000000000000000000000000000000000000000006b3716c7000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000849623609d000000000000000000000000537bed9200fc5a14ab56e554016753676eff12b0000000000000000000000000b418ddf761c53f31aca1a3fa98cad2bac7aa5da60000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+  from: "0x9999999999999999999999999999999999999999"
+  reverts: true
+  says: "from another account the timelock refuses it"
+  for: [what, notes]
+- id: "ausd-upgrade"
+  call: "0xf655414bfcd6f2b984474fe5d71ac62d19c98899"
+  data: "0x9623609d000000000000000000000000537bed9200fc5a14ab56e554016753676eff12b0000000000000000000000000b418ddf761c53f31aca1a3fa98cad2bac7aa5da600000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000000"
+  from: "0x8412ebf45bac1b340bbe8f318b928c466c4e39ca"
+  is: "0x"
+  says: "called by the timelock, the ProxyAdmin replaces the reserve's code"
+  for: [what, notes]
+- id: "ausd-upgrade-other"
+  call: "0xf655414bfcd6f2b984474fe5d71ac62d19c98899"
+  data: "0x9623609d000000000000000000000000537bed9200fc5a14ab56e554016753676eff12b0000000000000000000000000b418ddf761c53f31aca1a3fa98cad2bac7aa5da600000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000000"
+  from: "0xb1748c79709f4ba2dd82834b8c82d4a505003f27"
+  reverts: true
+  says: "from another account it refuses"
+  for: [what, notes]
+- id: "ausd-mints"
+  call: "0xcacd6fd266af91b8aed52accc382b4e165586e29"
+  data: "0x6a257ebc000000000000000000000000000000000000000000000000000000000000dead0000000000000000000000000000000000000000033b2e3c9fd0803ce8000000"
+  from: "0x537bed9200fc5a14ab56e554016753676eff12b0"
+  is: "0x"
+  says: "a call from the AUSD reserve contract mints 1 billion frxUSD"
+  for: [what, notes]
+- id: "mint-other"
+  call: "0xcacd6fd266af91b8aed52accc382b4e165586e29"
+  data: "0x6a257ebc000000000000000000000000000000000000000000000000000000000000dead0000000000000000000000000000000000000000033b2e3c9fd0803ce8000000"
+  from: "0x9999999999999999999999999999999999999999"
+  reverts: true
+  says: "from another account frxUSD refuses to mint"
+  for: [what, notes]
 sources:
 - who: "parithosh:01a25a43-beea, Claude"
   date: 2027-01-01
@@ -499,7 +585,7 @@ related: [gnosissafe-e0d77552-owner-ecdsa-keys, gnosissafe-8306300f-owner-ecdsa-
 
 ## What happens
 
-This Safe runs Frax's older tokens and obeys three of its five owners, all ECDSA keys. An attacker who derives three can mint any amount of FRAX at once, empty six lending pairs of $12.6M, and take all it holds. After two days he can also mint frxETH, and 30 days later trade it in for ETH.
+This Safe runs Frax's older tokens and obeys three of its five owners, all ECDSA keys. An attacker who derives three can mint any amount of FRAX at once, empty six lending pairs of $12.6M, and take all it holds. Two days later he mints frxUSD and frxETH, and 30 days later redeems frxETH for ETH.
 
 ## Evidence
 
@@ -519,19 +605,22 @@ Rating: the owners can fix it in place by swapping each key for a contract that 
 
 - `value.usd` is $9,636,042: $8,919,778 that the Safe holds, and $716,264 that forged keys take and our tool prices: 395.59 ETH after the wait, 2.22 WBTC and 280 sUSDe.
 - Lending pairs: $9.72M of borrowers' collateral and $2.84M of lenders' frxUSD. Each pair calls its admin "timelock", but that is this Safe. Two more pairs answer to the two-day timelock: 388.93 sfrxETH ($701k), and bonds.
-- Made-up frxETH: 230.87 ETH from the redemption queue, 30 days after the two days, if earlier tickets aren't cashed first. 164.73 ETH of the minter's after two days. FRAX's old pools are empty. The ETH of frxETH's validators goes to 0x8306300f and is counted there.
+- Made-up frxETH: 230.87 ETH from the redemption queue, 30 days after the two days, if earlier tickets aren't cashed first. 164.73 ETH of the minter's after two days. FRAX's old pools are empty. Its validators' ETH is counted on 0x8306300f.
+- Made-up frxUSD: the two-day timelock may replace the code of the AUSD reserve 0x537bed92, which mints frxUSD (ausd-queue, ausd-upgrade, ausd-mints). The supply and what it redeems are on gnosissafel2-ffffff4f-owner-ecdsa-keys.
 - Nobody but this Safe can cancel in the timelock, and forged keys can replace its owners first.
 - sfrxUSD: with no wait, new code moves a holder's balance to the attacker (run).
 - Ceilings, all of each token: FRAX $217.2M, FXS $28.9M, frxETH $91.6M, sfrxUSD $29.4M. Not what an attacker gets.
 - The Safe holds FRAX $8.02M, ETH $893k. Not in `value.usd`: sFRAX $37.5M on Compound, against $20.0M owed there; frxUSD $5.21M lent on Aave v4, of which $4.96M was free to take at the block; FRAX/frxUSD $6.05M, WFRAX $1.61M, FXS $829k, other $3.4M. Prices outside our list: DefiLlama, at the block's time.
 - Shared keys: all five owners are among the seven of gnosissafel2-ffffff4f-owner-ecdsa-keys, which runs frxUSD; any four of them open both. Also 0xe0d77552, 0x8306300f and 0x56398b89 share three or four.
 - Who paid in (who-paid, not re-run here): 0x733371d7 $371.8M and 0x5180db02 $285.0M, both tied to owners. By who paid in, 34 to 51% of today's money is the owners'. Frax's own code lists this Safe as its Comptrollers (named-by).
+- Known keys: all five owners have signed on chain; three are needed.
 
 ### Questions
 
-- Whose money is it? What the pairs and the queue hold is users'. How much of the Safe's own money is Frax's isn't settled: how much only passed through the owners was not read. The rating does not depend on it.
+- Whose money is it? What the pairs and the queue hold is users'. How much of the Safe's own is Frax's isn't settled. The rating does not depend on it.
 
 ### History
 
 - 2027-01-01: filed for #6610, from the search of contracts by what they hold (#209).
 - 2027-01-02: minting, the lending pairs and what made-up tokens redeem were run and added (#7481).
+- 2027-01-02: minting frxUSD through the timelock added, after skylenet found it (#7572), and which owners have signed (#7617).
