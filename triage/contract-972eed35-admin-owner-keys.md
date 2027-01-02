@@ -54,7 +54,7 @@ checks:
   nonce: "0x512fce9b07ce64590849115ee6b32fd40ec0f5f3"
   is: 9949
   says: "owner 1 has sent transactions, so its public key is known"
-  for: [evidence-1, notes]
+  for: [what, evidence-1, notes]
 - id: owner-2
   code: "0x157b1e5ba2302308461f64a8606f2d5970df129e"
   is: contract
@@ -69,7 +69,7 @@ checks:
   nonce: "0xcbf19d8f01146e3ec89aed604485fabefa66b268"
   is: 18
   says: "owner 3 has sent transactions, so its public key is known"
-  for: [evidence-1, notes]
+  for: [what, evidence-1, notes]
 - id: owner-4
   code: "0x65ce9dc44591d3b35c6c47b0a42baeb7191a9d11"
   is: contract
@@ -155,7 +155,7 @@ checks:
   nonce: "0xd00e0079b8cab524f3fa20ea879a7736e512a5fc"
   is: 287
   says: "owner 6 has sent transactions, so its public key is known"
-  for: [evidence-1, notes]
+  for: [what, evidence-1, notes]
 - id: owner-7
   code: "0x0940c5bcaae6e9fbd22e869c2a3cd7a21604ed8d"
   is: empty
@@ -165,7 +165,7 @@ checks:
   nonce: "0x0940c5bcaae6e9fbd22e869c2a3cd7a21604ed8d"
   is: 16
   says: "owner 7 has sent transactions, so its public key is known"
-  for: [evidence-1, notes]
+  for: [what, evidence-1, notes]
 - id: owner-8
   code: "0xd3a12abee178795b9ef94791168826933d9f08d4"
   is: empty
@@ -175,7 +175,7 @@ checks:
   nonce: "0xd3a12abee178795b9ef94791168826933d9f08d4"
   is: 3
   says: "owner 8 has sent transactions, so its public key is known"
-  for: [evidence-1, notes]
+  for: [what, evidence-1, notes]
 - id: owner-9
   code: "0xa2f5e57800da954be440fcafcb02bf2b3fb5adb7"
   is: empty
@@ -185,7 +185,7 @@ checks:
   nonce: "0xa2f5e57800da954be440fcafcb02bf2b3fb5adb7"
   is: 4
   says: "owner 9 has sent transactions, so its public key is known"
-  for: [evidence-1, notes]
+  for: [what, evidence-1, notes]
 - id: owner-10
   code: "0x7e25156df6cfc563b5811ef7214d092e660483c8"
   is: empty
@@ -195,7 +195,7 @@ checks:
   nonce: "0x7e25156df6cfc563b5811ef7214d092e660483c8"
   is: 3
   says: "owner 10 has sent transactions, so its public key is known"
-  for: [evidence-1, notes]
+  for: [what, evidence-1, notes]
 - id: wbtc-owner
   call: "0x2260fac5e5542a773aa44fbcfedf7c193bc2c599"
   fn: "owner()(address)"

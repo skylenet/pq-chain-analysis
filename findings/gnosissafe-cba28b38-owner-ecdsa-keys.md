@@ -190,42 +190,42 @@ checks:
   nonce: "0xe0aeb6811d33df42a09066857cdafca16b506086"
   is: 23
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-3-sent
   nonce: "0x84d3e4ee550dd5f99e76a548ac59a6be1c8dcf79"
   is: 244
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-4-sent
   nonce: "0xc100c251bdd297a66795112f04356e6ba5f89d80"
   is: 265
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-5-sent
   nonce: "0x264c86dbbd2e4165fbbf0c35b0ddf0e00aec6b31"
   is: 526
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-6-sent
   nonce: "0x30e7c016fc702cde9a50720a469d418490b7b652"
   is: 112
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-7-sent
   nonce: "0x8f02b4a44eacd9b8ee7739aa0ba58833dd45d002"
   is: 72
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-8-sent
   nonce: "0xcf263cee139763114faafc5f52865135412f50ec"
   is: 731
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-10-sent
   nonce: "0x13ca8756e9470b71b8e998352c8741706217f963"
   is: 12
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-9-unsent
   nonce: "0x69fcefde2b48503d675181448b3d4272128bca9c"
   is: 0
@@ -430,6 +430,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Every check and header fact re-reads as stated at block 26,740,000: a 6-of-10 Safe with nine code-less owners, eight with known keys, and a 1-of-2 Safe owner whose owners are not owners here, so six keys is the fewest. It owns MORPHO, whose mint checks only the caller, and a 10 billion mint passes from it and is refused for a stranger. No module or guard. value.usd is the ETH and USDT it holds, and whose: operator rests on an owner's 0.05 ETH."
   claims: "c0e0df891236757bf222869529090c3f749e5da6a4bdcdc6c7c782010e90e8c9"
+- who: "skylenet:T-01a2d5ac-5df6-745c-addc-55cae3f229e9, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Every check and header fact re-reads as stated at block 26,740,000: a 6-of-10 Safe with nine code-less owners, eight with known keys, and a 1-of-2 Safe owner whose owners are not owners here, so six keys is the fewest. It owns MORPHO, whose mint checks only the caller, and a 10 billion mint passes from it and is refused for a stranger. No module or guard. value.usd is the ETH and USDT it holds, and whose: operator rests on an owner's 0.05 ETH."
+  claims: "efc9998a8ba3564b06cca3985fc2498210c114716083d8701009115a80804b49"
 related: [morpho-bbbbbbbb-authorization-signature]
 ---
 

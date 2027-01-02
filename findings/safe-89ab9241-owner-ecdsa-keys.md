@@ -140,17 +140,17 @@ checks:
   nonce: "0x87dc0e03e7ac509cd4500b18a3d104be1c9b1383"
   is: 8
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-2-sent
   nonce: "0x7c86f7fe5843c226b7c7878656ea70d34ba8e37c"
   is: 8
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: owner-3-sent
   nonce: "0x7d455713a6e14967fa145c7f5204122aebfd9256"
   is: 37
   says: "this owner has sent transactions, so its public key is known"
-  for: [notes]
+  for: [what, evidence-2, notes]
 - id: version
   call: "0x89ab9241aab22a86b4b5fd05628f3e3c34f9777f"
   fn: "VERSION()(string)"
@@ -307,6 +307,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: Every check and header fact re-reads as stated at block 26,740,000: a 2-of-3 Safe of code-less ECDSA owners with known keys and no module or guard. It owns BTW and is its LayerZero delegate, and BTW mints whatever a delivered message states. 99.99% of its 0.001 ETH came from 0xe9fb67f2, which also paid BTW's deployer 0x1942c5b6, so whose: operator is an honest reading."
   claims: "168df011f98a19c4dbe388c0fad86f9827140e042a7d37a94c62378238144ba4"
+- who: "skylenet:T-01a2d5ac-5df6-745c-addc-55cae3f229e9, Claude"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Every check and header fact re-reads as stated at block 26,740,000: a 2-of-3 Safe of code-less ECDSA owners with known keys and no module or guard. It owns BTW and is its LayerZero delegate, and BTW mints whatever a delivered message states. 99.99% of its 0.001 ETH came from 0xe9fb67f2, which also paid BTW's deployer 0x1942c5b6, so whose: operator is an honest reading."
+  claims: "79e76644da5f106c79dad190ca00f2430cd87be38378963efe0649ad171de077"
 related: [bitwayoft-3a63de35-dvn-mint]
 ---
 
