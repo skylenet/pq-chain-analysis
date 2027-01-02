@@ -536,13 +536,17 @@ checks:
   for:
   - notes
 - id: solana-peer
-  ref: https://github.com/skylenet/pq-chain-analysis/blob/a87486c2ffc0ba80b7684a70ca3c45a08a1fed0c/minter-homes/solana-pangea-37/README.md
-  says: Solana's peer is an Adapter store that locks the originals in escrow and pays them out on an inbound message; program immutable
+  ref: https://github.com/skylenet/pq-chain-analysis/blob/3c3e6da0974e9f1b45c7f9cb621e23d1882cd27a/minter-homes/solana-pangea-37/README.md
+  says: Solana's peer is an Adapter store that locks the originals in escrow and pays them out on an inbound message; the OFT program is immutable
   for:
   - what
   - evidence-3
   - justification
   - notes
+- id: "splitter-admin"
+  ref: "https://github.com/skylenet/pq-chain-analysis/blob/17fa0efb8210652b9727a8c2e7f84117219df774/minter-homes/pangea-splitter-admin/README.md"
+  says: "the store admin is the splitter's AUTHORITY PDA; the splitter's upgrade authority is a plain key; closing the route is no fix"
+  for: [justification, notes]
 sources:
 - who: CPerezz:helper-01a2b9b9, Claude
   date: 2027-01-02
@@ -555,6 +559,12 @@ reviews:
   verdict: confirmed
   note: "tools/verify_card.py, another model, from --prepare: All checks re-ran at block 26,740,000: two forged keys on every route, verifiers pinned, and the Solana peer is Adapter: its escrow holds 792,974,622.445796 XANGEA released by a message through BNB Chain."
   claims: "6a5e06d40ac8a7e55920ed092b53d4077e4ebaeb56bcfa38592b240e7750962b"
+- who: "skylenet:T-01a2d635-567e-72b0-bff3-9537c2a832c6, DeepSeek"
+  date: 2027-01-02
+  by: ai-assisted
+  verdict: confirmed
+  note: "tools/verify_card.py, another model, from --prepare: Corrected the Solana store admin: it is the launch splitter's AUTHORITY PDA, not a plain key; the splitter cannot pause or re-peer; its upgrade authority is a plain key; CRITICAL stays."
+  claims: "0fb162ba41e5dcfa1c8ff0f5990d8bc3397a680b9347f444cf624bb2e64ad278"
 related: []
 ---
 
@@ -574,25 +584,25 @@ XANGEA is a LayerZero token: a message from any peer mints what it states once t
 
 The endpoint delivers a message once the receive library's approvals are met; the token checks the sender and mints at OFT.sol:85. Peers: BNB Chain, Solana, Base, Robinhood Chain; 0 required, 2 optional each. Quorum-1 verifiers 0x5fa03555, 0xa4fe5a5b (first three) and 0xa59ba433 have disjoint signers; quorum-2 rejects repeats: two keys are the fewest.
 
-Who can change it: delegate factory 0xf7052a4e pins each route once, and calls it again only in addChain for a new eid; owner LaunchOwnerV2 0x6cf24d9d has no setDelegate, is sealed, setPeer reverts; the endpoint owner cannot set an OApp's config; defaults are shared infrastructure. Factory admin 0x93620a4a can addChain a new eid and peer (a new minter), never an existing route.
+Who can change it: delegate factory 0xf7052a4e pins each route once and again only in addChain for a new eid; owner LaunchOwnerV2 0x6cf24d9d has no setDelegate, is sealed, setPeer reverts; endpoint owner cannot set an OApp's config; defaults are shared. Factory admin 0x93620a4a can addChain a new eid and peer, never an existing route.
 
-Rating: CRITICAL. Holds nothing; value.usd 0. Solana's peer is Adapter: escrow holds 792,974,622.445796 XANGEA (tvl 792,956,685.853252); peers BNB Chain and Robinhood Chain, no PeerConfig for Ethereum, no limits, unpaused. Store admin 0x46orND2... can only close the route, lock stuck. The forged mint redeems the originals locked on Solana (#7302).
+Rating: CRITICAL. Holds nothing; value.usd 0. Solana's peer is Adapter: escrow holds 792,974,622.445796 XANGEA (tvl 792,956,685.853252); peers BNB and Robinhood, no PeerConfig for Ethereum, no limits, unpaused. Its admin 0x46orND2… is the launch splitter's AUTHORITY PDA, not a plain key: the splitter cannot pause or re-peer, pauser and unpauser are none, the OFT program has no upgrade authority, and the splitter's upgrade authority 848jBDi9… is a plain key; closing the route leaves the lock stuck: not a fix. The forged mint redeems the originals locked on Solana (#7302).
 
 ### Checks
 
 - code 13,095 bytes; no proxy; owner() 0x6cf24d9d31b47765902a388538b99dba18ef458f; Sourcify: PangeaOFTV2
-- value.usd 0 (no feed); whose empty (the lock backs holders); source names no team, project empty
-- Solana (solana-peer, slot 489,008,805): store 63CjXshz... Adapter; mint 4xNjJg5T... no authority; escrow 2FBQoezr... holds 792,974,622.445796 XANGEA; peers BNB and Robinhood, no PeerConfig for Ethereum; unpaused; program immutable
+- value.usd 0 (no feed); whose empty (the lock backs holders); project empty
+- Solana (solana-peer): store 63CjXshz... Adapter; mint 4xNjJg5T... no authority; escrow 2FBQoezr... holds 792,974,622.445796 XANGEA; unpaused; OFT program immutable, splitter upgradeable
 - routes: 2 of 5 on 30102/30168/30184 (quorums 2,2,1,1,1), 2 of 3 on 30416 (2,1,1); quorum-1 signers 0xe6a3, 0x6a2f, 0x86f0, 0x598c disjoint: two keys are fewest
-- mint path: OFTCore._lzReceive credits the message amount; only endpoint and peer deliver (OAppReceiver 103, 106); no pause, no mint; reportSupply is refused in supplyMode 1
-- verifier change: factory pins each route; owner has no setDelegate, is sealed, setPeer reverts; endpoint owner cannot set an OApp's config; defaults are shared; addChain only adds a new eid
-- send home (send-home): PoolManager's send of 1,000 XANGEA to BNB Chain passes, then the BNB token 0xc425dc27 sends 1,000 to Solana (fees 995,014,408,536,314 and 3,843,919,541,005,965 wei); the message pays from escrow. Store admin 0x46orND2... can only close the route, lock stuck; pauser not set; none acted
-- run minted 1,000,000,000, the reported supply; balances here 191,295,905; one verifier short refused; other routes not run
-- rated CRITICAL: the forged mint redeems the originals locked on Solana (#7302)
+- mint path: OFTCore._lzReceive credits the message amount; only endpoint and peer deliver (OAppReceiver 103, 106); no pause, no mint
+- verifier change: factory pins each route; owner has no setDelegate, is sealed, setPeer reverts; defaults shared; addChain adds a new eid only
+- send home (send-home): PoolManager's 1,000 XANGEA to BNB Chain passes, then BNB's 0xc425dc27 sends 1,000 to Solana (fees 995,014,408,536,314 and 3,843,919,541,005,965 wei); paid from escrow. Store admin 0x46orND2… is the splitter's AUTHORITY PDA; the splitter cannot pause or re-peer (pauser not set); none acted
+- run minted 1,000,000,000, the reported supply; balances here 191,295,905; one verifier short refused
 
 ### History
 
-- 2027-01-02: scaffolded by tools/new_finding.py at 26740000.
-- 2027-01-02: filed from #6611; judgment, checks and run written.
+- 2027-01-02: scaffolded at 26740000.
+- 2027-01-02: filed from #6611; judgment and checks written.
 - 2027-01-02: peers read (#7524): no EVM peer escrows; Solana unread.
-- 2027-01-02: Solana peer read (#7586): Adapter locks 792,974,622.445796 XANGEA; send home passes via BNB Chain; HIGH to CRITICAL (step 3: redeems locked originals; #7302).
+- 2027-01-02: Solana peer read (#7586): Adapter locks 792,974,622.445796 XANGEA; send home passes via BNB Chain; HIGH to CRITICAL (#7302).
+- 2027-01-02: corrected (#7568): the store admin is the splitter's AUTHORITY PDA; the splitter cannot pause or re-peer; CRITICAL stays.
